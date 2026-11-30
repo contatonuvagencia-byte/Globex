@@ -13,6 +13,7 @@ await page.goto('file://' + ROOT + '/index.html');
 await page.evaluate(async () => {
   await Promise.all(['900 40px Title', 'italic 300 40px TitleI', '400 40px Comfortaa', '700 40px Comfortaa'].map(f => document.fonts.load(f, 'Aá')));
   await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
 });
 for (const id of await page.evaluate(() => [...document.querySelectorAll('.st')].map(e => e.id)))
   await page.locator(`[id="${id}"]`).screenshot({ path: `${ROOT}/out/png/${id}.png` });

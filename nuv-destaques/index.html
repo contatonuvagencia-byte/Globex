@@ -33,6 +33,11 @@ const ELLIPSE = (w, h, c, sw = 6) => `<svg width="${w}" height="${h}" viewBox="0
 const circ = (word, c, w, h) => `<span style="position:relative;display:inline-block">${word}<span style="position:absolute;left:-30px;top:-14px">${ELLIPSE(w, h, c)}</span></span>`;
 const line = (c, top, w = 948) => `<div class="abs" style="left:66px;top:${top}px;width:${w}px;height:2px;background:${c};opacity:.3"></div>`;
 
+// foto: <img> com object-fit, recortada numa caixa
+const P = (k, x, y, w, h, pos = '50% 50%', r = '0', extra = '') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r};overflow:hidden;${extra}"><img src="fotos/${k}.jpg" style="width:100%;height:100%;object-fit:cover;object-position:${pos};display:block"></div>`;
+const TOP = (k, h = 1080, pos = '50% 40%') => P(k, 0, 0, 1080, h, pos);
+const ARCH = (k, x, y, w, h, pos) => P(k, x, y, w, h, pos, `${w / 2}px ${w / 2}px 24px 24px`);
+
 // ícones de traço para as capas (viewBox 100x100)
 const ICON = {
   sobre: '<path d="M28 70h46a16 16 0 0 0 0-32 22 22 0 0 0-42-6 18 18 0 0 0-4 38z"/>',
@@ -41,89 +46,88 @@ const ICON = {
   duvidas: '<path d="M36 36a14 14 0 1 1 20 12.6c-4 2-6 5-6 9.4v3"/><circle cx="50" cy="74" r="2.5" fill="currentColor"/>',
   contato: '<path d="M84 16 14 44l28 12 12 28z"/><path d="M42 56 84 16"/>',
 };
-const capa = (k, bg, fg) => `<div class="abs" style="inset:0;background:${bg}"></div>
-  <div class="abs" style="left:200px;top:620px;width:680px;height:680px;border-radius:50%;border:3px solid ${fg};opacity:.22"></div>
+// capa: foto ao fundo coberta por cor da marca, ícone claro no círculo central
+const capa = (k, bg, fg, foto, pos) => `${P(foto, 0, 0, 1080, 1920, pos)}<div class="abs" style="inset:0;background:${bg};opacity:.72"></div>
+  <div class="abs" style="left:200px;top:620px;width:680px;height:680px;border-radius:50%;border:3px solid ${fg};opacity:.35"></div>
   <svg class="abs" style="left:315px;top:735px;color:${fg}" width="450" height="450" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 
-// moldura comum dos stories: rótulo do destaque em cima, contador e "nuv" embaixo
-const frame = (bg, lab, n, total) => { const [b, fg, ac] = BG[bg]; return `<div class="abs" style="inset:0;background:${b}"></div>
-  <div class="abs" style="left:66px;top:250px;font-weight:700;font-size:26px;letter-spacing:.06em;color:${fg}">NUV</div>
-  <div class="abs s" style="right:66px;top:252px;color:${fg}">${lab}</div>
+// moldura comum: fundo, foto opcional, rótulos (claros quando há foto no topo)
+const frame = (bg, lab, n, total, foto = '', topLight = false) => { const [b, fg, ac] = BG[bg]; const tc = topLight ? C.off : fg; return `<div class="abs" style="inset:0;background:${b}"></div>${foto}
+  <div class="abs" style="left:66px;top:250px;font-weight:700;font-size:26px;letter-spacing:.06em;color:${tc}">NUV</div>
+  <div class="abs s" style="right:66px;top:252px;color:${tc}">${lab}</div>
   <div class="abs s" style="left:66px;top:1580px;color:${ac}">${String(n).padStart(2, '0')} / ${String(total).padStart(2, '0')}</div>
   <div class="abs s" style="right:66px;top:1580px;color:${ac}">@nuv.social</div>`; };
+const pill = (t, i, fg, bg) => `<span style="display:inline-block;border-radius:999px;padding:16px 28px;margin:0 12px 14px 0;font-weight:700;font-size:26px;${i % 2 ? `border:2px solid ${fg};color:${fg}` : `background:${fg};color:${bg}`}">${t}</span>`;
+const step = (n, t, d, top, fg, ac, size = 96) => `<div class="abs" style="left:66px;top:${top}px;width:948px;color:${fg}">
+  <div style="display:flex;align-items:baseline;gap:24px"><span style="font:italic 300 52px 'TitleI';color:${ac}">${n}</span><span class="H" style="font-size:${size}px">${t}</span></div>
+  <div class="body" style="font-size:34px;margin:14px 0 0 88px;color:${ac}">${d}</div></div>`;
 
-// ---------- conteúdo dos destaques ----------
+// ---------- conteúdo dos destaques: [fundo, foto, rótulos claros?, html] ----------
 const D = {
-  sobre: { lab: 'sobre', capa: ['navy'], stories: [
-    ['off', `<div class="abs H" style="left:58px;top:480px;width:960px;font-size:200px;color:${C.navy}">prazer,<br><em>isabela.</em></div>
-      ${line(C.navy, 930)}<div class="abs body" style="left:66px;top:990px;width:900px;color:${C.navy}">Sou a fundadora da NUV, uma agência de <b>redes sociais, sites e identidade visual.</b></div>`],
-    ['navy', `<div class="abs s" style="left:66px;top:440px;color:${C.beige};font-weight:700">como começou</div>
-      <div class="abs H" style="left:58px;top:500px;width:960px;font-size:170px;color:${C.off}">comecei como <em>estagiária.</em></div>
-      <div class="abs body" style="left:66px;top:1000px;width:880px;color:${C.off}">Numa agência, aprendendo na prática como uma marca cresce no digital. <b>Fui crescendo de cargo até criar a NUV.</b></div>`],
-    ['indigo', `<div class="abs s" style="left:66px;top:420px;color:${C.beige};font-weight:700">em números</div>
-      ${[['+4', 'anos de mercado'], ['+40', 'marcas atendidas'], ['+1 mi', 'de visualizações em um só post']].map(([n, t], i) => `
-        <div class="abs H" style="left:58px;top:${480 + i * 300}px;font-size:200px;color:${C.off}">${n}</div>
-        <div class="abs body" style="left:66px;top:${660 + i * 300}px;color:${C.beige}">${t}</div>`).join('')}
-      <div class="abs H" style="left:66px;top:1420px;font-size:60px;color:${C.off}"><em>hold the vision. trust the process.</em></div>`],
+  sobre: { lab: 'sobre', capa: ['navy', 'isa-noite', '50% 30%'], stories: [
+    ['off', TOP('isa-noite', 1110, '50% 30%'), true, `<div class="abs H" style="left:58px;top:1170px;font-size:156px;white-space:nowrap;color:${C.navy}">prazer, <em>isabela.</em></div>
+      <div class="abs body" style="left:66px;top:1350px;width:900px;color:${C.navy}">Sou a fundadora da NUV, agência de <b>redes sociais, sites e identidade visual.</b></div>`],
+    ['navy', ARCH('isa-escada', 560, 400, 454, 820, '50% 30%'), false, `<div class="abs s" style="left:66px;top:440px;color:${C.beige};font-weight:700">como começou</div>
+      <div class="abs H" style="left:58px;top:500px;width:470px;font-size:118px;color:${C.off}">comecei como <em>estagiária.</em></div>
+      <div class="abs body" style="left:66px;top:1290px;width:900px;color:${C.off}">Numa agência, aprendendo na prática como uma marca cresce no digital. <b>Fui crescendo de cargo até criar a NUV.</b></div>`],
+    ['indigo', ARCH('isa-poltrona', 640, 400, 374, 1110, '40% 50%'), false, `<div class="abs s" style="left:66px;top:440px;color:${C.beige};font-weight:700">em números</div>
+      ${[['+4', 'anos de mercado'], ['+40', 'marcas atendidas'], ['+1 mi', 'de visualizações<br>em um só post']].map(([n, t], i) => `
+        <div class="abs H" style="left:58px;top:${500 + i * 300}px;font-size:${n.length > 3 ? 150 : 180}px;white-space:nowrap;color:${C.off}">${n}</div>
+        <div class="abs body" style="left:66px;top:${670 + i * 300}px;width:540px;font-size:36px;color:${C.beige}">${t}</div>`).join('')}
+      <div class="abs H" style="left:66px;top:1420px;width:540px;font-size:54px;color:${C.off}"><em>hold the vision. trust the process.</em></div>`],
   ] },
-  servicos: { lab: 'serviços', capa: ['indigo'], stories: [
-    ['off', `<div class="abs s" style="left:66px;top:440px;color:${C.indigo};font-weight:700">nossos serviços</div>
-      <div class="abs H" style="left:58px;top:500px;width:960px;font-size:190px;color:${C.navy}">o que a nuv faz <em>por você.</em></div>
-      <div class="abs body" style="left:66px;top:1120px;width:880px;color:${C.navy}">Toca pra ver cada um e me conta <b>qual o seu negócio precisa agora.</b></div>`],
+  servicos: { lab: 'serviços', capa: ['indigo', 'mesa-notebook', '50% 50%'], stories: [
+    ['off', TOP('isa-rua', 1080, '50% 25%'), true, `<div class="abs H" style="left:58px;top:1130px;width:980px;font-size:130px;color:${C.navy}">o que a nuv faz <em>por você.</em></div>
+      <div class="abs body" style="left:66px;top:1410px;width:900px;color:${C.navy}">Toca pra ver cada um e me conta <b>qual o seu negócio precisa agora.</b></div>`],
     ...[
-      ['navy', '01', 'gestão de redes <em>sociais</em>', 'A gente planeja, cria e posta. <b>Você só aprova.</b>', ['estratégia', 'calendário', 'design e edição', 'legendas', 'relatório']],
-      ['off', '02', 'sites e <em>landing pages</em>', 'Páginas pensadas pra apresentar o seu negócio e <b>transformar visita em contato.</b>', ['site institucional', 'página de vendas', 'página de captura']],
-      ['indigo', '03', 'estratégia <em>digital</em>', 'A gente olha o seu negócio, define o caminho e <b>organiza o que precisa ser feito.</b>', ['diagnóstico', 'posicionamento', 'plano de conteúdo']],
-      ['beige', '04', 'identidade <em>visual</em>', 'Cores, fontes e elementos que deixam a sua marca <b>reconhecível em qualquer lugar.</b>', ['logo', 'paleta e fontes', 'manual da marca']],
-    ].map(([bg, n, t, d, pills]) => { const [, fg, ac] = BG[bg]; return [bg, `
-      <div class="abs H" style="left:40px;top:330px;font-size:420px;letter-spacing:-.08em;color:${ac};opacity:.35">${n}</div>
-      <div class="abs H" style="left:58px;top:720px;width:960px;font-size:150px;color:${fg}">${t}</div>
-      <div class="abs body" style="left:66px;top:1040px;width:880px;color:${fg}">${d}</div>
-      <div class="abs" style="left:66px;top:1300px;width:948px">${pills.map((p, i) => `<span style="display:inline-block;border-radius:999px;padding:16px 28px;margin:0 12px 14px 0;font-weight:700;font-size:26px;${i % 2 ? `border:2px solid ${fg};color:${fg}` : `background:${fg};color:${BG[bg][0]}`}">${p}</span>`).join('')}</div>`]; }),
+      ['navy', 'mao-celular', '50% 12%', '01', 'gestão de redes <em>sociais</em>', 'A gente planeja, cria e posta. <b>Você só aprova.</b>', ['estratégia', 'calendário', 'design e edição', 'legendas', 'relatório']],
+      ['off', 'mesa-notebook', '50% 55%', '02', 'sites e <em>landing pages</em>', 'Páginas pensadas pra apresentar o seu negócio e <b>transformar visita em contato.</b>', ['site institucional', 'página de vendas', 'página de captura']],
+      ['indigo', 'ceu', '50% 50%', '03', 'estratégia <em>digital</em>', 'A gente olha o seu negócio, define o caminho e <b>organiza o que precisa ser feito.</b>', ['diagnóstico', 'posicionamento', 'plano de conteúdo']],
+      ['beige', 'cadeira-blazer', '50% 40%', '04', 'identidade <em>visual</em>', 'Cores, fontes e elementos que deixam a sua marca <b>reconhecível em qualquer lugar.</b>', ['logo', 'paleta e fontes', 'manual da marca']],
+    ].map(([bg, foto, pos, n, t, d, pills]) => { const [b, fg, ac] = BG[bg]; return [bg, P(foto, 66, 360, 948, 580, pos, '28px'), false, `
+      <div class="abs" style="left:94px;top:388px;width:96px;height:96px;border-radius:50%;background:${C.navy};color:${C.off};display:flex;align-items:center;justify-content:center;font:italic 300 46px 'TitleI'">${n}</div>
+      <div class="abs H" style="left:58px;top:1000px;width:960px;font-size:112px;color:${fg}">${t}</div>
+      <div class="abs body" style="left:66px;top:1230px;width:880px;font-size:36px;color:${fg}">${d}</div>
+      <div class="abs" style="left:66px;top:1400px;width:948px">${pills.map((p, i) => pill(p, i, fg, b)).join('')}</div>`]; }),
   ] },
-  processo: { lab: 'como funciona', capa: ['navy'], stories: [
-    ['off', `<div class="abs s" style="left:66px;top:440px;color:${C.indigo};font-weight:700">passo a passo</div>
-      <div class="abs H" style="left:58px;top:500px;width:960px;font-size:180px;color:${C.navy}">como é trabalhar com a <em>nuv?</em></div>
-      <div class="abs body" style="left:66px;top:1120px;width:880px;color:${C.navy}">Do primeiro contato <b>ao primeiro post.</b></div>`],
-    ['navy', `<div class="abs s" style="left:66px;top:440px;color:${C.beige};font-weight:700">antes de começar</div>
-      ${[['01', 'a conversa', 'Entendo o seu negócio, o seu cliente e onde você quer chegar.'], ['02', 'o plano', 'Estratégia e calendário do mês, pra você saber tudo antes de sair.'], ['03', 'a criação', 'Roteiro, design, edição e legenda, com a cara da sua marca.']].map(([n, t, d], i) => `
-        <div class="abs" style="left:66px;top:${520 + i * 330}px;width:948px;color:${C.off}">
-          <div style="display:flex;align-items:baseline;gap:24px"><span style="font:italic 300 56px 'TitleI';color:${C.beige}">${n}</span><span class="H" style="font-size:110px">${t}</span></div>
-          <div class="body" style="font-size:36px;margin:18px 0 0 92px;color:${C.beige}">${d}</div></div>`).join('')}`],
-    ['indigo', `<div class="abs s" style="left:66px;top:440px;color:${C.beige};font-weight:700">e depois</div>
-      ${[['04', 'a aprovação', 'Você recebe tudo pronto e aprova de um jeito simples.'], ['05', 'o acompanhamento', 'Depois que vai pro ar, analiso os resultados pra deixar o próximo mês melhor.']].map(([n, t, d], i) => `
-        <div class="abs" style="left:66px;top:${520 + i * 360}px;width:948px;color:${C.off}">
-          <div style="display:flex;align-items:baseline;gap:24px"><span style="font:italic 300 56px 'TitleI';color:${C.beige}">${n}</span><span class="H" style="font-size:${t.length > 12 ? 90 : 110}px">${t}</span></div>
-          <div class="body" style="font-size:36px;margin:18px 0 0 92px;color:${C.beige}">${d}</div></div>`).join('')}
-      <div class="abs H" style="left:58px;top:1260px;width:960px;font-size:100px;color:${C.off}">enquanto isso, você cuida do <em>seu negócio.</em></div>`],
+  processo: { lab: 'como funciona', capa: ['navy', 'isa-notebook', '50% 30%'], stories: [
+    ['off', TOP('isa-notebook', 1080, '50% 30%'), true, `<div class="abs H" style="left:58px;top:1130px;width:980px;font-size:124px;color:${C.navy}">como é trabalhar com a <em>nuv?</em></div>
+      <div class="abs body" style="left:66px;top:1410px;width:900px;color:${C.navy}">Do primeiro contato <b>ao primeiro post.</b></div>`],
+    ['navy', P('isa-celular', 66, 360, 948, 440, '50% 40%', '28px'), false, `<div class="abs s" style="left:66px;top:850px;color:${C.beige};font-weight:700">antes de começar</div>
+      ${step('01', 'a conversa', 'Entendo o seu negócio, o seu cliente e onde você quer chegar.', 910, C.off, C.beige)}
+      ${step('02', 'o plano', 'Estratégia e calendário do mês, pra você saber tudo antes de sair.', 1130, C.off, C.beige)}
+      ${step('03', 'a criação', 'Roteiro, design, edição e legenda, com a cara da sua marca.', 1350, C.off, C.beige)}`],
+    ['indigo', P('isa-tablet', 66, 360, 948, 520, '50% 45%', '28px'), false, `<div class="abs s" style="left:66px;top:930px;color:${C.beige};font-weight:700">e depois</div>
+      ${step('04', 'a aprovação', 'Você recebe tudo pronto e aprova de um jeito simples.', 990, C.off, C.beige)}
+      ${step('05', 'o acompanhamento', 'Analiso os resultados pra deixar o próximo mês melhor.', 1210, C.off, C.beige, 84)}
+      <div class="abs H" style="left:66px;top:1430px;width:948px;font-size:52px;color:${C.off}">enquanto isso, você cuida do <em>seu negócio.</em></div>`],
   ] },
-  duvidas: { lab: 'dúvidas', capa: ['indigo'], stories: [
-    ['off', `<div class="abs s" style="left:66px;top:440px;color:${C.indigo};font-weight:700">perguntas frequentes</div>
-      <div class="abs H" style="left:58px;top:500px;width:960px;font-size:190px;color:${C.navy}">ficou com alguma <em>dúvida?</em></div>
-      <div class="abs body" style="left:66px;top:1120px;width:880px;color:${C.navy}">Separei as perguntas que eu mais recebo. <b>Toca pra ver.</b></div>`],
+  duvidas: { lab: 'dúvidas', capa: ['indigo', 'isa-poltrona', '40% 40%'], stories: [
+    ['off', ARCH('isa-poltrona', 600, 400, 414, 1130, '40% 50%'), false, `<div class="abs s" style="left:66px;top:440px;color:${C.indigo};font-weight:700">perguntas<br>frequentes</div>
+      <div class="abs H" style="left:58px;top:560px;width:520px;font-size:128px;color:${C.navy}">ficou com alguma <em>dúvida?</em></div>
+      <div class="abs body" style="left:66px;top:1120px;width:500px;color:${C.navy}">Separei as perguntas que eu mais recebo. <b>Toca pra ver.</b></div>`],
     ...[
-      ['navy', 'vocês atendem o meu nicho?', 'Atendo marcas bem diferentes: <b>de sindicato a empresa B2B e criadora de conteúdo.</b> O que muda é a estratégia, não o cuidado.'],
-      ['indigo', 'qual o tempo mínimo de contrato?', 'A gestão de redes é mensal, com <b>mínimo de 6 meses.</b> É o tempo que uma estratégia precisa pra mostrar resultado.'],
-      ['off', 'dá pra contratar só um projeto?', 'Sim. <b>Sites, landing pages e identidade visual</b> também podem ser contratados avulsos.'],
-      ['beige', 'quanto custa?', 'Depende do que o seu negócio precisa. <b>Me chama no direct</b> que eu monto um orçamento sob medida pra você.'],
-    ].map(([bg, q, a]) => { const [, fg, ac] = BG[bg]; return [bg, `
+      ['navy', 'notebook-escuro', '50% 50%', 'vocês atendem o meu nicho?', 'Atendo marcas bem diferentes: <b>de sindicato a empresa B2B e criadora de conteúdo.</b>'],
+      ['indigo', 'ceu', '50% 60%', 'qual o tempo mínimo de contrato?', 'A gestão de redes é mensal, com <b>mínimo de 6 meses.</b> É o tempo que uma estratégia precisa pra mostrar resultado.'],
+      ['off', 'mesa-notebook', '50% 60%', 'dá pra contratar só um projeto?', 'Sim. <b>Sites, landing pages e identidade visual</b> também podem ser contratados avulsos.'],
+      ['beige', 'cafe-gelado', '50% 60%', 'quanto custa?', 'Depende do que o seu negócio precisa. <b>Me chama no direct</b> que eu monto um orçamento sob medida.'],
+    ].map(([bg, foto, pos, q, a]) => { const [, fg, ac] = BG[bg]; return [bg, P(foto, 66, 1290, 948, 250, pos, '24px'), false, `
       <div class="abs s" style="left:66px;top:440px;color:${ac};font-weight:700">pergunta</div>
-      <div class="abs H" style="left:58px;top:500px;width:960px;font-size:130px;color:${fg}">“${q}”</div>
-      ${line(fg, 1010)}
-      <div class="abs s" style="left:66px;top:1070px;color:${ac};font-weight:700">resposta</div>
-      <div class="abs body" style="left:66px;top:1130px;width:900px;color:${fg}">${a}</div>`]; }),
+      <div class="abs H" style="left:58px;top:500px;width:960px;font-size:${q.length > 20 ? 112 : 150}px;color:${fg}">“${q}”</div>
+      ${line(fg, 900)}
+      <div class="abs s" style="left:66px;top:950px;color:${ac};font-weight:700">resposta</div>
+      <div class="abs body" style="left:66px;top:1010px;width:900px;font-size:38px;color:${fg}">${a}</div>`]; }),
   ] },
-  contato: { lab: 'contato', capa: ['navy'], stories: [
-    ['indigo', `<div class="abs H" style="left:58px;top:480px;width:960px;font-size:210px;color:${C.off}">vamos <em>conversar?</em></div>
-      <div class="abs body" style="left:66px;top:960px;width:880px;color:${C.off}">Me conta o momento do seu negócio que <b>eu te indico o melhor caminho.</b></div>
-      <div class="abs" style="left:66px;top:1240px;display:inline-flex;align-items:center;gap:20px;border-radius:999px;padding:30px 48px;background:${C.beige};color:${C.navy};font-weight:700;font-size:38px"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4z" fill="${C.navy}"/></svg>me chama no direct</div>`],
-    ['off', `<div class="abs s" style="left:66px;top:440px;color:${C.indigo};font-weight:700">onde encontrar a nuv</div>
-      ${[['direct', '@nuv.social'], ['site', 'agencianuv.com.br']].map(([t, v], i) => `
-        <div class="abs" style="left:66px;top:${540 + i * 300}px;width:948px;color:${C.navy}">
-          <div class="s" style="font-weight:700;color:${C.indigo}">${t}</div>
-          <div class="H" style="font-size:${v.length > 14 ? 96 : 120}px;margin-top:20px">${v}</div></div>`).join('')}
-      ${line(C.navy, 1150)}
-      <div class="abs H" style="left:58px;top:1230px;width:960px;font-size:84px;color:${C.navy}">hold the vision. <em>trust the process.</em></div>`],
+  contato: { lab: 'contato', capa: ['navy', 'isa-celular', '50% 40%'], stories: [
+    ['indigo', TOP('isa-celular', 900, '50% 40%'), true, `<div class="abs H" style="left:58px;top:960px;width:960px;font-size:170px;color:${C.off}">vamos <em>conversar?</em></div>
+      <div class="abs body" style="left:66px;top:1290px;width:880px;font-size:38px;color:${C.off}">Me conta o momento do seu negócio que <b>eu te indico o melhor caminho.</b></div>
+      <div class="abs" style="left:66px;top:1440px;display:inline-flex;align-items:center;gap:20px;border-radius:999px;padding:26px 44px;background:${C.beige};color:${C.navy};font-weight:700;font-size:34px"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4z" fill="${C.navy}"/></svg>me chama no direct</div>`],
+    ['off', P('mesa-notebook', 66, 360, 948, 520, '50% 55%', '28px'), false, `<div class="abs s" style="left:66px;top:940px;color:${C.indigo};font-weight:700">direct</div>
+      <div class="abs H" style="left:58px;top:990px;font-size:120px;color:${C.navy}">@nuv.social</div>
+      <div class="abs s" style="left:66px;top:1160px;color:${C.indigo};font-weight:700">site</div>
+      <div class="abs H" style="left:58px;top:1210px;font-size:96px;color:${C.navy}">agencianuv.com.br</div>
+      ${line(C.navy, 1360)}
+      <div class="abs H" style="left:58px;top:1400px;width:960px;font-size:62px;color:${C.navy}">hold the vision. <em>trust the process.</em></div>`],
   ] },
 };
 
@@ -131,9 +135,9 @@ let ordem = 0;
 Object.entries(D).forEach(([k, d]) => {
   ordem++;
   const add = (id, cls, html) => { const e = document.createElement('div'); e.className = 'st ' + cls; e.id = id; e.innerHTML = html; document.body.appendChild(e); };
-  const [cbg] = d.capa; const [b, fg] = BG[cbg];
-  add(`NUV_destaque_${ordem}_${k}_00_capa`, 'dk', capa(k, b, fg));
-  d.stories.forEach(([bg, html], i) => add(`NUV_destaque_${ordem}_${k}_${String(i + 1).padStart(2, '0')}`, bg === 'off' || bg === 'beige' ? '' : 'dk', frame(bg, d.lab, i + 1, d.stories.length) + html));
+  const [cbg, cf, cpos] = d.capa; const [b, fg] = BG[cbg];
+  add(`NUV_destaque_${ordem}_${k}_00_capa`, 'dk', capa(k, b, fg, cf, cpos));
+  d.stories.forEach(([bg, foto, light, html], i) => add(`NUV_destaque_${ordem}_${k}_${String(i + 1).padStart(2, '0')}`, bg === 'off' || bg === 'beige' ? '' : 'dk', frame(bg, d.lab, i + 1, d.stories.length, foto, light) + html));
 });
 </script>
 </body>
