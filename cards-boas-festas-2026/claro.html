@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cards Boas Festas SINAIT DS/MG · versão clara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Versão clara e elegante (1080x1350): fundo marfim, bokeh champanhe, bolas de Natal com brilho,
+   ramos em dourado-folha e moldura fina. Anton + Montserrat, laranja #cc4e00, chumbo #2B2B2B. */
+:root { --marfim: #FBF7F1; --laranja: #cc4e00; --chumbo: #2B2B2B; --chumbo-70: rgba(43,43,43,.74); --ouro: #b98a3e;
+  --f-display: "Anton", Impact, sans-serif; --f-body: "Montserrat", Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ccc; display: flex; flex-direction: column; gap: 40px; align-items: center; padding: 40px 0; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--marfim); color: var(--chumbo); font-family: var(--f-body); }
+.slide canvas { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+.conteudo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 140px; }
+.logo { width: 120px; }
+.rotulo { display: flex; align-items: center; gap: 20px; font-weight: 700; font-size: 20px; letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; color: var(--laranja); line-height: 1.6; }
+.rotulo::before, .rotulo::after { content: ""; width: 56px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--ouro)); }
+.rotulo::after { transform: scaleX(-1); }
+h1 { margin: 0; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: .9; color: var(--chumbo); letter-spacing: .02em; }
+.faixa { display: inline-block; background: var(--laranja); color: var(--marfim); padding: .03em .28em .08em; transform: rotate(-3deg);
+  font-family: var(--f-display); text-transform: uppercase; line-height: 1.05; white-space: nowrap; box-shadow: 0 16px 34px rgba(204,78,0,.2); }
+.texto { margin: 0; max-width: 720px; font-size: 28px; font-weight: 500; line-height: 1.6; color: var(--chumbo-70); text-wrap: balance; }
+.texto b { color: var(--chumbo); font-weight: 700; }
+.orn { width: 220px; height: 22px; }
+.assina { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.assina strong { font-weight: 800; font-size: 22px; letter-spacing: .36em; padding-left: .36em; }
+.assina span { font-size: 16px; font-weight: 600; letter-spacing: .18em; color: var(--chumbo-70); text-transform: uppercase; }
+
+.c1 .logo { margin-top: 120px; } .c1 .rotulo { margin-top: 40px; }
+.c1 h1 { font-size: 200px; margin-top: 34px; } .c1 .faixa { font-size: 150px; margin-top: -4px; }
+.c1 .orn { margin-top: 56px; } .c1 .texto { margin-top: 30px; } .c1 .assina { margin-top: auto; margin-bottom: 112px; }
+
+.c2 .logo { margin-top: 470px; } .c2 .rotulo { margin-top: 34px; font-size: 18px; letter-spacing: .28em; }
+.c2 .rotulo::before, .c2 .rotulo::after { display: none; }
+.c2 h1 { font-size: 168px; margin-top: 26px; } .c2 .faixa { font-size: 132px; margin-top: -4px; }
+.c2 .texto { margin-top: 46px; } .c2 .assina { margin-top: auto; margin-bottom: 112px; }
+
+.c3 .logo { margin-top: 120px; } .c3 .rotulo { margin-top: 40px; }
+.c3 .ano { font-family: var(--f-display); font-size: 330px; line-height: .86; margin-top: 46px;
+  background: linear-gradient(170deg, #8a5a14 0%, #d9a94e 28%, #f6e2a8 46%, #c08b35 62%, #e8c574 80%, #9c6a22 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 8px 18px rgba(150,100,30,.22)); }
+.c3 .faixa { font-size: 84px; margin-top: 2px; }
+.c3 .orn { margin-top: 50px; } .c3 .texto { margin-top: 26px; } .c3 .assina { margin-top: auto; margin-bottom: 112px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="ouroSvg" x1="0" x2="1"><stop offset="0" stop-color="#9c6a22"/><stop offset=".35" stop-color="#e8c574"/><stop offset=".5" stop-color="#f6e2a8"/><stop offset=".7" stop-color="#c08b35"/><stop offset="1" stop-color="#9c6a22"/></linearGradient>
+  <symbol id="ornamento" viewBox="0 0 220 22"><path d="M0 11 H88 M132 11 H220" stroke="url(#ouroSvg)" stroke-width="1.6"/><path d="M110 1 L120 11 L110 21 L100 11 Z" fill="url(#ouroSvg)"/><circle cx="92" cy="11" r="2.4" fill="#c08b35"/><circle cx="128" cy="11" r="2.4" fill="#c08b35"/></symbol>
+</defs></svg>
+
+<section class="slide c1" data-out="01-boas-festas-fornecedores.png">
+  <canvas id="k1" width="1080" height="1350"></canvas>
+  <div class="conteudo">
+    <img class="logo" src="logo-sinait-dsmg-escuro.png" alt="SINAIT DS/MG">
+    <span class="rotulo">Aos nossos parceiros</span>
+    <h1>Boas</h1>
+    <span class="faixa">Festas</span>
+    <svg class="orn"><use href="#ornamento" width="220" height="22"/></svg>
+    <p class="texto">A DS/MG agradece a cada parceiro e fornecedor que esteve ao nosso lado em <b>2026</b>. Que as festas sejam de paz e que <b>2027</b> traga novos projetos juntos.</p>
+    <div class="assina"><strong>SINAIT DS/MG</strong><span>Delegacia Sindical de Minas Gerais</span></div>
+  </div>
+</section>
+
+<section class="slide c2" data-out="02-feliz-natal-afts.png">
+  <canvas id="k2" width="1080" height="1350"></canvas>
+  <div class="conteudo">
+    <img class="logo" src="logo-sinait-dsmg-escuro.png" alt="SINAIT DS/MG">
+    <span class="rotulo">Às Auditoras e aos Auditores-Fiscais<br>do Trabalho</span>
+    <h1>Feliz</h1>
+    <span class="faixa">Natal</span>
+    <p class="texto">Obrigado por levar <b>dignidade a quem trabalha</b> em Minas, todos os dias do ano. Que este Natal seja de descanso, família e paz.</p>
+    <div class="assina"><strong>SINAIT DS/MG</strong><span>Delegacia Sindical de Minas Gerais</span></div>
+  </div>
+</section>
+
+<section class="slide c3" data-out="03-feliz-ano-novo-afts.png">
+  <canvas id="k3" width="1080" height="1350"></canvas>
+  <div class="conteudo">
+    <img class="logo" src="logo-sinait-dsmg-escuro.png" alt="SINAIT DS/MG">
+    <span class="rotulo">Feliz Ano Novo</span>
+    <span class="ano">2027</span>
+    <span class="faixa">Seguimos juntos</span>
+    <svg class="orn"><use href="#ornamento" width="220" height="22"/></svg>
+    <p class="texto">Que o novo ano traga <b>mais valorização</b> da Auditoria-Fiscal do Trabalho, novas conquistas para a categoria e mais <b>trabalho digno</b> em Minas.</p>
+    <div class="assina"><strong>SINAIT DS/MG</strong><span>Delegacia Sindical de Minas Gerais</span></div>
+  </div>
+</section>
+
+<script>
+const W = 1080, H = 1350;
+const gerador = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+function ouro(ctx, x0, y0, x1, y1) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  [[0, '#9c6a22'], [.3, '#e8c574'], [.48, '#f8e7b4'], [.66, '#c08b35'], [.85, '#e3bd68'], [1, '#8f5f1c']].forEach(([o, c]) => g.addColorStop(o, c));
+  return g;
+}
+function fundo(ctx, r, focos) {
+  ctx.fillStyle = '#FBF7F1'; ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(540, 560, 80, 540, 600, 900);
+  g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(240,226,206,.55)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // bokeh champanhe, claro e suave
+  for (const [x0, y0, x1, y1, n] of focos) for (let i = 0; i < n; i++) {
+    const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), raio = 22 + r() * 70;
+    const cor = [[233, 196, 128], [244, 214, 160], [240, 170, 110], [250, 232, 200]][Math.floor(r() * 4)].join(',');
+    const a = .12 + r() * .22;
+    ctx.save(); ctx.filter = `blur(${3 + r() * 7}px)`;
+    const gg = ctx.createRadialGradient(x, y, 0, x, y, raio);
+    gg.addColorStop(0, `rgba(${cor},${a * .5})`); gg.addColorStop(.85, `rgba(${cor},${a * .75})`); gg.addColorStop(.97, `rgba(${cor},${a})`); gg.addColorStop(1, `rgba(${cor},0)`);
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+}
+function moldura(ctx) {
+  ctx.save();
+  ctx.strokeStyle = ouro(ctx, 0, 0, W, H); ctx.lineWidth = 2.2; ctx.strokeRect(44, 44, W - 88, H - 88);
+  ctx.lineWidth = 1; ctx.globalAlpha = .7; ctx.strokeRect(56, 56, W - 112, H - 112);
+  ctx.globalAlpha = 1; ctx.fillStyle = ouro(ctx, 0, 0, W, H);
+  for (const [x, y] of [[44, 44], [W - 44, 44], [44, H - 44], [W - 44, H - 44]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 4); ctx.fillRect(-7, -7, 14, 14); ctx.restore(); }
+  ctx.restore();
+}
+function papel(ctx, r) {
+  const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (r() - .5) * 7; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  ctx.putImageData(img, 0, 0);
+}
+// bola de Natal com brilho, reflexo e sombra
+function bola(ctx, x, y, raio, cor, fio) {
+  const [c0, c1, c2] = cor;
+  ctx.save();
+  if (fio) { ctx.strokeStyle = ouro(ctx, x - 2, fio, x + 2, y); ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x, fio); ctx.lineTo(x, y - raio - 16); ctx.stroke(); }
+  // sombra no papel
+  ctx.save(); ctx.filter = 'blur(18px)'; ctx.fillStyle = 'rgba(120,80,40,.18)'; ctx.beginPath(); ctx.ellipse(x + raio * .35, y + raio * .45, raio * .95, raio * .9, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  // corpo
+  let g = ctx.createRadialGradient(x - raio * .35, y - raio * .4, raio * .05, x, y, raio * 1.05);
+  g.addColorStop(0, c0); g.addColorStop(.45, c1); g.addColorStop(1, c2);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2); ctx.fill();
+  // luz rebatida embaixo
+  g = ctx.createRadialGradient(x + raio * .2, y + raio * .75, 0, x + raio * .2, y + raio * .75, raio * .7);
+  g.addColorStop(0, 'rgba(255,235,200,.45)'); g.addColorStop(1, 'rgba(255,235,200,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2); ctx.fill();
+  // reflexo de janela
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2); ctx.clip();
+  ctx.filter = 'blur(2px)'; ctx.fillStyle = 'rgba(255,255,255,.85)';
+  ctx.beginPath(); ctx.ellipse(x - raio * .38, y - raio * .42, raio * .2, raio * .11, -0.7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(x - raio * .2, y - raio * .58, raio * .08, raio * .05, -0.5, 0, Math.PI * 2); ctx.fill();
+  ctx.filter = 'blur(6px)'; ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = raio * .06;
+  ctx.beginPath(); ctx.arc(x, y, raio * .86, Math.PI * .65, Math.PI * 1.05); ctx.stroke();
+  ctx.restore();
+  // tampa dourada
+  const tw = raio * .36, th = raio * .26, ty = y - raio - th * .55;
+  ctx.fillStyle = ouro(ctx, x - tw / 2, 0, x + tw / 2, 0);
+  ctx.beginPath(); ctx.roundRect(x - tw / 2, ty, tw, th, 3); ctx.fill();
+  ctx.strokeStyle = 'rgba(110,70,20,.45)'; ctx.lineWidth = 1;
+  for (let k = 1; k < 5; k++) { const xx = x - tw / 2 + tw * k / 5; ctx.beginPath(); ctx.moveTo(xx, ty + 2); ctx.lineTo(xx, ty + th - 2); ctx.stroke(); }
+  ctx.strokeStyle = ouro(ctx, x - 10, 0, x + 10, 0); ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.ellipse(x, ty - 7, 7, 9, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+const LARANJA = ['#ffb27a', '#e0610f', '#8f3200'];
+const DOURADA = ['#fff1c9', '#d6a54c', '#7d5414'];
+const PEROLA = ['#ffffff', '#efe6da', '#b9a78e'];
+const CHUMBO = ['#8b8b8b', '#3a3a3a', '#141414'];
+
+// ramo de pinheiro em dourado-folha
+function ramo(ctx, r, x0, y0, ang, len, escala = 1) {
+  ctx.save(); ctx.translate(x0, y0); ctx.rotate(ang);
+  const g = ouro(ctx, 0, -40, len, 40);
+  ctx.strokeStyle = g; ctx.lineCap = 'round';
+  ctx.lineWidth = 3.2 * escala; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * .5, -len * .06, len, 0); ctx.stroke();
+  for (let i = 0; i < 70; i++) {
+    const t = .04 + i / 72, x = len * t, y = -len * .06 * 4 * t * (1 - t) * .5;
+    const comp = (34 + r() * 14) * escala * (1 - t * .45);
+    for (const lado of [-1, 1]) {
+      const a = lado * (.75 + r() * .25) + .25;
+      ctx.lineWidth = (1.6 + r() * .8) * escala; ctx.globalAlpha = .85 + r() * .15;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * comp, y + Math.sin(a) * comp); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+function brilhinho(ctx, x, y, t) {
+  ctx.save(); ctx.translate(x, y); ctx.fillStyle = ouro(ctx, -t, -t, t, t);
+  ctx.beginPath(); ctx.moveTo(0, -t); ctx.quadraticCurveTo(t * .12, -t * .12, t, 0); ctx.quadraticCurveTo(t * .12, t * .12, 0, t);
+  ctx.quadraticCurveTo(-t * .12, t * .12, -t, 0); ctx.quadraticCurveTo(-t * .12, -t * .12, 0, -t); ctx.fill(); ctx.restore();
+}
+function fogoOuro(ctx, r, cx, cy, raio, n) {
+  ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + r() * .08, r1 = raio * (.18 + r() * .1), r2 = raio * (.75 + r() * .25);
+    const x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1, x2 = cx + Math.cos(a) * r2, y2 = cy + Math.sin(a) * r2 + raio * .05;
+    const g = ctx.createLinearGradient(x1, y1, x2, y2); g.addColorStop(0, 'rgba(201,150,60,0)'); g.addColorStop(1, i % 4 ? '#c99a45' : '#e07a2e');
+    ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.fillStyle = i % 4 ? '#d9ad5a' : '#e07a2e'; ctx.beginPath(); ctx.arc(x2, y2, 3, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+// 1 · Boas Festas: arranjos nos cantos (ramos dourados + bolas)
+(function () {
+  const ctx = document.getElementById('k1').getContext('2d'), r = gerador(5);
+  fundo(ctx, r, [[0, 0, 1080, 260, 14], [0, 1050, 1080, 1350, 14]]);
+  ramo(ctx, r, -30, 1290, -0.55, 330); ramo(ctx, r, -20, 1180, -0.15, 260, .85); ramo(ctx, r, 60, 1350, -1.05, 240, .8);
+  bola(ctx, 185, 1165, 60, LARANJA); bola(ctx, 92, 1072, 40, PEROLA); bola(ctx, 262, 1292, 30, DOURADA);
+  ramo(ctx, r, 1110, 60, 2.6, 330); ramo(ctx, r, 1100, 170, 2.95, 260, .85); ramo(ctx, r, 1020, -10, 2.1, 240, .8);
+  bola(ctx, 850, 190, 58, DOURADA); bola(ctx, 960, 290, 42, LARANJA); bola(ctx, 760, 110, 34, PEROLA);
+  [[300, 180, 14], [800, 330, 10], [180, 960, 12], [930, 1120, 16], [880, 1220, 9]].forEach(([x, y, t]) => brilhinho(ctx, x, y, t));
+  moldura(ctx); papel(ctx, r);
+})();
+
+// 2 · Natal: bolas penduradas do topo, em alturas diferentes
+(function () {
+  const ctx = document.getElementById('k2').getContext('2d'), r = gerador(9);
+  fundo(ctx, r, [[0, 0, 1080, 420, 26], [0, 1100, 1080, 1350, 10]]);
+  ramo(ctx, r, -40, 30, .12, 1160, 1.05);
+  const bolas = [[190, 250, 58, LARANJA], [340, 175, 40, PEROLA], [470, 330, 70, DOURADA], [620, 205, 46, LARANJA], [770, 300, 62, PEROLA], [905, 190, 44, DOURADA]];
+  bolas.forEach(([x, y, rr, c]) => bola(ctx, x, y, rr, c, 44));
+  ramo(ctx, r, 1120, 70, 3.05, 520, .9);
+  [[260, 400, 12], [560, 120, 10], [840, 420, 14], [120, 1180, 12], [960, 1160, 14], [540, 430, 8]].forEach(([x, y, t]) => brilhinho(ctx, x, y, t));
+  moldura(ctx); papel(ctx, r);
+})();
+
+// 3 · Ano Novo: fogos em dourado-folha, brilhos e bokeh champanhe
+(function () {
+  const ctx = document.getElementById('k3').getContext('2d'), r = gerador(13);
+  fundo(ctx, r, [[0, 0, 1080, 400, 18], [0, 950, 1080, 1350, 18]]);
+  fogoOuro(ctx, r, 175, 230, 120, 40); fogoOuro(ctx, r, 925, 260, 140, 44); fogoOuro(ctx, r, 300, 120, 50, 22);
+  fogoOuro(ctx, r, 150, 1130, 90, 32); fogoOuro(ctx, r, 940, 1100, 110, 36);
+  [[420, 140, 12], [700, 120, 10], [80, 420, 9], [1000, 470, 12], [260, 1240, 12], [820, 1250, 10], [540, 1210, 8]].forEach(([x, y, t]) => brilhinho(ctx, x, y, t));
+  moldura(ctx); papel(ctx, r);
+})();
+</script>
+</body>
+</html>
