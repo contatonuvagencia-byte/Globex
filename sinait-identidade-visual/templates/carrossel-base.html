@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SINAIT DS/MG · template de carrossel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap">
+<style>
+/* Template base SINAIT DS/MG · 1080x1350. Cada <section class="slide" data-out="arquivo.png"> vira um PNG.
+   Exportar: node exportar.cjs carrossel-base.html artes  (os logos precisam estar na mesma pasta ou ajuste o src) */
+:root {
+  --laranja: #cc4e00; --laranja-claro: #f37c28; --preto: #200100; --creme: #F6F4F2;
+  --gelo: #F5F5F5; --chumbo: #2B2B2B; --preto-neutro: #111111;
+  --creme-70: rgba(246,244,242,.74); --chumbo-70: rgba(43,43,43,.7);
+  --f-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #0e0000; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; font-family: var(--f-body); }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; padding: 0 96px; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--creme); }
+.slide::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.slide > * { position: relative; }
+
+/* fundos */
+.s-preto { background: var(--preto); }
+.s-preto::before { background: radial-gradient(70% 45% at 85% 105%, rgba(204,78,0,.6) 0%, rgba(204,78,0,.16) 50%, transparent 78%), radial-gradient(45% 30% at 0% 0%, rgba(204,78,0,.18) 0%, transparent 70%); }
+.s-preto.alt::before { background: radial-gradient(70% 45% at 10% 105%, rgba(204,78,0,.55) 0%, rgba(204,78,0,.14) 50%, transparent 78%), radial-gradient(45% 30% at 100% 0%, rgba(204,78,0,.18) 0%, transparent 70%); }
+.s-creme { background: var(--creme); color: var(--preto); }
+.s-branco { background: var(--gelo); color: var(--chumbo); }
+.s-branco::before { background: radial-gradient(60% 35% at 100% 100%, rgba(204,78,0,.09) 0%, transparent 70%); }
+.s-laranja { background: var(--laranja); }
+.s-laranja::before { background: radial-gradient(70% 50% at 100% 0%, rgba(243,124,40,.65) 0%, transparent 70%), radial-gradient(60% 40% at 0% 100%, rgba(32,1,0,.35) 0%, transparent 70%); }
+.s-chumbo { background: var(--chumbo); }
+.s-chumbo::before { background: radial-gradient(70% 45% at 90% 105%, rgba(204,78,0,.35) 0%, transparent 72%); }
+
+/* estrutura */
+.logo { width: 150px; margin-top: 70px; flex: none; }
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 40px; width: 100%; }
+.foot { flex: none; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding-bottom: 56px; font-size: 22px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.foot .src { letter-spacing: .02em; text-transform: none; font-weight: 500; font-size: 20px; text-align: left; max-width: 760px; }
+
+/* tipografia */
+.eyebrow { font-size: 26px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--laranja-claro); }
+.s-creme .eyebrow, .s-branco .eyebrow { color: var(--laranja); }
+.s-laranja .eyebrow { color: var(--preto); }
+h1, h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 { font-size: 150px; } h2 { font-size: 104px; }
+.lar { color: var(--laranja-claro); } .s-creme .lar, .s-branco .lar { color: var(--laranja); }
+p { margin: 0; }
+.lead { font-size: 44px; line-height: 1.32; font-weight: 600; max-width: 860px; text-wrap: balance; }
+.txt { font-size: 38px; line-height: 1.4; font-weight: 500; max-width: 860px; text-wrap: balance; }
+.stat { font-family: var(--f-display); font-size: 300px; line-height: .95; color: var(--laranja-claro); }
+.s-creme .stat, .s-branco .stat { color: var(--laranja); }
+
+/* elementos da marca */
+.faixa { display: inline-block; background: var(--laranja); color: var(--creme); padding: .02em .16em .06em; transform: rotate(-3deg); margin-block: .1em .2em; white-space: nowrap; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+.s-laranja .faixa { background: var(--preto); }
+.pill { display: inline-block; background: var(--creme); color: var(--laranja); font-weight: 800; font-size: 46px; padding: 20px 46px; border-radius: 999px; }
+.s-creme .pill, .s-branco .pill { background: var(--laranja); color: var(--creme); }
+.alerta { font-style: italic; font-weight: 600; font-size: 38px; line-height: 1.38; max-width: 860px; border-top: 4px solid var(--laranja); padding-top: 34px; text-wrap: balance; }
+.ghost { position: absolute !important; left: -40px; right: -40px; bottom: 120px; font-family: var(--f-display); font-size: 300px; line-height: .9; text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px rgba(246,244,242,.07); white-space: nowrap; }
+.s-creme .ghost, .s-branco .ghost { -webkit-text-stroke-color: rgba(43,43,43,.06); }
+.lista { list-style: none; margin: 0; padding: 0; width: 100%; text-align: left; }
+.lista li { display: grid; grid-template-columns: 70px 1fr; align-items: start; gap: 20px; padding-block: 30px; border-top: 3px solid rgba(246,244,242,.16); font-size: 40px; line-height: 1.3; font-weight: 600; }
+.lista li:last-child { border-bottom: 3px solid rgba(246,244,242,.16); }
+.lista .seta { font-family: var(--f-display); color: var(--laranja-claro); font-size: 52px; line-height: 1; }
+.s-laranja .lista .seta { color: var(--preto); }
+.s-laranja .lista li { border-color: rgba(246,244,242,.3); }
+</style>
+</head>
+<body>
+
+<!-- 1 · capa (preto) -->
+<section class="slide s-preto" data-out="exemplo_01.png">
+  <img class="logo" src="../assets/logo-sinait-dsmg-claro.png" alt="SINAIT DS/MG">
+  <div class="ghost">Inclusão</div>
+  <div class="body">
+    <h1>Título da <span class="lar">capa.</span></h1>
+    <p class="lead">Frase de apoio com a <span class="faixa">palavra-chave</span> em destaque.</p>
+    <p class="alerta">Frase de alerta em itálico, abaixo do filete laranja.</p>
+  </div>
+  <div class="foot"><span>Educação trabalhista</span><span>Arraste →</span></div>
+</section>
+
+<!-- 2 · interno (creme) -->
+<section class="slide s-creme" data-out="exemplo_02.png">
+  <img class="logo" src="../assets/logo-sinait-dsmg-escuro.png" alt="SINAIT DS/MG">
+  <div class="body">
+    <span class="eyebrow">Rótulo do slide</span>
+    <h2>Título com <span class="faixa">faixa</span></h2>
+    <p class="txt">Texto de apoio com o dado principal.*</p>
+  </div>
+  <div class="foot"><span class="src">*Fonte: Lei nº 0.000/0000, art. 0.</span><span>2/4</span></div>
+</section>
+
+<!-- 3 · interno (laranja) com lista -->
+<section class="slide s-laranja" data-out="exemplo_03.png">
+  <img class="logo" src="../assets/logo-sinait-dsmg-claro.png" alt="SINAIT DS/MG">
+  <div class="body">
+    <h2>Fique <span class="faixa">atento</span></h2>
+    <ul class="lista">
+      <li><span class="seta">→</span>Primeiro item da lista</li>
+      <li><span class="seta">→</span>Segundo item da lista</li>
+      <li><span class="seta">→</span>Terceiro item da lista</li>
+    </ul>
+  </div>
+  <div class="foot"><span>3/4</span><span>Arraste →</span></div>
+</section>
+
+<!-- 4 · CTA (preto) -->
+<section class="slide s-preto alt" data-out="exemplo_04.png">
+  <img class="logo" src="../assets/logo-sinait-dsmg-claro.png" alt="SINAIT DS/MG">
+  <div class="body">
+    <h2>Aconteceu com <span class="faixa">você?</span></h2>
+    <p class="txt">Denuncie pelo Sistema Ipê (MTE).</p>
+    <span class="pill">@sinaitmg</span>
+  </div>
+  <div class="foot"><span></span><span>4/4</span></div>
+</section>
+
+</body>
+</html>
