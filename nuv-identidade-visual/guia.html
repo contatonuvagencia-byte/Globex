@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NUV guia de identidade visual</title>
+<style>
+  /* Guia visual de identidade da NUV, diagramado no próprio estilo da marca (páginas 1080x1350).
+     Fonte única das regras: .claude/skills/nuv-identidade-visual/SKILL.md */
+  @font-face { font-family: 'Title'; font-weight: 900; src: url(../.claude/skills/nuv-identidade-visual/assets/fonts/inter-tight-latin-900-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'TitleI'; font-style: italic; font-weight: 300; src: url(../.claude/skills/nuv-identidade-visual/assets/fonts/inter-tight-latin-300-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Comfortaa'; font-weight: 400; src: url(../.claude/skills/nuv-identidade-visual/assets/fonts/comfortaa-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Comfortaa'; font-weight: 700; src: url(../.claude/skills/nuv-identidade-visual/assets/fonts/comfortaa-latin-700-normal.woff2) format('woff2'); }
+  :root { --off: #EFEAE4; --beige: #CBC5B9; --navy: #0A2540; --indigo: #313D65; }
+  * { box-sizing: border-box; }
+  @page { size: 1080px 1350px; margin: 0; }
+  body { margin: 0; background: #222; }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Comfortaa', sans-serif; background: var(--off); color: var(--navy); page-break-after: always; break-after: page; }
+  .abs { position: absolute; }
+  .H { font-family: 'Title', sans-serif; font-weight: 900; text-transform: lowercase; letter-spacing: -.055em; word-spacing: .12em; line-height: .9; }
+  .H em, em.i { font-family: 'TitleI', sans-serif; font-style: italic; font-weight: 300; letter-spacing: -.04em; }
+  .s { font-weight: 400; font-size: 19px; letter-spacing: .03em; line-height: 1.28; text-transform: uppercase; }
+  .lead { font-size: 30px; line-height: 1.4; }
+  .lead b, .t b { font-weight: 700; }
+  .t { font-size: 23px; line-height: 1.45; }
+  .tex { position: absolute; inset: 0; background: url(../.claude/skills/nuv-identidade-visual/assets/textura-ripada.jpg) center / cover; }
+  .grain::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .28  0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  .grain.dark::after { mix-blend-mode: screen; opacity: .35; }
+  .th { position: absolute; border-radius: 10px; background-size: cover; background-position: center top; box-shadow: 0 24px 40px -20px rgba(10,37,64,.5), 0 6px 14px -6px rgba(10,37,64,.25); }
+  .dark .th { box-shadow: 0 24px 40px -18px rgba(0,0,0,.6); }
+  .cap { position: absolute; font-size: 18px; line-height: 1.3; }
+  .cap b { font-weight: 700; display: block; font-size: 19px; }
+  .row { display: flex; justify-content: space-between; border-top: 1.5px solid currentColor; padding: 14px 0; font-size: 22px; }
+  .chip { display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 18px 30px; font-weight: 700; font-size: 22px; }
+</style>
+</head>
+<body>
+<script>
+const C = { off: '#EFEAE4', beige: '#CBC5B9', navy: '#0A2540', indigo: '#313D65' };
+const EX = n => `../.claude/skills/nuv-identidade-visual/exemplos/${n}.jpg`;
+const BRAND = c => `<div class="abs" style="left:66px;top:62px;font-weight:700;font-size:20px;letter-spacing:.06em;color:${c}">NUV</div>`;
+const LAB = (t, c) => `<div class="abs s" style="right:66px;top:62px;text-align:right;color:${c}">${t}</div>`;
+const FOOT = (t, c) => `<div class="abs s" style="left:66px;bottom:70px;color:${c}">${t}</div>`;
+const PG = (n, c) => `<div class="abs s" style="right:66px;bottom:70px;color:${c}">${String(n).padStart(2, '0')} / 15</div>`;
+const ARROWSVG = (c, w = 72) => `<svg width="${w}" height="30" viewBox="0 0 72 30"><path d="M2 15h66M54 2l14 13-14 13" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ELLIPSE = (w, h, c, sw = 5) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><path d="M${w * .18} ${h * .2}C${w * .55} ${-h * .08} ${w * 1.02} ${h * .12} ${w * .98} ${h * .5}C${w * .95} ${h * .92} ${w * .3} ${h * 1.04} ${w * .06} ${h * .72}C${-w * .08} ${h * .5} ${w * .12} ${h * .16} ${w * .5} ${h * .08}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
+const PLANE = c => `<svg width="26" height="26" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4z" fill="${c}"/></svg>`;
+const NUM = (t, c) => `<div class="abs" style="left:62px;top:150px;font:300 italic 58px 'TitleI';letter-spacing:-.02em;color:${c}">${t}</div>`;
+const TITLE = (lines, c, top = 220, size = 104) => lines.map((l, i) => `<div class="abs H" style="left:58px;top:${top + i * size * .9}px;font-size:${size}px;white-space:nowrap;color:${c}">${l}</div>`).join('');
+const TH = (n, x, y, w, ratio = 1.25, rot = 0) => `<div class="th" style="left:${x}px;top:${y}px;width:${w}px;height:${w * ratio}px;background-image:url(${EX(n)});transform:rotate(${rot}deg)"></div>`;
+const CAP = (x, y, w, b, t, c) => `<div class="cap" style="left:${x}px;top:${y}px;width:${w}px;color:${c}"><b>${b}</b>${t}</div>`;
+
+const PAGES = [
+  // 1 · capa
+  ['', `<div class="tex"></div>${BRAND(C.navy)}${LAB('guia de<br>marca', C.navy)}
+    <div class="abs H" style="left:58px;top:260px;width:960px;font-size:190px;color:${C.navy}">identidade visual <em>da nuv.</em></div>
+    ${FOOT('cores, fontes, grid, fotos,<br>formatos e exemplos · dez 2026', C.navy)}
+    <div class="abs" style="right:66px;bottom:74px">${ARROWSVG(C.navy)}</div>`],
+
+  // 2 · sumário
+  ['grain', `${BRAND(C.navy)}${LAB('sumário', C.navy)}
+    ${TITLE(['o que tem <em>aqui.</em>'], C.navy, 160, 118)}
+    <div class="abs" style="left:66px;top:360px;width:948px;color:${C.navy}">
+      ${[['essência', 'quem fala e como a marca se comporta'], ['paleta', 'as 4 cores, valores e proporção'], ['contraste', 'o que pode e o que não pode'], ['tipografia', 'fontes, pesos e escala'], ['título-assinatura', 'minúsculo pesado + itálico fino'], ['grid', 'margens e posições fixas'], ['elementos', 'elipse, setas, chip, textura, grão'], ['fotografia', 'tratamento e regras'], ['tipos de slide', 'os layouts aprovados'], ['formatos', 'stories, reels e destaques'], ['faça / não faça', 'o que a isabela aprova e rejeita'], ['produção', 'arquivos, render e entrega']].map(([a, b], i) =>
+        `<div class="row"><span><em class="i" style="font-size:26px;margin-right:18px;color:${C.indigo}">${String(i + 3).padStart(2, '0')}</em><b style="font-weight:700">${a}</b></span><span style="color:${C.indigo}">${b}</span></div>`).join('')}
+    </div>${PG(2, C.navy)}`],
+
+  // 3 · essência
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.navy}"></div>${BRAND(C.off)}${LAB('essência', C.off)}${NUM('03', C.beige)}
+    ${TITLE(['editorial, direta', 'e <em>com respiro.</em>'], C.off)}
+    <div class="abs lead" style="left:66px;top:450px;width:900px;color:${C.off}">A NUV fala com <b>donos de negócio.</b> Tipografia forte e minúscula faz o trabalho pesado, a cor é sóbria e as fotos são escuras e quentes.</div>
+    ${[['um destaque por slide', 'Uma ideia, um título, no máximo uma frase de apoio.'], ['tipografia protagonista', 'Título grande; uma palavra em itálico fino.'], ['respiro', 'Margem de 66 px e muito espaço vazio.'], ['bem trabalhado', 'Fotos, textura, mockup e camadas. Nunca genérico.']].map(([a, b], i) => `
+      <div class="abs" style="left:${66 + (i % 2) * 484}px;top:${680 + Math.floor(i / 2) * 210}px;width:440px;color:${C.off}">
+        <div class="H" style="font-size:44px">${a}</div><div class="t" style="margin-top:12px;color:${C.beige}">${b}</div></div>`).join('')}
+    <div class="abs H" style="left:66px;top:1130px;font-size:52px;color:${C.beige}"><em>hold the vision. trust the process.</em></div>
+    ${FOOT('agencianuv.com.br · @nuv.social', C.off)}${PG(3, C.off)}`],
+
+  // 4 · paleta
+  ['grain', `${BRAND(C.navy)}${LAB('paleta', C.navy)}${NUM('04', C.indigo)}
+    ${TITLE(['quatro cores.', '<em>e só.</em>'], C.navy)}
+    ${[['azul-marinho', '#0A2540', '10 · 37 · 64', '84 · 42 · 0 · 75', 'principal: títulos, fundos de bloco, fechamento', C.navy, C.off],
+       ['índigo', '#313D65', '49 · 61 · 101', '51 · 40 · 0 · 60', 'secundária: fundos, números, detalhes', C.indigo, C.off],
+       ['off-white', '#EFEAE4', '239 · 234 · 228', '0 · 2 · 5 · 6', 'fundo claro e texto sobre escuro', C.off, C.navy],
+       ['bege', '#CBC5B9', '203 · 197 · 185', '0 · 3 · 9 · 20', 'destaques: elipse, chip, botão', C.beige, C.navy]].map(([n, hx, rgb, cmyk, uso, bg, fg], i) => `
+      <div class="abs" style="left:${66 + i * 240}px;top:450px;width:222px;height:560px;border-radius:18px;background:${bg};color:${fg};padding:26px 22px;${bg === C.off ? 'box-shadow:inset 0 0 0 2px rgba(10,37,64,.15)' : ''}">
+        <div class="H" style="font-size:40px">${n}</div>
+        <div style="position:absolute;left:22px;right:22px;bottom:24px;font-size:17px;line-height:1.5">
+          <b style="font:700 26px 'Comfortaa';display:block;margin-bottom:8px">${hx}</b>RGB ${rgb}<br>CMYK ${cmyk}<div style="margin-top:12px;opacity:.85">${uso}</div></div></div>`).join('')}
+    <div class="abs" style="left:66px;top:1060px;width:948px;height:34px;border-radius:17px;overflow:hidden;display:flex">
+      <i style="flex:45;background:${C.off};box-shadow:inset 0 0 0 2px rgba(10,37,64,.15)"></i><i style="flex:30;background:${C.navy}"></i><i style="flex:15;background:${C.indigo}"></i><i style="flex:10;background:${C.beige}"></i></div>
+    <div class="abs t" style="left:66px;top:1112px;width:948px">Proporção num carrossel: <b>45% off-white ou foto, 30% azul-marinho, 15% índigo, 10% bege.</b> Alterne o fundo a cada 1–2 slides.</div>
+    ${PG(4, C.navy)}`],
+
+  // 5 · contraste
+  ['grain', `<div class="abs" style="inset:0;background:${C.beige}"></div>${BRAND(C.navy)}${LAB('contraste', C.navy)}${NUM('05', C.indigo)}
+    ${TITLE(['texto sobre fundo:', '<em>o que funciona.</em>'], C.navy)}
+    ${[[C.off, C.navy, 'azul-marinho / off-white', '13,0:1', 1], [C.navy, C.off, 'off-white / azul-marinho', '13,0:1', 1], [C.indigo, C.off, 'off-white / índigo', '8,8:1', 1], [C.beige, C.navy, 'azul-marinho / bege', '9,0:1', 1], [C.navy, C.beige, 'bege / azul-marinho', '9,0:1', 1], [C.indigo, C.beige, 'bege / índigo', '6,2:1', 1], [C.navy, C.indigo, 'índigo / azul-marinho', '1,5:1', 0], [C.off, C.beige, 'bege / off-white', '1,4:1', 0]].map(([bg, fg, n, r, ok], i) => `
+      <div class="abs" style="left:${66 + (i % 4) * 240}px;top:${460 + Math.floor(i / 4) * 330}px;width:222px;height:300px;border-radius:18px;background:${bg};padding:22px;${bg === C.beige ? 'box-shadow:inset 0 0 0 2px rgba(10,37,64,.25)' : ''}">
+        <div class="H" style="font-size:110px;color:${fg}">aa</div>
+        <div style="position:absolute;left:22px;bottom:22px;right:22px;font-size:16px;line-height:1.35;color:${ok ? fg : (bg === C.off ? C.navy : C.off)}"><b style="font-size:24px;display:block">${ok ? '' : '✕ '}${r}</b>${n}${ok ? '' : '<br>não usar em texto'}</div></div>`).join('')}
+    <div class="abs t" style="left:66px;top:1140px;width:948px">Índigo sobre azul-marinho e bege sobre off-white <b>só como forma decorativa</b> (círculos, título “fantasma” gigante).</div>
+    ${PG(5, C.navy)}`],
+
+  // 6 · tipografia
+  ['grain', `${BRAND(C.navy)}${LAB('tipografia', C.navy)}${NUM('06', C.indigo)}
+    ${TITLE(['duas famílias,', '<em>quatro pesos.</em>'], C.navy)}
+    <div class="abs" style="left:66px;top:450px;width:948px">
+      <div class="row" style="color:${C.navy}"><span><b>Inter Tight Black 900</b> · títulos, sempre minúsculo</span><span>-0,055em · lh .9</span></div>
+      <div class="H" style="font-size:120px;margin:6px 0 18px">aa bb cc 123</div>
+      <div class="row" style="color:${C.navy}"><span><b>Inter Tight Light 300 itálico</b> · destaque no título, números</span><span>-0,04em</span></div>
+      <div class="H" style="font-size:120px;margin:6px 0 18px"><em>aa bb cc 123</em></div>
+      <div class="row" style="color:${C.navy}"><span><b>Comfortaa 400 / 700</b> · apoio, lead, rótulos</span><span>lh 1,4</span></div>
+      <div style="font-size:44px;margin:14px 0 6px">Texto de apoio com <b>a parte que importa.</b></div>
+      <div class="s" style="font-size:21px;margin-top:18px">RÓTULO EM CAIXA ALTA · 19–21 PX · +0,03EM</div>
+    </div>
+    <div class="abs" style="left:66px;top:1060px;width:948px;color:${C.navy}">
+      ${[['capa', '136–230'], ['miolo', '92–140'], ['fechamento', '128–170'], ['lead', '30–32'], ['apoio', '22–26'], ['rótulo', '19–21']].map(([a, b]) => `<span style="display:inline-block;width:316px;font-size:18px;line-height:1.4;margin-bottom:14px"><b style="display:block;font-size:24px">${b}</b>${a} (px)</span>`).join('')}
+    </div>${PG(6, C.navy)}`],
+
+  // 7 · título-assinatura
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.indigo}"></div>${BRAND(C.off)}${LAB('título-<br>assinatura', C.off)}${NUM('07', C.beige)}
+    ${TITLE(['pesado, minúsculo,', '<em>uma virada fina.</em>'], C.off)}
+    <div class="abs t" style="left:66px;top:440px;width:900px;color:${C.beige}">O itálico vai na palavra que carrega a emoção ou a virada. Título afirmativo termina com ponto. Quebre as linhas à mão.</div>
+    ${[['saiu do forno <em>na nuv.</em>', 86], ['o algoritmo entrega.<br>o resto é <em>estratégia.</em>', 76], ['e o site <em>também.</em>', 86]].map(([t, s], i) => `<div class="abs H" style="left:58px;top:${590 + i * 170}px;font-size:${s}px;color:${C.off}">${t}</div>`).join('')}
+    <div class="abs" style="left:66px;top:1100px;width:440px;color:${C.off}"><div class="H" style="font-size:40px;color:${C.beige}">✕ evite</div><div class="t" style="margin-top:8px">CAIXA ALTA, Comfortaa no título, dois itálicos, título com mais de 3 linhas.</div></div>
+    <div class="abs" style="left:560px;top:1100px;width:450px;color:${C.off}"><div class="H" style="font-size:40px;color:${C.beige}">✓ prefira</div><div class="t" style="margin-top:8px">2 linhas, 3–6 palavras, uma ideia, ponto final.</div></div>
+    ${PG(7, C.off)}`],
+
+  // 8 · grid
+  ['grain', `${BRAND(C.navy)}${LAB('grid', C.navy)}${NUM('08', C.indigo)}
+    ${TITLE(['tudo no <em>lugar certo.</em>'], C.navy)}
+    <div class="abs" style="left:66px;top:360px;width:520px;height:650px;border-radius:12px;background:#fff;box-shadow:0 24px 40px -20px rgba(10,37,64,.4);overflow:hidden">
+      <div class="abs" style="left:31.8px;top:0;bottom:0;border-left:1.5px dashed #c66"></div><div class="abs" style="right:31.8px;top:0;bottom:0;border-left:1.5px dashed #c66"></div>
+      <div class="abs" style="left:32px;top:30px;font:700 10px 'Comfortaa';letter-spacing:.06em">NUV</div>
+      <div class="abs s" style="right:32px;top:30px;font-size:9px;text-align:right">RÓTULO<br>EMPILHADO</div>
+      <div class="abs" style="left:30px;top:72px;font:300 italic 26px 'TitleI'">01</div>
+      <div class="abs H" style="left:28px;top:106px;font-size:56px">título <em>aqui.</em></div>
+      <div class="abs" style="left:32px;top:180px;font-size:14px;width:380px;line-height:1.4">Frase de apoio, curta.</div>
+      <div class="abs" style="left:32px;top:260px;right:32px;bottom:90px;border:1.5px dashed ${C.indigo};border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:${C.indigo}">área de foto / mockup / respiro</div>
+      <div class="abs s" style="left:32px;bottom:34px;font-size:9px">RODAPÉ</div>
+      <div class="abs" style="right:32px;bottom:34px">${ARROWSVG(C.navy, 36).replace('width="36" height="30"', 'width="36" height="15"')}</div>
+    </div>
+    <div class="abs" style="left:630px;top:360px;width:384px;color:${C.navy}">
+      ${[['margem', '66 px nas laterais (título em x 58)'], ['NUV', '(66, 62) · Comfortaa 700 · 20 px'], ['rótulo', 'direita 66, topo 62 · caixa alta empilhada'], ['número', 'y ≈ 150 · itálico fino'], ['título', 'y ≈ 160–260'], ['rodapé', '(66, base 70) · caixa alta'], ['seta', 'direita 66, base 74 · 72×30 · não vai no último slide']].map(([a, b]) => `<div class="row" style="font-size:19px;display:block"><b style="display:block;font-size:22px">${a}</b>${b}</div>`).join('')}
+    </div>
+    <div class="abs t" style="left:66px;top:1060px;width:948px">Stories: NUV e rótulo em y 150, rodapé na base 230; <b>conteúdo entre y 250 e 1640.</b> Capas de Reels: <b>tudo entre y 300 e 1600.</b></div>
+    ${PG(8, C.navy)}`],
+
+  // 9 · elementos
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.navy}"></div>${BRAND(C.off)}${LAB('elementos', C.off)}${NUM('09', C.beige)}
+    ${TITLE(['feito à mão,', '<em>com moderação.</em>'], C.off)}
+    <div class="abs H" style="left:96px;top:480px;font-size:90px;color:${C.off}"><span style="position:relative;display:inline-block"><em>aqui</em><span style="position:absolute;left:-28px;top:-10px">${ELLIPSE(230, 110, C.beige)}</span></span></div>
+    ${CAP(66, 610, 300, 'elipse à mão', 'uma palavra por slide, traço 4–5 px', C.beige)}
+    <div class="abs H" style="left:420px;top:480px;font-size:90px;color:${C.off}">isso<div style="height:9px;background:${C.beige};margin-top:4px;width:190px"></div></div>
+    ${CAP(420, 610, 260, 'sublinhado grosso', 'alternativa à elipse', C.beige)}
+    <div class="abs" style="left:740px;top:500px">${ARROWSVG(C.off, 72)}</div>
+    <svg class="abs" style="left:860px;top:470px" width="140" height="90"><path d="M10 80Q60 0 128 40M110 30L128 40L114 56" fill="none" stroke="${C.off}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    ${CAP(740, 610, 280, 'setas', 'reta = “arrasta” · curva = apontar no mockup', C.beige)}
+    <div class="abs" style="left:66px;top:740px"><span class="chip" style="background:${C.beige};color:${C.navy}">${PLANE(C.navy)}me chama no direct</span></div>
+    ${CAP(66, 830, 330, 'botão pílula', 'só no fechamento e capas de reels', C.beige)}
+    <div class="abs" style="left:420px;top:750px;transform:rotate(-3deg)"><span class="H" style="display:inline-block;font-size:38px;background:${C.beige};color:${C.navy};padding:4px 16px 10px">salva pra usar</span></div>
+    ${CAP(420, 830, 280, 'chip-gancho', 'frase curta, pode girar -3°', C.beige)}
+    <div class="abs" style="left:740px;top:730px;font:300 italic 80px 'TitleI';color:${C.beige}">01</div>
+    ${CAP(740, 830, 280, 'número de etapa', 'itálico fino', C.beige)}
+    <div class="abs" style="left:66px;top:940px;width:300px;height:180px;border-radius:14px;background:url(../.claude/skills/nuv-identidade-visual/assets/textura-ripada.jpg) center/cover"></div>
+    ${CAP(66, 1135, 300, 'textura ripada', 'capas tipográficas sem a isabela', C.beige)}
+    <div class="abs grain" style="left:420px;top:940px;width:280px;height:180px;border-radius:14px;background:${C.off};overflow:hidden"></div>
+    ${CAP(420, 1135, 280, 'grão', 'fundos sólidos com mockup', C.beige)}
+    <div class="abs" style="left:740px;top:960px;display:flex;gap:26px">
+      ${['<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/>', '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><circle cx="16.5" cy="16.5" r="3.5"/>', '<path d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4zM10.2 12.9l4-4"/>'].map(p => `<svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="${C.off}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`).join('')}</div>
+    ${CAP(740, 1135, 280, 'ícones de linha', 'traço fino, uma cor', C.beige)}
+    ${PG(9, C.off)}`],
+
+  // 10 · fotografia
+  ['grain', `${BRAND(C.navy)}${LAB('fotografia', C.navy)}${NUM('10', C.indigo)}
+    ${TITLE(['escura, quente', '<em>e com respiro.</em>'], C.navy)}
+    ${TH('feed_capa_foto', 66, 450, 290, 1.25, 0)}${TH('feed_miolo_foto', 395, 450, 290)}${TH('feed_servico', 724, 450, 290)}
+    ${CAP(66, 830, 290, 'capa · moody', 'brightness .6 · contrast 1.15 · saturate .85 · sepia .1', C.navy)}
+    ${CAP(395, 830, 290, 'miolo · darkf', 'brightness .66 · contrast 1.12 · saturate .9', C.navy)}
+    ${CAP(724, 830, 290, 'editorial clara', 'título navy na área lisa da foto', C.navy)}
+    <div class="abs t" style="left:66px;top:960px;width:948px;color:${C.navy}">
+      <b>Isabela nas capas</b> quando o assunto é ela ou a NUV. Banco de imagens editorial (mesa, notebook, céu, cidade, café) nos miolos.<br>
+      Texto sempre na <b>área lisa</b> da foto — nunca sobre rosto. <b>Não repetir</b> foto usada recentemente. Exemplo de cliente só real e com permissão; para ilustrar, perfil fictício.</div>
+    ${PG(10, C.navy)}`],
+
+  // 11 · tipos de slide
+  ['grain', `<div class="abs" style="inset:0;background:${C.beige}"></div>${BRAND(C.navy)}${LAB('tipos de<br>slide', C.navy)}${NUM('11', C.indigo)}
+    ${TITLE(['os layouts', '<em>aprovados.</em>'], C.navy)}
+    ${[['feed_capa_textura', 'capa textura'], ['feed_capa_foto', 'capa com foto'], ['feed_bloco_cor', 'bloco de cor'], ['feed_tipografico_claro', 'tipográfico claro'], ['feed_mockup_celular', 'mockup celular'], ['feed_mockup_sites', 'mockup sites'], ['feed_mockup_posts', 'mockup posts'], ['feed_fechamento_elipse', 'fechamento']].map(([n, t], i) => {
+      const x = 66 + (i % 4) * 240, y = 450 + Math.floor(i / 4) * 390;
+      return TH(n, x, y, 220) + CAP(x, y + 285, 220, t, '', C.navy); }).join('')}
+    <div class="abs t" style="left:66px;top:1215px;width:800px;font-size:20px">Carrossel típico (6–8): capa → contexto → 3–5 pontos numerados → resumo “pra salvar” → fechamento.</div>${PG(11, C.navy)}`],
+
+  // 12 · formatos
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.indigo}"></div>${BRAND(C.off)}${LAB('formatos', C.off)}${NUM('12', C.beige)}
+    ${TITLE(['além do feed.'], C.off)}
+    ${[['stories_conteudo', 'stories', '1080×1920 · área segura y 250–1640', 250 / 1920, 1640 / 1920], ['reels_capa_clara', 'capa de reels', '1080×1920 · conteúdo y 300–1600', 300 / 1920, 1600 / 1920], ['reels_capa_foto', 'capa de reels', 'foto cheia + elipse + etiqueta', 300 / 1920, 1600 / 1920], ['destaque_capa', 'capa de destaque', 'foto + cor a .72 + ícone no centro', 0, 0]].map(([n, t, d, a, b], i) => {
+      const x = 66 + i * 240, y = 380, w = 210, h = w * 16 / 9;
+      return TH(n, x, y, w, 16 / 9) + (a ? `<div class="abs" style="left:${x}px;top:${y + h * a}px;width:${w}px;height:${h * (b - a)}px;border:2px dashed ${C.beige};border-radius:4px"></div>` : `<div class="abs" style="left:${x + 15}px;top:${y + h / 2 - 90}px;width:180px;height:180px;border:2px dashed ${C.beige};border-radius:50%"></div>`) + CAP(x, y + h + 24, 220, t, d, C.off); }).join('')}
+    <div class="abs t" style="left:66px;top:1000px;width:948px;color:${C.off}">
+      ${[['post / carrossel', '1080×1350 (4:5)'], ['stories', '1080×1920 · espaço livre pra figurinha no último'], ['capa de reels', '1080×1920 · a grade mostra o recorte 3:4 central'], ['destaques', 'sobre · serviços · como funciona · dúvidas · contato']].map(([a, b]) => `<div class="row" style="border-color:rgba(239,234,228,.35);font-size:21px"><b>${a}</b><span style="color:${C.beige}">${b}</span></div>`).join('')}
+    </div>${PG(12, C.off)}`],
+
+  // 13 · faça / não faça
+  ['grain', `${BRAND(C.navy)}${LAB('faça /<br>não faça', C.navy)}${NUM('13', C.indigo)}
+    ${TITLE(['o que a isabela', '<em>aprova.</em>'], C.navy)}
+    <div class="abs" style="left:66px;top:450px;width:456px;height:720px;border-radius:22px;background:${C.navy};color:${C.off};padding:40px">
+      <div class="H" style="font-size:52px">✓ faça</div>
+      <div class="t" style="margin-top:22px;line-height:1.75">Título minúsculo + um itálico<br>Uma ideia por slide<br>Alternar fundos<br>NUV, rótulo, rodapé e seta<br>Fotos, texturas e mockups<br>Conferir margens no render<br>Foto inédita e tratada<br>Só fatos oficiais da marca</div></div>
+    <div class="abs" style="left:558px;top:450px;width:456px;height:720px;border-radius:22px;background:#fff;color:${C.navy};padding:40px;box-shadow:inset 0 0 0 2px rgba(10,37,64,.12)">
+      <div class="H" style="font-size:52px">✕ não faça</div>
+      <div class="t" style="margin-top:22px;line-height:1.75">Emoji na arte (nem 3D)<br>Cores fora da paleta, neon, degradê<br>Título em caixa alta<br>Dois itálicos ou duas elipses<br>Texto sobre rosto<br>Parágrafo longo no slide<br>Layout genérico de listas<br>Repetir foto recente</div></div>
+    ${PG(13, C.navy)}`],
+
+  // 14 · produção
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.navy}"></div>${BRAND(C.off)}${LAB('produção', C.off)}${NUM('14', C.beige)}
+    ${TITLE(['do html', '<em>ao instagram.</em>'], C.off)}
+    <div class="abs" style="left:66px;top:450px;width:948px;color:${C.off}">
+      ${[['01 · html', 'cada slide é um .post 1080×1350 com elementos absolutos (template em .claude/skills/nuv-identidade-visual/templates)'], ['02 · render', 'Playwright + Chromium, deviceScaleFactor 2, espera fontes e imagens'], ['03 · exporta', 'JPEG JFIF, 4:2:0, sRGB embutido, qualidade 93, tamanho final exato'], ['04 · confere', 'prévia em tira com todos os slides antes de entregar'], ['05 · nomeia', 'NUV_formato_tema_NN.jpg · ex.: NUV_carrossel_portfolio_01.jpg'], ['06 · entrega', 'zip + prévia + sugestão de legenda + o que foi assumido']].map(([a, b]) => `<div class="row" style="border-color:rgba(239,234,228,.35);display:block;padding:18px 0"><b style="display:block;font-size:26px;color:${C.beige}">${a}</b><span style="font-size:22px">${b}</span></div>`).join('')}
+    </div>${PG(14, C.off)}`],
+
+  // 15 · fechamento
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.indigo}"></div>${BRAND(C.off)}${LAB('nuv', C.off)}
+    <div class="abs H" style="left:58px;top:300px;font-size:124px;white-space:nowrap;color:${C.off}">hold the vision.</div>
+    <div class="abs H" style="left:58px;top:430px;font-size:124px;white-space:nowrap;color:${C.off}"><span style="position:relative;display:inline-block"><em>trust the process.</em><span style="position:absolute;left:-30px;top:-14px">${ELLIPSE(960, 150, C.beige)}</span></span></div>
+    <div class="abs lead" style="left:66px;top:720px;width:800px;color:${C.off}">Na dúvida, abra os exemplos aprovados e <b>siga o que já funciona.</b></div>
+    ${FOOT('agencianuv.com.br · @nuv.social', C.off)}${PG(15, C.off)}`],
+];
+PAGES.forEach(([cls, html], i) => {
+  const d = document.createElement('div'); d.className = 'post ' + cls; d.id = `NUV_guia_identidade_${String(i + 1).padStart(2, '0')}`; d.innerHTML = html; document.body.appendChild(d);
+});
+</script>
+</body>
+</html>
