@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NUV saiu do forno</title>
+<style>
+  /* Carrossel "saiu do forno na nuv." — portfólio com os sites e posts que foram ao ar recentemente.
+     Capa igual à do "saiu do forno" (textura ripada). Prints dos trabalhos em fotos-novas/portfolio/. */
+  @font-face { font-family: 'Title'; font-weight: 900; src: url(assets/fonts/inter-tight-latin-900-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'TitleI'; font-style: italic; font-weight: 300; src: url(assets/fonts/inter-tight-latin-300-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Comfortaa'; font-weight: 400; src: url(assets/fonts/comfortaa-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Comfortaa'; font-weight: 700; src: url(assets/fonts/comfortaa-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'UI'; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'UI'; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'UI'; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format('woff2'); }
+  :root { --off: #EFEAE4; --beige: #CBC5B9; --navy: #0A2540; --indigo: #313D65; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #222; display: flex; flex-direction: column; gap: 40px; padding: 40px; }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Comfortaa', sans-serif; flex: none; background: var(--off); color: var(--navy); }
+  .abs { position: absolute; }
+  .grain::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .28  0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  .grain.dark::after { mix-blend-mode: screen; opacity: .35; }
+  .H { font-family: 'Title', sans-serif; font-weight: 900; text-transform: lowercase; letter-spacing: -.055em; word-spacing: .12em; line-height: .9; }
+  .H em { font-family: 'TitleI', sans-serif; font-style: italic; font-weight: 300; letter-spacing: -.04em; }
+  .s { font-weight: 400; font-size: 19px; letter-spacing: .03em; line-height: 1.28; text-transform: uppercase; }
+  .lead { font-size: 32px; line-height: 1.4; }
+  .lead b { font-weight: 700; }
+  .tex { position: absolute; inset: 0; background: url(fotos-novas/textura-ripada.jpg) center / cover; }
+  .shot { position: absolute; border-radius: 14px; background-size: cover; background-position: center top;
+    box-shadow: 0 40px 60px -28px rgba(10,37,64,.55), 0 12px 24px -10px rgba(10,37,64,.3); }
+  .dark .shot { box-shadow: 0 40px 70px -24px rgba(0,0,0,.6), 0 12px 24px -10px rgba(0,0,0,.4); }
+  .br { position: absolute; border-radius: 16px; overflow: hidden; background: #fff;
+    box-shadow: 0 40px 60px -28px rgba(10,37,64,.55), 0 12px 24px -10px rgba(10,37,64,.3); }
+  .dark .br { box-shadow: 0 40px 70px -24px rgba(0,0,0,.6), 0 12px 24px -10px rgba(0,0,0,.4); }
+  .br .tb { height: 40px; background: #ECE8E3; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+  .br .tb i { width: 11px; height: 11px; border-radius: 50%; background: #CBC5B9; }
+  .br .tb span { margin-left: 14px; flex: 1; height: 20px; border-radius: 10px; background: #fff; font: 400 12px/20px 'UI'; color: #888; padding-left: 12px; }
+  .br .pg { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; background-size: 100% auto; background-position: center top; background-repeat: no-repeat; }
+  .chip { position: absolute; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 16px 26px; font-weight: 700; font-size: 22px; }
+  .tag { font-size: 22px; line-height: 1.35; }
+  .tag b { font-weight: 700; }
+</style>
+</head>
+<body>
+<script>
+const C = { off: '#EFEAE4', beige: '#CBC5B9', navy: '#0A2540', indigo: '#313D65' };
+const BRAND = c => `<div class="abs" style="left:66px;top:62px;font-weight:700;font-size:20px;letter-spacing:.06em;color:${c}">NUV</div>`;
+const LAB = (t, c) => `<div class="abs s" style="right:66px;top:62px;text-align:right;color:${c}">${t}</div>`;
+const FOOT = (t, c) => `<div class="abs s" style="left:66px;bottom:70px;color:${c}">${t}</div>`;
+const ARROW = c => `<svg class="abs" style="right:66px;bottom:74px" width="72" height="30" viewBox="0 0 72 30"><path d="M2 15h66M54 2l14 13-14 13" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ELLIPSE = (w, h, c, sw = 5) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><path d="M${w * .18} ${h * .2}C${w * .55} ${-h * .08} ${w * 1.02} ${h * .12} ${w * .98} ${h * .5}C${w * .95} ${h * .92} ${w * .3} ${h * 1.04} ${w * .06} ${h * .72}C${-w * .08} ${h * .5} ${w * .12} ${h * .16} ${w * .5} ${h * .08}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
+const P = n => `fotos-novas/portfolio/${n}.jpg`;
+// print de post 4:5
+const SHOT = (n, x, y, w, rot = 0, z = 1) => `<div class="shot" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 1.25}px;background-image:url(${P(n)});transform:rotate(${rot}deg);z-index:${z}"></div>`;
+// janela de navegador com a página inteira rolando por dentro (mostra o topo)
+const BR = (n, x, y, w, h, url, rot = 0) => `<div class="br" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)"><div class="tb"><i></i><i></i><i></i><span>${url}</span></div><div class="pg" style="background-image:url(${P(n)})"></div></div>`;
+// nome do projeto + o que foi feito
+const TAG = (x, y, nome, oque, c, w = 300) => `<div class="abs tag" style="left:${x}px;top:${y}px;width:${w}px;color:${c}"><b>${nome}</b><br>${oque}</div>`;
+const NUM = (t, c) => `<div class="abs" style="left:62px;top:150px;font:300 italic 58px 'TitleI';letter-spacing:-.02em;color:${c}">${t}</div>`;
+
+const SLIDES = [
+  // 1 · capa igual à do "saiu do forno": textura ripada
+  ['', `<div class="tex"></div>${BRAND(C.navy)}${LAB('portfólio<br>do mês', C.navy)}
+    <div class="abs H" style="left:58px;top:260px;width:960px;font-size:230px;color:${C.navy}">saiu do forno <em>na nuv.</em></div>
+    ${FOOT('os sites e posts que foram<br>pro ar nas últimas semanas', C.navy)}${ARROW(C.navy)}`],
+
+  // 2 · carrossel Carla Vieira Tours
+  ['grain', `${BRAND(C.navy)}${LAB('carrossel<br>turismo', C.navy)}${NUM('01', C.indigo)}
+    <div class="abs H" style="left:58px;top:225px;font-size:92px;white-space:nowrap;color:${C.navy}">notas de <em>santa monica.</em></div>
+    <div class="abs lead" style="left:66px;top:350px;width:820px">Um guia de destino em 6 slides pra <b>Carla Vieira Tours</b>: o píer, a Rota 66 e a Promenade.</div>
+    ${SHOT('cv_03', 40, 590, 400, -7)}${SHOT('cv_05', 640, 590, 400, 7)}${SHOT('cv_01', 290, 540, 500, 0, 2)}
+    ${FOOT('carla vieira tours', C.navy)}`],
+
+  // 3 · os outros slides do mesmo carrossel
+  ['grain', `<div class="abs" style="inset:0;background:${C.beige}"></div>${BRAND(C.navy)}${LAB('carrossel<br>turismo', C.navy)}
+    <div class="abs H" style="left:58px;top:150px;font-size:104px;white-space:nowrap;color:${C.navy}">cada slide <em>com uma</em></div>
+    <div class="abs H" style="left:58px;top:250px;font-size:104px;white-space:nowrap;color:${C.navy}"><em>ideia só.</em></div>
+    ${SHOT('cv_02', 66, 470, 300, -2)}${SHOT('cv_04', 390, 500, 300, 0)}${SHOT('cv_06', 714, 470, 300, 2)}
+    <div class="abs lead" style="left:66px;top:980px;width:900px">Foto boa, texto curto e uma <b>chamada pra planejar a viagem</b> no último slide.</div>
+    ${FOOT('carla vieira tours', C.navy)}${ARROW(C.navy)}`],
+
+  // 4 · site Carla Vieira
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.indigo}"></div>${BRAND(C.off)}${LAB('site<br>turismo', C.off)}${NUM('02', C.beige)}
+    <div class="abs H" style="left:58px;top:220px;font-size:118px;white-space:nowrap;color:${C.off}">e o site</div>
+    <div class="abs H" style="left:58px;top:320px;font-size:118px;white-space:nowrap;color:${C.off}"><em>também.</em></div>
+    <div class="abs lead" style="left:66px;top:480px;width:400px;color:${C.off}">Serviços, prêmios, depoimentos e o <b>WhatsApp a um clique</b>, do topo ao rodapé.</div>
+    ${BR('site_carla', 500, 200, 520, 1080, 'carlavieiratours')}
+    ${FOOT('carla vieira tours', C.off)}`],
+
+  // 5 · três sites
+  ['', `<div class="tex"></div>${BRAND(C.navy)}${LAB('sites', C.navy)}${NUM('03', C.indigo)}
+    <div class="abs H" style="left:58px;top:220px;font-size:104px;white-space:nowrap;color:${C.navy}">sites que <em>saíram</em></div>
+    <div class="abs H" style="left:58px;top:310px;font-size:104px;white-space:nowrap;color:${C.navy}"><em>do forno.</em></div>
+    ${BR('site_moda', 66, 470, 296, 640, 'ateliê')}${BR('site_ana', 392, 470, 296, 640, 'anaeistrup')}${BR('site_vision', 718, 470, 296, 640, 'metodovision')}
+    ${TAG(66, 1135, 'ateliê de moda autoral', 'site institucional', C.navy, 296)}${TAG(392, 1135, 'ana eistrup', 'serviços de estilo', C.navy, 296)}${TAG(718, 1135, 'método vision', 'página de vendas', C.navy, 296)}`],
+
+  // 6 · loja virtual BE.OR
+  ['grain', `${BRAND(C.navy)}${LAB('loja<br>virtual', C.navy)}${NUM('04', C.indigo)}
+    <div class="abs H" style="left:58px;top:220px;font-size:118px;white-space:nowrap;color:${C.navy}">a loja <em>da be.or.</em></div>
+    <div class="abs lead" style="left:66px;top:350px;width:880px">Coleção, categorias e destaques pra <b>quem já chega querendo comprar.</b></div>
+    ${BR('site_beor', 110, 520, 860, 700, 'beor')}
+    ${FOOT('be.or', C.navy)}`],
+
+  // 7 · posts avulsos
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.navy}"></div>${BRAND(C.off)}${LAB('posts', C.off)}${NUM('05', C.beige)}
+    <div class="abs H" style="left:58px;top:220px;font-size:104px;white-space:nowrap;color:${C.off}">nichos diferentes,</div>
+    <div class="abs H" style="left:58px;top:310px;font-size:104px;white-space:nowrap;color:${C.off}"><em>o mesmo cuidado.</em></div>
+    ${SHOT('sinait', 66, 480, 456, -2)}${SHOT('globex', 558, 480, 456, 2)}
+    ${TAG(66, 1080, 'sinait ds/mg', 'sindicato, data comemorativa', C.off, 440)}${TAG(558, 1080, 'globex cargo', 'logística e comércio exterior', C.off, 440)}`],
+
+  // 8 · fechamento
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.indigo}"></div>${BRAND(C.off)}${LAB('vamos<br>conversar', C.off)}
+    <div class="abs H" style="left:58px;top:220px;font-size:128px;white-space:nowrap;color:${C.off}">quer ver o seu</div>
+    <div class="abs H" style="left:58px;top:340px;font-size:128px;white-space:nowrap;color:${C.off}">negócio&nbsp; <span style="position:relative;display:inline-block;margin-left:14px"><em>aqui</em><span style="position:absolute;left:-36px;top:-14px">${ELLIPSE(300, 150, C.beige)}</span></span></div>
+    <div class="abs H" style="left:58px;top:460px;font-size:128px;white-space:nowrap;color:${C.off}">no próximo mês?</div>
+    <div class="chip" style="left:66px;top:700px;background:${C.beige};color:${C.navy};font-size:28px;padding:24px 40px"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4z" fill="${C.navy}"/></svg>me chama no direct</div>
+    ${FOOT('agencianuv.com.br', C.off)}`],
+];
+SLIDES.forEach(([cls, html], i) => {
+  const d = document.createElement('div'); d.className = 'post ' + cls; d.id = `NUV_carrossel_portfolio_${String(i + 1).padStart(2, '0')}`; d.innerHTML = html; document.body.appendChild(d);
+});
+</script>
+</body>
+</html>
