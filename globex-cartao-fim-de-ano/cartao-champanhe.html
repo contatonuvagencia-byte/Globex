@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Globex Cargo — Boas festas (taças de champanhe)</title>
+<style>
+  @font-face { font-family: 'Poppins'; font-weight: 200; src: url(assets/poppins-latin-200-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 300; src: url(assets/montserrat-latin-300-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 400; font-style: italic; src: url(assets/montserrat-latin-400-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 500; src: url(assets/montserrat-latin-500-normal.woff2) format('woff2'); }
+
+  /* Paleta Globex: #131313 #2e402b #52573e #d9c9ba #e7e7e6 — dourado como acento festivo */
+  :root {
+    --verde: #2e402b; --fundo: #0f150e; --bege: #d9c9ba; --gelo: #ece9e2; --ouro: #d6b77e;
+    --foil: linear-gradient(100deg, #9c7a45 0%, #e9d3a0 18%, #c7a264 34%, #fff1d2 50%, #c29c5c 66%, #ecd6a6 84%, #a07d47 100%);
+    --W: 1080px; --H: 1350px;
+    --foto-h: 760px; --foto-pos: 62% 42%;
+    --titulo: 120px; --corpo: 34px; --corpo2: 29px; --assin: 23px; --logo: 168px;
+    --pad-x: 120px; --pad-bottom: 92px;
+    --g-titulo: 30px; --g-p: 22px; --g-rodape: 52px;
+  }
+  body.quadrado {
+    --H: 1080px; --foto-h: 560px; --foto-pos: 62% 38%;
+    --titulo: 96px; --corpo: 28px; --corpo2: 24px; --assin: 20px; --logo: 136px;
+    --pad-x: 130px; --pad-bottom: 72px;
+    --g-titulo: 20px; --g-p: 14px; --g-rodape: 34px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: var(--W); height: var(--H); overflow: hidden; background: var(--fundo); }
+
+  .card { position: relative; width: var(--W); height: var(--H); overflow: hidden;
+    background:
+      radial-gradient(ellipse 90% 45% at 50% 100%, rgba(46,64,43,.55) 0%, rgba(46,64,43,0) 70%),
+      var(--fundo);
+  }
+
+  /* Foto no topo, dissolvendo no fundo verde-escuro */
+  .foto-wrap { position: absolute; left: 0; right: 0; top: 0; height: var(--foto-h);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgba(0,0,0,.6) 72%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgba(0,0,0,.6) 72%, transparent 100%); }
+  .foto { width: 100%; height: 100%; object-fit: cover; object-position: var(--foto-pos);
+    filter: saturate(.92) contrast(1.05) brightness(.95); display: block; }
+  .foto-wrap::after { content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(15,21,14,.25) 0%, rgba(15,21,14,0) 18%, rgba(15,21,14,0) 42%, rgba(15,21,14,.55) 75%, rgba(15,21,14,.8) 100%),
+      radial-gradient(ellipse 120% 90% at 50% 40%, rgba(15,21,14,0) 50%, rgba(15,21,14,.6) 100%);
+  }
+  /* leve véu verde nos tons escuros da foto, para casar com a marca */
+  .foto-wrap::before { content: ''; position: absolute; inset: 0; z-index: 1;
+    background: var(--verde); mix-blend-mode: soft-light; opacity: .55; }
+
+  /* Moldura dourada dupla */
+  .moldura { position: absolute; inset: 32px; border: 1.5px solid rgba(214,183,126,.5); border-radius: 3px; }
+  .moldura::after { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(214,183,126,.2); }
+
+  .conteudo {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-end; text-align: center; padding: 0 var(--pad-x) var(--pad-bottom);
+  }
+  .estrela { width: 30px; height: 30px; margin-bottom: 20px; }
+  body.quadrado .estrela { width: 24px; height: 24px; margin-bottom: 12px; }
+  h1 {
+    font-family: 'Poppins', sans-serif; font-weight: 200; font-size: var(--titulo);
+    line-height: 1; letter-spacing: -1px; white-space: nowrap;
+    background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 10px rgba(0,0,0,.55)) drop-shadow(0 0 28px rgba(233,211,160,.2));
+  }
+  .filete { display: flex; align-items: center; gap: 14px; margin: var(--g-titulo) 0 calc(var(--g-titulo) + 6px); }
+  .filete i { display: block; width: 72px; height: 1px; background: linear-gradient(90deg, transparent, var(--ouro)); }
+  .filete i:last-child { transform: scaleX(-1); }
+  .filete b { display: block; width: 6px; height: 6px; transform: rotate(45deg); background: var(--ouro); }
+
+  p.mensagem { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: var(--corpo);
+    line-height: 1.58; color: var(--gelo); text-wrap: balance; margin-bottom: var(--g-p); }
+  p.agradecimento { font-family: 'Montserrat', sans-serif; font-weight: 400; font-style: italic;
+    font-size: var(--corpo2); line-height: 1.58; color: var(--bege); text-wrap: balance; }
+
+  .rodape { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: var(--g-rodape); }
+  body.quadrado .rodape { gap: 12px; }
+  .assinatura { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: var(--assin); letter-spacing: 1.5px;
+    background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .logo { width: var(--logo); height: auto; display: block; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="foto-wrap"><img class="foto" src="assets/foto-tacas-champanhe.jpg" alt=""></div>
+  <div class="moldura"></div>
+
+  <div class="conteudo">
+    <svg class="estrela" viewBox="0 0 34 34" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff1d2"/><stop offset=".5" stop-color="#d6b77e"/><stop offset="1" stop-color="#a07d47"/>
+      </linearGradient></defs>
+      <path d="M17 0 C18.3 11 23 15.7 34 17 C23 18.3 18.3 23 17 34 C15.7 23 11 18.3 0 17 C11 15.7 15.7 11 17 0Z" fill="url(#g)"/>
+    </svg>
+    <h1>Boas festas!</h1>
+    <div class="filete"><i></i><b></b><i></i></div>
+    <p class="mensagem">Que 2026 termine com gratidão e 2027 comece com novos caminhos, grandes conquistas e muitas entregas pela frente.</p>
+    <p class="agradecimento">Obrigada pela confiança e pela parceria ao longo deste ano.</p>
+    <div class="rodape">
+      <div class="assinatura">— Equipe Globex Cargo</div>
+      <img class="logo" src="assets/logo-globex.png" alt="Globex Cargo">
+    </div>
+  </div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get('formato') === 'quadrado') document.body.classList.add('quadrado');
+</script>
+</body>
+</html>

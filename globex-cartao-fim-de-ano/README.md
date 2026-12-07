@@ -16,6 +16,11 @@ Se houver o logo em vetor/alta, basta substituir esse arquivo e rodar de novo.
 (`assets/foto-pinheiro-luzes.jpg`, Unsplash, licença gratuita Unsplash), tratada para o verde da marca,
 painel em arco com vidro escuro e filete dourado duplo, título em dourado metálico.
 
+## Versão com taças de champanhe
+`cartao-champanhe.html` → `out/globex-boas-festas-champanhe-1080x1350` e `-1080x1080` (PNG e JPG).
+Foto de taças sendo servidas sobre fundo escuro (`assets/foto-tacas-champanhe.jpg`, Alexander Naglestad / Unsplash,
+licença gratuita Unsplash) no topo, dissolvendo no verde-escuro; texto embaixo, moldura dourada dupla.
+
 A primeira versão (sem foto) está em `cartao-v1.html` e `out/v1-sem-foto/`.
 
 Gerar: `node render.mjs` (precisa do Playwright).
