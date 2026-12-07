@@ -11,4 +11,11 @@ fontes Poppins (título) e Montserrat (texto). Dourado como acento festivo.
 O logo (`assets/logo-globex.png`) foi extraído da assinatura de e-mail da Globex (169 px) e ampliado.
 Se houver o logo em vetor/alta, basta substituir esse arquivo e rodar de novo.
 
+## Versão atual (com foto)
+`cartao.html` — foto de fundo de galhos de pinheiro com pequenas luzes douradas
+(`assets/foto-pinheiro-luzes.jpg`, Unsplash, licença gratuita Unsplash), tratada para o verde da marca,
+painel em arco com vidro escuro e filete dourado duplo, título em dourado metálico.
+
+A primeira versão (sem foto) está em `cartao-v1.html` e `out/v1-sem-foto/`.
+
 Gerar: `node render.mjs` (precisa do Playwright).

@@ -2,129 +2,125 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Globex Cargo — Cartão de fim de ano</title>
+<title>Globex Cargo — Boas festas (versão com foto)</title>
 <style>
+  @font-face { font-family: 'Poppins'; font-weight: 200; src: url(assets/poppins-latin-200-normal.woff2) format('woff2'); }
   @font-face { font-family: 'Poppins'; font-weight: 300; src: url(assets/poppins-latin-300-normal.woff2) format('woff2'); }
-  @font-face { font-family: 'Poppins'; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2) format('woff2'); }
-  @font-face { font-family: 'Poppins'; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 300; src: url(assets/montserrat-latin-300-normal.woff2) format('woff2'); }
   @font-face { font-family: 'Montserrat'; font-weight: 400; src: url(assets/montserrat-latin-400-normal.woff2) format('woff2'); }
   @font-face { font-family: 'Montserrat'; font-weight: 400; font-style: italic; src: url(assets/montserrat-latin-400-italic.woff2) format('woff2'); }
   @font-face { font-family: 'Montserrat'; font-weight: 500; src: url(assets/montserrat-latin-500-normal.woff2) format('woff2'); }
-  @font-face { font-family: 'Montserrat'; font-weight: 600; src: url(assets/montserrat-latin-600-normal.woff2) format('woff2'); }
 
-  /* Paleta oficial Globex (Notion › Identidade Visual): #131313 #2e402b #52573e #d9c9ba #e7e7e6
-     Dourado = acento festivo derivado do bege #d9c9ba */
+  /* Paleta Globex: #131313 #2e402b #52573e #d9c9ba #e7e7e6 — dourado como acento festivo */
   :root {
-    --preto: #131313; --verde: #2e402b; --oliva: #52573e; --bege: #d9c9ba; --gelo: #e7e7e6;
-    --ouro-1: #f4e7c9; --ouro-2: #d8bb86; --ouro-3: #b08d55;
+    --verde: #2e402b; --preto: #131313; --bege: #d9c9ba; --gelo: #ece9e2;
+    --ouro: #d6b77e;
+    --foil: linear-gradient(100deg, #9c7a45 0%, #e9d3a0 18%, #c7a264 34%, #fff1d2 50%, #c29c5c 66%, #ecd6a6 84%, #a07d47 100%);
     --W: 1080px; --H: 1350px;
-    --titulo: 136px; --corpo: 40px; --corpo2: 34px; --assin: 28px; --logo: 220px;
-    --topo: 205px; --gap-titulo: 58px; --gap-p: 40px; --pad-x: 130px;
+    --arco-w: 860px; --arco-top: 110px; --arco-bottom: 110px; --arco-ry: 330px;
+    --titulo: 118px; --corpo: 36px; --corpo2: 31px; --assin: 24px; --logo: 196px;
+    --pad-top: 228px; --pad-x: 200px;
   }
   body.quadrado {
-    --H: 1080px; --titulo: 108px; --corpo: 32px; --corpo2: 28px; --assin: 22px; --logo: 168px;
-    --topo: 140px; --gap-titulo: 40px; --gap-p: 28px; --pad-x: 150px;
+    --H: 1080px; --arco-w: 860px; --arco-top: 64px; --arco-bottom: 64px; --arco-ry: 250px;
+    --titulo: 106px; --corpo: 31px; --corpo2: 27px; --assin: 21px; --logo: 156px;
+    --pad-top: 172px; --pad-x: 190px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: var(--W); height: var(--H); overflow: hidden; background: var(--preto); }
 
-  .card {
-    position: relative; width: var(--W); height: var(--H); overflow: hidden;
-    background:
-      radial-gradient(ellipse 75% 55% at 50% 30%, #3a5236 0%, rgba(46,64,43,.0) 70%),
-      radial-gradient(ellipse 120% 90% at 50% 45%, var(--verde) 0%, #1f2c1d 55%, #141b13 85%, var(--preto) 100%);
-  }
-  .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .card { position: relative; width: var(--W); height: var(--H); overflow: hidden; }
 
-  .moldura {
-    position: absolute; inset: 34px; border: 1.5px solid rgba(216,187,134,.32); border-radius: 4px;
+  /* Foto: tratada para puxar ao verde da marca e ficar sóbria */
+  .foto {
+    position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px);
+    object-fit: cover; object-position: 38% 50%;
+    filter: saturate(.9) brightness(.95) contrast(1.06);
   }
-  .moldura::after {
-    content: ''; position: absolute; inset: 9px; border: 1px solid rgba(216,187,134,.14); border-radius: 2px;
+  body.quadrado .foto { object-position: 45% 50%; }
+  .brilho { filter: blur(9px) brightness(1.5) saturate(1.2); mix-blend-mode: screen; opacity: .45; }
+  .tom { position: absolute; inset: 0; background: var(--verde); mix-blend-mode: soft-light; opacity: .5; }
+  .vinheta { position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 50%, rgba(10,14,9,0) 55%, rgba(10,14,9,.45) 100%),
+      linear-gradient(180deg, rgba(10,14,9,.2) 0%, rgba(10,14,9,0) 18%, rgba(10,14,9,0) 82%, rgba(10,14,9,.3) 100%);
+  }
+
+  /* Painel em arco — vidro escuro com filete dourado duplo */
+  .arco {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    top: var(--arco-top); bottom: var(--arco-bottom); width: var(--arco-w);
+    border-radius: 50% 50% 18px 18px / var(--arco-ry) var(--arco-ry) 18px 18px;
+    background: linear-gradient(180deg, rgba(16,24,15,.66) 0%, rgba(12,18,11,.76) 100%);
+    backdrop-filter: blur(10px) saturate(1.1);
+    box-shadow: 0 40px 90px rgba(0,0,0,.45), inset 0 0 0 1.5px rgba(214,183,126,.55);
+  }
+  .arco::before {
+    content: ''; position: absolute; inset: 14px;
+    border-radius: 50% 50% 8px 8px / calc(var(--arco-ry) - 14px) calc(var(--arco-ry) - 14px) 8px 8px;
+    border: 1px solid rgba(214,183,126,.28);
   }
 
   .conteudo {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
-    text-align: center; padding: var(--topo) var(--pad-x) 0;
+    text-align: center; padding: var(--pad-top) var(--pad-x) 0;
   }
-  .ornamento { display: block; width: 300px; height: 34px; margin-bottom: 30px; }
-  body.quadrado .ornamento { margin-bottom: 22px; }
+  .estrela { width: 34px; height: 34px; margin-bottom: 34px; }
+  body.quadrado .estrela { width: 28px; height: 28px; margin-bottom: 22px; }
 
   h1 {
-    font-family: 'Poppins', sans-serif; font-weight: 500; font-size: var(--titulo);
-    line-height: 1.02; letter-spacing: -1.5px;
-    background: linear-gradient(180deg, var(--ouro-1) 8%, var(--ouro-2) 55%, var(--ouro-3) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 6px 26px rgba(216,187,134,.22));
-    margin-bottom: var(--gap-titulo);
+    font-family: 'Poppins', sans-serif; font-weight: 200; font-size: var(--titulo);
+    line-height: 1; letter-spacing: -1px; white-space: nowrap;
+    background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 1px rgba(0,0,0,.35)) drop-shadow(0 0 30px rgba(233,211,160,.18));
   }
-  .divisor { width: 86px; height: 2px; margin: 0 auto var(--gap-titulo);
-    background: linear-gradient(90deg, transparent, var(--ouro-2), transparent); }
+  .filete { display: flex; align-items: center; gap: 14px; margin: 44px 0 46px; }
+  body.quadrado .filete { margin: 30px 0 30px; }
+  .filete i { display: block; width: 72px; height: 1px; background: linear-gradient(90deg, transparent, var(--ouro)); }
+  .filete i:last-child { transform: scaleX(-1); }
+  .filete b { display: block; width: 6px; height: 6px; transform: rotate(45deg); background: var(--ouro); }
 
   p.mensagem {
-    font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: var(--corpo);
-    line-height: 1.55; color: var(--gelo); margin-bottom: var(--gap-p); text-wrap: balance;
+    font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: var(--corpo);
+    line-height: 1.6; color: var(--gelo); text-wrap: balance; margin-bottom: 34px;
   }
-  p.mensagem strong { font-weight: 600; color: #fff; }
+  body.quadrado p.mensagem { margin-bottom: 22px; }
   p.agradecimento {
     font-family: 'Montserrat', sans-serif; font-weight: 400; font-style: italic; font-size: var(--corpo2);
-    line-height: 1.55; color: var(--bege); text-wrap: balance;
+    line-height: 1.6; color: var(--bege); text-wrap: balance;
   }
 
   .rodape {
-    position: absolute; left: 0; right: 0; bottom: 92px;
-    display: flex; flex-direction: column; align-items: center; gap: 26px;
+    position: absolute; left: 0; right: 0; bottom: calc(var(--arco-bottom) + 58px);
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
   }
-  body.quadrado .rodape { bottom: 74px; gap: 20px; }
+  body.quadrado .rodape { bottom: calc(var(--arco-bottom) + 40px); gap: 16px; }
   .assinatura {
     font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: var(--assin);
-    letter-spacing: 1.5px; color: var(--ouro-2);
+    letter-spacing: 1.5px;
+    background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .logo { width: var(--logo); height: auto; display: block; }
 </style>
 </head>
 <body>
-<div class="card" id="card">
-  <svg class="bg" id="bg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <defs>
-      <filter id="grao" x="0" y="0" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
-        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/>
-      </filter>
-      <filter id="desfoque"><feGaussianBlur stdDeviation="7"/></filter>
-      <filter id="desfoqueForte"><feGaussianBlur stdDeviation="16"/></filter>
-      <radialGradient id="luz">
-        <stop offset="0" stop-color="#f6e3b4" stop-opacity=".9"/>
-        <stop offset=".55" stop-color="#d8bb86" stop-opacity=".35"/>
-        <stop offset="1" stop-color="#d8bb86" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="rota" x1="0" x2="1">
-        <stop offset="0" stop-color="#d8bb86" stop-opacity="0"/>
-        <stop offset=".35" stop-color="#d8bb86" stop-opacity=".55"/>
-        <stop offset=".7" stop-color="#d8bb86" stop-opacity=".55"/>
-        <stop offset="1" stop-color="#d8bb86" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <g id="luzes"></g>
-    <g id="rotas" fill="none"></g>
-    <rect width="100%" height="100%" filter="url(#grao)" opacity=".05"/>
-  </svg>
-
-  <div class="moldura"></div>
+<div class="card">
+  <img class="foto" src="assets/foto-pinheiro-luzes.jpg" alt="">
+  <img class="foto brilho" src="assets/foto-pinheiro-luzes.jpg" alt="">
+  <div class="tom"></div>
+  <div class="vinheta"></div>
+  <div class="arco"></div>
 
   <div class="conteudo">
-    <svg class="ornamento" viewBox="0 0 300 34" aria-hidden="true">
-      <defs><linearGradient id="orn" x1="0" x2="1">
-        <stop offset="0" stop-color="#d8bb86" stop-opacity="0"/><stop offset=".5" stop-color="#e9d3a4"/><stop offset="1" stop-color="#d8bb86" stop-opacity="0"/>
+    <svg class="estrela" viewBox="0 0 34 34" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff1d2"/><stop offset=".5" stop-color="#d6b77e"/><stop offset="1" stop-color="#a07d47"/>
       </linearGradient></defs>
-      <line x1="0" y1="17" x2="122" y2="17" stroke="url(#orn)" stroke-width="1.4"/>
-      <line x1="178" y1="17" x2="300" y2="17" stroke="url(#orn)" stroke-width="1.4"/>
-      <path d="M150 2 C151.6 12 155 15.4 165 17 C155 18.6 151.6 22 150 32 C148.4 22 145 18.6 135 17 C145 15.4 148.4 12 150 2Z" fill="#ecd7a8"/>
-      <circle cx="129" cy="17" r="2" fill="#d8bb86"/><circle cx="171" cy="17" r="2" fill="#d8bb86"/>
+      <path d="M17 0 C18.3 11 23 15.7 34 17 C23 18.3 18.3 23 17 34 C15.7 23 11 18.3 0 17 C11 15.7 15.7 11 17 0Z" fill="url(#g)"/>
     </svg>
 
     <h1>Boas festas!</h1>
-    <div class="divisor"></div>
+    <div class="filete"><i></i><b></b><i></i></div>
 
     <p class="mensagem">Que 2026 termine com gratidão e 2027 comece com novos caminhos, grandes conquistas e muitas entregas pela frente.</p>
     <p class="agradecimento">Obrigada pela confiança e pela parceria ao longo deste ano.</p>
@@ -135,73 +131,8 @@
     <img class="logo" src="assets/logo-globex.png" alt="Globex Cargo">
   </div>
 </div>
-
 <script>
-  const quadrado = new URLSearchParams(location.search).get('formato') === 'quadrado';
-  if (quadrado) document.body.classList.add('quadrado');
-  const W = 1080, H = quadrado ? 1080 : 1350;
-  const NS = 'http://www.w3.org/2000/svg';
-  const bg = document.getElementById('bg');
-  bg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-
-  // Gerador determinístico (mesma arte a cada render)
-  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-
-  // Luzes suaves (bokeh dourado discreto), concentradas nos cantos superiores e laterais
-  const luzes = document.getElementById('luzes');
-  const pontos = [];
-  for (let i = 0; i < 26; i++) {
-    const lado = i % 2 ? 1 : 0;
-    const x = lado ? W - 40 - rnd() * 300 : 40 + rnd() * 300;
-    const y = 40 + Math.pow(rnd(), 1.4) * H * 0.62;
-    const r = 6 + rnd() * (i < 6 ? 46 : 22);
-    pontos.push([x, y, r, i < 6]);
-  }
-  for (const [x, y, r, grande] of pontos) {
-    const c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
-    c.setAttribute('fill', 'url(#luz)');
-    c.setAttribute('opacity', (grande ? .16 : .22 + rnd() * .3).toFixed(2));
-    c.setAttribute('filter', grande ? 'url(#desfoqueForte)' : 'url(#desfoque)');
-    luzes.appendChild(c);
-  }
-  // Pequenos brilhos nítidos
-  for (let i = 0; i < 34; i++) {
-    const lado = i % 2;
-    const x = lado ? W - 50 - rnd() * 260 : 50 + rnd() * 260;
-    const y = 60 + rnd() * H * 0.55;
-    const c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', (0.8 + rnd() * 1.8).toFixed(1));
-    c.setAttribute('fill', '#f3e2bb'); c.setAttribute('opacity', (.25 + rnd() * .5).toFixed(2));
-    luzes.appendChild(c);
-  }
-
-  // Rotas: arcos pontilhados finos — "novos caminhos" e logística, sem literalidade
-  const rotas = document.getElementById('rotas');
-  const y0 = quadrado ? H - 240 : H - 255;
-  const arcos = [
-    { d: `M -40 ${y0 + 40} C ${W * .28} ${y0 - 120}, ${W * .62} ${y0 - 70}, ${W + 40} ${y0 - 135}`, w: 1.4, dash: '2 9', o: .9 },
-    { d: `M -40 ${y0 + 120} C ${W * .35} ${y0 - 10}, ${W * .7} ${y0 + 40}, ${W + 40} ${y0 - 60}`, w: 1, dash: '1.5 8', o: .55 },
-  ];
-  for (const a of arcos) {
-    const p = document.createElementNS(NS, 'path');
-    p.setAttribute('d', a.d); p.setAttribute('stroke', 'url(#rota)'); p.setAttribute('stroke-width', a.w);
-    p.setAttribute('stroke-dasharray', a.dash); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('opacity', a.o);
-    rotas.appendChild(p);
-  }
-  // Pontos de destino ao longo da rota principal
-  const guia = document.createElementNS(NS, 'path'); guia.setAttribute('d', arcos[0].d); rotas.appendChild(guia);
-  const L = guia.getTotalLength();
-  for (const t of [.2, .82]) {
-    const pt = guia.getPointAtLength(L * t);
-    const g = document.createElementNS(NS, 'circle');
-    g.setAttribute('cx', pt.x); g.setAttribute('cy', pt.y); g.setAttribute('r', 9);
-    g.setAttribute('fill', 'url(#luz)'); g.setAttribute('opacity', .7); rotas.appendChild(g);
-    const c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 3);
-    c.setAttribute('fill', '#ecd7a8'); rotas.appendChild(c);
-  }
-  guia.remove();
+  if (new URLSearchParams(location.search).get('formato') === 'quadrado') document.body.classList.add('quadrado');
 </script>
 </body>
 </html>
