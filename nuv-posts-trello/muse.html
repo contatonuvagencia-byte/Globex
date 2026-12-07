@@ -83,13 +83,14 @@ const PHONE = (x, y, rot = 0) => `<div class="phone" style="left:${x}px;top:${y}
 </div></div>`;
 
 const SLIDES = [
-  // 1 · capa
-  ['grain dark', `<div class="abs" style="inset:0;background:${C.navy}"></div>${ORB(760, 700, 230)}${BRAND(C.off)}${LAB('assunto<br>do momento', C.off)}
-    ${LINE('a meta lançou', 170, 136, C.off)}${LINE('o muse.', 292, 136, C.off)}
-    <div class="abs H" style="left:58px;top:414px;font-size:136px;white-space:nowrap;color:${C.off};z-index:5"><span style="position:relative;display:inline-block"><em>e agora?</em><span style="position:absolute;left:-30px;top:-12px">${ELLIPSE(560, 160, C.beige)}</span></span></div>
-    <div class="abs lead" style="left:66px;top:660px;width:420px;color:${C.off};z-index:5">O que a nova IA <b>muda (e o que não muda)</b> pro seu negócio.</div>
-    ${PHONE(560, 600, 4)}
-    <div class="abs s" style="left:66px;bottom:70px;color:${C.off};z-index:5;display:flex;align-items:center;gap:18px">arrasta pra entender<svg width="72" height="30" viewBox="0 0 72 30"><path d="M2 15h66M54 2l14 13-14 13" fill="none" stroke="${C.off}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`],
+  // 1 · capa: o boneco da Isabela no lugar do celular
+  ['grain', `${BRAND(C.navy)}${LAB('assunto<br>do momento', C.navy)}
+    <div class="abs" style="left:380px;top:520px;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle, rgba(203,197,185,.75), rgba(203,197,185,.25) 45%, transparent 70%)"></div>
+    <img class="abs" src="fotos-novas/boneco.jpg" style="left:380px;top:560px;width:760px;mix-blend-mode:multiply;z-index:2">
+    ${LINE('a meta lançou', 170, 136, C.navy)}${LINE('o muse.', 292, 136, C.navy)}
+    <div class="abs H" style="left:58px;top:414px;font-size:136px;white-space:nowrap;color:${C.navy};z-index:5"><span style="position:relative;display:inline-block"><em>e agora?</em><span style="position:absolute;left:-30px;top:-12px">${ELLIPSE(560, 160, C.indigo)}</span></span></div>
+    <div class="abs lead" style="left:66px;top:680px;width:400px;color:${C.navy};z-index:5">O que a nova IA <b>muda (e o que não muda)</b> pro seu negócio.</div>
+    ${FOOT('arrasta pra entender', C.navy)}${ARROW(C.navy)}`],
 
   // 2 · o que é
   ['grain', `${BRAND(C.navy)}${LAB('o que é', C.navy)}${NUM('01', C.indigo)}
@@ -122,6 +123,7 @@ const SLIDES = [
         <div class="H" style="font-size:54px;margin-top:16px">${t}</div>
         <div style="font-size:23px;line-height:1.4;margin-top:16px">${d}</div></div>`).join('')}
     <div class="abs" style="left:66px;top:1170px;transform:rotate(-2deg)"><span class="H" style="display:inline-block;font-size:40px;background:${C.navy};color:${C.off};padding:4px 18px 12px">salva pra testar</span></div>
+    <img class="abs" src="fotos-novas/boneco.jpg" style="left:640px;top:1090px;width:250px;mix-blend-mode:multiply;transform:rotate(4deg)">
     ${ARROW(C.navy)}`],
 
   // 5 · cuidados
@@ -137,7 +139,7 @@ const SLIDES = [
   ['grain', `${BRAND(C.navy)}${LAB('o que<br>não muda', C.navy)}
     ${LINE('a ia faz a tarefa.', 170, 112, C.navy)}${LINE('<em>a estratégia é sua.</em>', 271, 112, C.navy)}
     <div class="abs lead" style="left:66px;top:430px;width:900px">Ferramenta nova não decide o que a sua marca diz, pra quem e por quê. <b>É isso que continua fazendo um perfil vender.</b></div>
-    <div class="abs" style="left:0;top:720px;width:1080px;height:630px;overflow:hidden"><img src="fotos-novas/isa-celular.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(.92) contrast(1.05);display:block"></div>
+    <div class="abs" style="left:0;top:720px;width:1080px;height:630px;overflow:hidden"><img src="fotos-novas/boneco-notebook.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block"></div>
     ${ARROW(C.off)}`],
 
   // 7 · CTA
