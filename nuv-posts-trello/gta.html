@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NUV GTA VI marcas</title>
+<style>
+  /* Carrossel "o GTA VI chegou, e várias marcas brasileiras entraram no jogo" (assunto do momento, dez/2026).
+     Linha NUV (Inter Tight Black minúsculo + itálico fino, Comfortaa, grid fixo) com um "modo game" pedido no briefing:
+     pôr do sol em degradê rosa/laranja, sol listrado, palmeiras, chão quadriculado e HUD (estrelas, barra de missão).
+     Tudo desenhado em CSS/SVG: nenhuma logo, fonte ou arte oficial do jogo. */
+  @font-face { font-family: 'Title'; font-weight: 900; src: url(assets/fonts/inter-tight-latin-900-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'TitleI'; font-style: italic; font-weight: 300; src: url(assets/fonts/inter-tight-latin-300-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Comfortaa'; font-weight: 400; src: url(assets/fonts/comfortaa-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Comfortaa'; font-weight: 700; src: url(assets/fonts/comfortaa-latin-700-normal.woff2) format('woff2'); }
+  :root { --off: #EFEAE4; --beige: #CBC5B9; --navy: #0A2540; --indigo: #313D65; --pink: #FF5C8A; --orange: #FFA24C; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #222; display: flex; flex-direction: column; gap: 40px; padding: 40px; }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Comfortaa', sans-serif; flex: none; background: var(--navy); color: var(--off); }
+  .abs { position: absolute; }
+  .H { font-family: 'Title', sans-serif; font-weight: 900; text-transform: lowercase; letter-spacing: -.055em; word-spacing: .12em; line-height: .9; }
+  .H em { font-family: 'TitleI', sans-serif; font-style: italic; font-weight: 300; letter-spacing: -.04em; }
+  .s { font-weight: 400; font-size: 19px; letter-spacing: .03em; line-height: 1.28; text-transform: uppercase; }
+  .lead { font-size: 32px; line-height: 1.42; }
+  .lead b { font-weight: 700; }
+  .grain::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: screen; z-index: 9;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .28  0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  .grain.light::after { mix-blend-mode: multiply; opacity: .5; }
+  .chip { position: absolute; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 22px 36px; font-weight: 700; font-size: 26px; }
+  .sun { position: absolute; border-radius: 50%; background: linear-gradient(180deg, #FFE08A 0%, var(--orange) 40%, var(--pink) 85%);
+    -webkit-mask: linear-gradient(180deg, #000 0 30%, transparent 30% 32%, #000 32% 37%, transparent 37% 40%, #000 40% 44%, transparent 44% 48%, #000 48%);
+    box-shadow: 0 0 120px 30px rgba(255,92,138,.25); }
+</style>
+</head>
+<body>
+<script>
+const C = { off: '#EFEAE4', beige: '#CBC5B9', navy: '#0A2540', indigo: '#313D65', pink: '#FF5C8A', orange: '#FFA24C' };
+const SUNSET = `linear-gradient(90deg, ${C.pink}, ${C.orange})`;
+const BRAND = c => `<div class="abs" style="left:66px;top:62px;font-weight:700;font-size:20px;letter-spacing:.06em;color:${c};z-index:5">NUV</div>`;
+const LAB = (t, c) => `<div class="abs s" style="right:66px;top:62px;text-align:right;color:${c};z-index:5">${t}</div>`;
+const FOOT = (t, c) => `<div class="abs s" style="left:66px;bottom:70px;color:${c};z-index:5">${t}</div>`;
+const ARROW = c => `<svg class="abs" style="right:66px;bottom:74px;z-index:5" width="72" height="30" viewBox="0 0 72 30"><path d="M2 15h66M54 2l14 13-14 13" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ELLIPSE = (w, h, c, sw = 5) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><path d="M${w * .18} ${h * .2}C${w * .55} ${-h * .08} ${w * 1.02} ${h * .12} ${w * .98} ${h * .5}C${w * .95} ${h * .92} ${w * .3} ${h * 1.04} ${w * .06} ${h * .72}C${-w * .08} ${h * .5} ${w * .12} ${h * .16} ${w * .5} ${h * .08}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
+const PLANE = c => `<svg width="30" height="30" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4z" fill="${c}"/></svg>`;
+const STAR = 'M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z';
+// "nível de procurado": n estrelas cheias de 5
+const STARS = (x, y, n, s = 34) => `<div class="abs" style="left:${x}px;top:${y}px;display:flex;gap:8px;z-index:5">${[0, 1, 2, 3, 4].map(i => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="${STAR}" fill="${i < n ? C.orange : 'none'}" stroke="${i < n ? C.orange : C.off}" stroke-width="1.5" stroke-linejoin="round" opacity="${i < n ? 1 : .55}"/></svg>`).join('')}</div>`;
+// palmeira em silhueta
+const PALM = (x, base, h, flip = 1, c = C.navy) => {
+  const top = [flip * h * .18, -h];
+  const leaves = [-160, -128, -100, -70, -40, -12, 18].map((a, i) => {
+    const L = h * (.42 + (i % 2) * .08);
+    return `<path transform="translate(${top[0]} ${top[1]}) rotate(${a * flip})" d="M0 0Q${L * .45} ${-L * .22} ${L} ${L * .12}Q${L * .5} ${-L * .02} 0 ${L * .07}Z" fill="${c}"/>`;
+  }).join('');
+  return `<svg class="abs" style="left:${x}px;top:${base}px;overflow:visible;z-index:3" width="1" height="1">
+    <path d="M0 0Q${flip * h * .02} ${-h * .55} ${top[0]} ${top[1]}" fill="none" stroke="${c}" stroke-width="${h * .045}" stroke-linecap="round"/>${leaves}</svg>`;
+};
+// chão quadriculado em perspectiva a partir do horizonte
+const FLOOR = (y0, c = C.pink) => {
+  const H = 1350 - y0, vx = 540;
+  let d = '';
+  for (let i = -14; i <= 14; i++) d += `M${vx} 0L${vx + i * 130} ${H}`;
+  for (let k = 1; k <= 9; k++) { const t = Math.pow(k / 9, 2.2) * H; d += `M0 ${t}H1080`; }
+  return `<div class="abs" style="left:0;top:${y0}px;width:1080px;height:${H}px;background:linear-gradient(180deg,#1a1640,${C.navy} 70%);z-index:2">
+    <svg width="1080" height="${H}" style="display:block"><path d="${d}" stroke="${c}" stroke-width="2" opacity=".55" fill="none"/></svg>
+    <div class="abs" style="left:0;top:0;width:1080px;height:3px;background:${SUNSET};box-shadow:0 0 24px 4px rgba(255,92,138,.6)"></div></div>`;
+};
+// céu de pôr do sol + sol listrado + palmeiras + chão
+const SCENE = (horizon, sunR, ps = 1) => `<div class="abs" style="inset:0;background:linear-gradient(180deg, ${C.navy} 0%, ${C.indigo} ${horizon / 13.5 * .45}%, #7B3B78 ${horizon / 13.5 * .78}%, ${C.pink} ${horizon / 13.5 * .93}%, ${C.orange} ${horizon / 13.5}%)"></div>
+  <div class="sun" style="left:${540 - sunR}px;top:${horizon - sunR}px;width:${sunR * 2}px;height:${sunR * 2}px;z-index:1"></div>
+  ${FLOOR(horizon)}
+  ${PALM(60, horizon + 30, 430 * ps, 1)}${PALM(1010, horizon + 40, 540 * ps, -1)}${PALM(920, horizon + 20, 360 * ps, -1)}`;
+const ICONS = {
+  loja: '<path d="M4 9l1.6-5h12.8L20 9M4 9h16v11H4zM9.5 20v-5.5h5V20"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/>',
+  lu: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>',
+  gift: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10.5h18M7.5 6v12"/><path d="M13 15.5l4-3.5M13.4 12.4h.01M16.6 15.2h.01"/>',
+  relogio: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 1.8M9.5 2.8h5M12 2.8V6"/>',
+  vende: '<path d="M3.5 12.5V4h8.5l9 9-8.5 8.5z"/><circle cx="8" cy="8.5" r="1.6"/>',
+  pessoas: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15.5 4.6a3.5 3.5 0 0 1 0 6.8M17.5 14a6.5 6.5 0 0 1 4 6"/>',
+};
+const ICON = (k, s, c, sw = 1.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+
+const MARCAS = [
+  ['kabum!', 'a loja <em>virou cenário.</em>', 'Transformou uma loja na <b>Avenida Paulista</b> num espaço temático, com atores caracterizados, DJ, encontro com criadores e <b>transmissão de 24 horas.</b>', 'experiência ao vivo', 'loja', C.navy],
+  ['magalu', 'a lu <em>voltou no tempo.</em>', 'Trouxe a <b>Lu</b> de volta comparando como a marca, os consoles e os games mudaram desde o GTA V, e ainda deu <b>dicas pro fim de semana</b> de lançamento.', 'nostalgia com a cara da marca', 'lu', C.indigo],
+  ['inter', 'comentário <em>virou cashback.</em>', 'Ofereceu <b>gift card com cashback</b>, e o percentual subia conforme o <b>número de comentários</b> nos posts dos criadores parceiros.', 'engajamento com recompensa', 'gift', C.navy],
+  ['tim', 'o hype entrou <em>na black friday.</em>', 'Encaixou o jogo na campanha de <b>Black Friday</b>, com pacote promocional, <b>contagem regressiva</b> e parceria com criadores de games.', 'data de venda + assunto quente', 'relogio', C.indigo],
+];
+
+const SLIDES = [
+  // 1 · capa: cena de pôr do sol estilizada + HUD
+  ['grain', `${SCENE(930, 280)}${BRAND(C.off)}${LAB('assunto<br>do momento', C.off)}${STARS(822, 120, 3, 30)}
+    <div class="abs H" style="left:58px;top:190px;font-size:112px;white-space:nowrap;color:${C.off};z-index:5">o gta vi chegou,</div>
+    <div class="abs H" style="left:58px;top:291px;font-size:112px;white-space:nowrap;color:${C.off};z-index:5">e várias marcas</div>
+    <div class="abs H" style="left:58px;top:392px;font-size:112px;white-space:nowrap;color:${C.off};z-index:5">brasileiras</div>
+    <div class="abs H" style="left:58px;top:493px;font-size:112px;white-space:nowrap;color:${C.off};z-index:5"><em>entraram no jogo.</em></div>
+    <div class="chip" style="left:66px;top:1150px;background:${C.off};color:${C.navy};z-index:5">o que dá pra aprender com elas</div>
+    ${ARROW(C.off)}`],
+
+  // 2–5 · uma marca por slide, como "missões"
+  ...MARCAS.map(([nome, tit, txt, sacada, ic, bg], i) => ['grain', `<div class="abs" style="inset:0;background:${bg}"></div>
+    <div class="abs" style="right:-260px;bottom:-300px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle, rgba(255,92,138,.32), rgba(255,162,76,.10) 45%, transparent 70%)"></div>
+    ${BRAND(C.off)}${LAB(`missão<br>0${i + 1} / 04`, C.off)}
+    <div class="abs" style="left:66px;top:128px;width:948px;display:flex;gap:10px">${[0, 1, 2, 3].map(k => `<i style="flex:1;height:8px;border-radius:4px;background:${k <= i ? SUNSET : 'rgba(239,234,228,.18)'}"></i>`).join('')}</div>
+    <div class="abs H" style="left:52px;top:200px;font-size:230px;white-space:nowrap;color:${C.off}">${nome}</div>
+    <div class="abs H" style="left:62px;top:430px;font-size:72px;white-space:nowrap;color:${C.beige}">${tit}</div>
+    <div class="abs lead" style="left:66px;top:560px;width:900px;color:${C.off}">${txt}</div>
+    <div class="abs" style="left:66px;top:930px;width:620px">
+      <div class="s" style="font-weight:700;background:${SUNSET};-webkit-background-clip:text;color:transparent">a sacada</div>
+      <div class="H" style="font-size:58px;margin-top:14px;color:${C.off}">${sacada}</div></div>
+    <div class="abs" style="left:794px;top:880px;width:220px;height:220px;border-radius:36px;padding:3px;background:${SUNSET}">
+      <div style="width:100%;height:100%;border-radius:33px;background:${bg};display:flex;align-items:center;justify-content:center">${ICON(ic, 120, C.off)}</div></div>
+    ${FOOT('gta vi · marcas no jogo', C.beige)}${ARROW(C.off)}`]),
+
+  // 6 · o aprendizado
+  ['grain light', `<div class="abs" style="inset:0;background:${C.off}"></div>${BRAND(C.navy)}${LAB('fase<br>final', C.navy)}
+    <div class="abs H" style="left:58px;top:170px;font-size:112px;white-space:nowrap;color:${C.navy}">o que isso ensina</div>
+    <div class="abs H" style="left:58px;top:271px;font-size:112px;white-space:nowrap;color:${C.navy}"><em>pro seu negócio.</em></div>
+    <div class="abs lead" style="left:66px;top:440px;width:900px;color:${C.navy}">Assunto do momento <b>atrai atenção,</b> mas só funciona quando conversa com:</div>
+    ${[['vende', 'o que você <em>vende</em>', C.navy], ['pessoas', 'quem <em>compra de você</em>', C.indigo]].map(([ic, t, bg], k) => `
+      <div class="abs" style="left:${66 + k * 486}px;top:620px;width:462px;height:400px;border-radius:28px;background:${bg};padding:40px;color:${C.off}">
+        ${ICON(ic, 84, C.beige, 1.3)}
+        <div class="H" style="position:absolute;left:40px;bottom:44px;font-size:66px;width:380px">${t}</div></div>`).join('')}
+    <div class="abs" style="left:516px;top:790px;width:48px;height:48px;border-radius:50%;background:${SUNSET};color:${C.navy};font:900 34px/48px 'Title';text-align:center;z-index:3">+</div>
+    <div class="abs lead" style="left:66px;top:1070px;width:900px;color:${C.navy}">Sem essa ligação, <b>o hype vira só barulho.</b></div>
+    ${FOOT('salva pro próximo assunto do momento', C.navy)}${ARROW(C.navy)}`],
+
+  // 7 · CTA: volta a cena
+  ['grain', `${SCENE(1040, 220, .62)}${BRAND(C.off)}${LAB('vamos<br>conversar', C.off)}${STARS(822, 120, 5, 30)}
+    <div class="abs H" style="left:58px;top:190px;font-size:96px;white-space:nowrap;color:${C.off};z-index:5">quer aproveitar os</div>
+    <div class="abs H" style="left:58px;top:280px;font-size:96px;white-space:nowrap;color:${C.off};z-index:5">assuntos do momento</div>
+    <div class="abs H" style="left:58px;top:370px;font-size:96px;white-space:nowrap;color:${C.off};z-index:5">no seu instagram</div>
+    <div class="abs H" style="left:58px;top:460px;font-size:96px;white-space:nowrap;color:${C.off};z-index:5"><span style="position:relative;display:inline-block"><em>sem parecer forçado?</em><span style="position:absolute;left:-30px;top:-14px">${ELLIPSE(930, 125, C.beige)}</span></span></div>
+    <div class="chip" style="left:66px;top:640px;background:${C.off};color:${C.navy};z-index:5">${PLANE(C.navy)}me chama no direct</div>
+    ${FOOT('agencianuv.com.br', C.off)}`],
+];
+SLIDES.forEach(([cls, html], i) => {
+  const d = document.createElement('div'); d.className = 'post ' + cls; d.id = `NUV_carrossel_gta_vi_${String(i + 1).padStart(2, '0')}`; d.innerHTML = html; document.body.appendChild(d);
+});
+</script>
+</body>
+</html>
