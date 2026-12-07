@@ -1,0 +1,14 @@
+# Globex Cargo — Cartão de fim de ano (versão geral para clientes)
+
+Arte para envio por WhatsApp e e-mail, mais versão quadrada para post.
+
+- `out/globex-boas-festas-1080x1350.png` / `.jpg` — vertical
+- `out/globex-boas-festas-1080x1080.png` / `.jpg` — quadrado
+
+Identidade usada (Notion › GLOBEX › Identidade Visual): paleta #131313, #2e402b, #52573e, #d9c9ba, #e7e7e6;
+fontes Poppins (título) e Montserrat (texto). Dourado como acento festivo.
+
+O logo (`assets/logo-globex.png`) foi extraído da assinatura de e-mail da Globex (169 px) e ampliado.
+Se houver o logo em vetor/alta, basta substituir esse arquivo e rodar de novo.
+
+Gerar: `node render.mjs` (precisa do Playwright).
