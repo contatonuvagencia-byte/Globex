@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NUV Muse IA</title>
+<style>
+  /* Carrossel "a meta lançou o muse. e agora?" (assunto do momento, dez/2026).
+     Linha NUV. O "brilho de IA" é feito só com a paleta (degradês radiais bege/índigo/off-white).
+     O chat do celular é um exemplo ilustrativo, não um print real do app. */
+  @font-face { font-family: 'Title'; font-weight: 900; src: url(assets/fonts/inter-tight-latin-900-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'TitleI'; font-style: italic; font-weight: 300; src: url(assets/fonts/inter-tight-latin-300-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Comfortaa'; font-weight: 400; src: url(assets/fonts/comfortaa-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Comfortaa'; font-weight: 700; src: url(assets/fonts/comfortaa-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'UI'; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'UI'; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'UI'; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format('woff2'); }
+  :root { --off: #EFEAE4; --beige: #CBC5B9; --navy: #0A2540; --indigo: #313D65; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #222; display: flex; flex-direction: column; gap: 40px; padding: 40px; }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Comfortaa', sans-serif; flex: none; background: var(--off); color: var(--navy); }
+  .abs { position: absolute; }
+  .H { font-family: 'Title', sans-serif; font-weight: 900; text-transform: lowercase; letter-spacing: -.055em; word-spacing: .12em; line-height: .9; }
+  .H em { font-family: 'TitleI', sans-serif; font-style: italic; font-weight: 300; letter-spacing: -.04em; }
+  .s { font-weight: 400; font-size: 19px; letter-spacing: .03em; line-height: 1.28; text-transform: uppercase; }
+  .lead { font-size: 31px; line-height: 1.42; }
+  .lead b, .t b { font-weight: 700; }
+  .t { font-size: 24px; line-height: 1.45; }
+  .grain::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply; z-index: 9;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .28  0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  .grain.dark::after { mix-blend-mode: screen; opacity: .35; }
+  .chip { position: absolute; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 22px 36px; font-weight: 700; font-size: 26px; }
+  /* celular */
+  .phone { position: absolute; width: 460px; height: 940px; border-radius: 66px; background: #15171c; padding: 13px; z-index: 4;
+    box-shadow: 0 60px 90px -30px rgba(0,0,0,.6), 0 18px 30px -12px rgba(0,0,0,.4), inset 0 0 0 2px #3a3d44; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 54px; overflow: hidden; background: #F6F3EF; font-family: 'UI', sans-serif; color: #111; }
+  .island { position: absolute; left: 50%; top: 13px; width: 116px; height: 32px; margin-left: -58px; border-radius: 18px; background: #000; z-index: 3; }
+  .bar { height: 58px; display: flex; justify-content: space-between; align-items: center; padding: 8px 34px 0; font-weight: 600; font-size: 17px; }
+  .chead { display: flex; align-items: center; gap: 12px; padding: 12px 20px 14px; border-bottom: 1px solid #e4dfd8; }
+  .orbi { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #CBC5B9 40%, #313D65 100%); }
+  .chead b { font-size: 17px; font-weight: 700; display: block; }
+  .chead small { font-size: 13px; color: #777; }
+  .msg { margin: 14px 18px 0; padding: 14px 16px; border-radius: 20px; font-size: 16.5px; line-height: 1.42; max-width: 330px; }
+  .me { margin-left: auto; background: #0A2540; color: #fff; border-bottom-right-radius: 6px; }
+  .ai { background: #fff; border-bottom-left-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .draft { margin-top: 10px; padding: 12px; border-radius: 12px; background: #F1EEE9; font-size: 14px; color: #444; line-height: 1.4; }
+  .btns { display: flex; gap: 8px; margin-top: 12px; }
+  .btns span { flex: 1; text-align: center; padding: 10px 0; border-radius: 999px; font-weight: 700; font-size: 14px; }
+</style>
+</head>
+<body>
+<script>
+const C = { off: '#EFEAE4', beige: '#CBC5B9', navy: '#0A2540', indigo: '#313D65' };
+const BRAND = c => `<div class="abs" style="left:66px;top:62px;font-weight:700;font-size:20px;letter-spacing:.06em;color:${c};z-index:5">NUV</div>`;
+const LAB = (t, c) => `<div class="abs s" style="right:66px;top:62px;text-align:right;color:${c};z-index:5">${t}</div>`;
+const FOOT = (t, c) => `<div class="abs s" style="left:66px;bottom:70px;color:${c};z-index:5">${t}</div>`;
+const ARROW = c => `<svg class="abs" style="right:66px;bottom:74px;z-index:5" width="72" height="30" viewBox="0 0 72 30"><path d="M2 15h66M54 2l14 13-14 13" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ELLIPSE = (w, h, c, sw = 5) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><path d="M${w * .18} ${h * .2}C${w * .55} ${-h * .08} ${w * 1.02} ${h * .12} ${w * .98} ${h * .5}C${w * .95} ${h * .92} ${w * .3} ${h * 1.04} ${w * .06} ${h * .72}C${-w * .08} ${h * .5} ${w * .12} ${h * .16} ${w * .5} ${h * .08}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
+const PLANE = c => `<svg width="30" height="30" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4z" fill="${c}"/></svg>`;
+const NUM = (t, c) => `<div class="abs" style="left:62px;top:150px;font:300 italic 58px 'TitleI';letter-spacing:-.02em;color:${c};z-index:5">${t}</div>`;
+const LINE = (t, top, size, c) => `<div class="abs H" style="left:58px;top:${top}px;font-size:${size}px;white-space:nowrap;color:${c};z-index:5">${t}</div>`;
+// brilho de IA: esfera com halo, só com cores da paleta
+const ORB = (x, y, r, a = 1) => `<div class="abs" style="left:${x - r * 2}px;top:${y - r * 2}px;width:${r * 4}px;height:${r * 4}px;border-radius:50%;opacity:${a};background:radial-gradient(circle, rgba(203,197,185,.28), rgba(49,61,101,.25) 40%, transparent 70%)"></div>
+  <div class="abs" style="left:${x - r}px;top:${y - r}px;width:${r * 2}px;height:${r * 2}px;border-radius:50%;opacity:${a};background:radial-gradient(circle at 34% 28%, #fff 0%, ${C.off} 12%, ${C.beige} 38%, ${C.indigo} 78%, #1b2a4f 100%);box-shadow:0 0 120px 20px rgba(203,197,185,.25)"></div>`;
+const ICONS = {
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',
+  form: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+  trip: '<path d="M21.5 2.5 2.8 9.6l7.4 3.3 3.3 7.4zM10.2 12.9l4-4"/>',
+  chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/>',
+};
+const ICON = (k, s, c, sw = 1.3) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+const PHONE = (x, y, rot = 0) => `<div class="phone" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg)"><div class="screen"><div class="island"></div>
+  <div class="bar"><span>9:41</span><svg width="26" height="16" viewBox="0 0 26 16"><rect x="1" y="1" width="21" height="14" rx="4" fill="none" stroke="#111" stroke-width="1.6"/><rect x="3.5" y="3.5" width="14" height="9" rx="2" fill="#111"/></svg></div>
+  <div class="chead"><div class="orbi"></div><div><b>Agente de IA</b><small>exemplo ilustrativo</small></div></div>
+  <div class="msg me">Manda um e-mail pro fornecedor confirmando a entrega de sexta.</div>
+  <div class="msg ai">Pronto, rascunhei:<div class="draft"><b>Assunto:</b> Entrega de sexta<br>Olá! Confirmo o recebimento do pedido na sexta, até as 14h. Obrigada!</div>
+    Posso enviar?<div class="btns"><span style="background:#ECE8E3">revisar</span><span style="background:#0A2540;color:#fff">enviar</span></div></div>
+  <div class="msg me" style="max-width:120px">Pode enviar.</div>
+  <div class="msg ai" style="max-width:220px">Enviado. ✓</div>
+</div></div>`;
+
+const SLIDES = [
+  // 1 · capa
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.navy}"></div>${ORB(760, 700, 230)}${BRAND(C.off)}${LAB('assunto<br>do momento', C.off)}
+    ${LINE('a meta lançou', 170, 136, C.off)}${LINE('o muse.', 292, 136, C.off)}
+    <div class="abs H" style="left:58px;top:414px;font-size:136px;white-space:nowrap;color:${C.off};z-index:5"><span style="position:relative;display:inline-block"><em>e agora?</em><span style="position:absolute;left:-30px;top:-12px">${ELLIPSE(560, 160, C.beige)}</span></span></div>
+    <div class="abs lead" style="left:66px;top:660px;width:420px;color:${C.off};z-index:5">O que a nova IA <b>muda (e o que não muda)</b> pro seu negócio.</div>
+    ${PHONE(560, 600, 4)}
+    <div class="abs s" style="left:66px;bottom:70px;color:${C.off};z-index:5;display:flex;align-items:center;gap:18px">arrasta pra entender<svg width="72" height="30" viewBox="0 0 72 30"><path d="M2 15h66M54 2l14 13-14 13" fill="none" stroke="${C.off}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`],
+
+  // 2 · o que é
+  ['grain', `${BRAND(C.navy)}${LAB('o que é', C.navy)}${NUM('01', C.indigo)}
+    ${LINE('não é um chatbot.', 220, 112, C.navy)}${LINE('<em>é um agente.</em>', 321, 112, C.navy)}
+    <div class="abs lead" style="left:66px;top:480px;width:900px">Em vez de só responder, o Muse <b>executa tarefas por você</b> e pede a sua aprovação antes das ações mais sensíveis.</div>
+    ${[['mail', 'manda<br><em style="white-space:nowrap">e-mails</em>', C.navy, C.off], ['form', 'preenche <em>formulários</em>', C.indigo, C.off], ['trip', 'organiza <em>viagens</em>', C.beige, C.navy]].map(([ic, t, bg, fg], i) => `
+      <div class="abs" style="left:${66 + i * 324}px;top:${720 + (i === 1 ? 60 : 0)}px;width:300px;height:400px;border-radius:28px;background:${bg};color:${fg};padding:34px">
+        ${ICON(ic, 76, fg)}<div class="H" style="position:absolute;left:34px;bottom:38px;font-size:54px;width:240px">${t}</div></div>`).join('')}
+    ${FOOT('assunto do momento · muse', C.navy)}${ARROW(C.navy)}`],
+
+  // 3 · onde e como
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.indigo}"></div>${ORB(1000, 1250, 150, .7)}${BRAND(C.off)}${LAB('onde<br>usar', C.off)}${NUM('02', C.beige)}
+    ${LINE('chegou ao brasil', 220, 112, C.off)}${LINE('<em>em português.</em>', 321, 112, C.off)}
+    <div class="abs lead" style="left:66px;top:480px;width:900px;color:${C.off}">Liberado em <b>3 de dezembro,</b> pra maiores de 18 anos.</div>
+    <div class="abs" style="left:66px;top:620px;width:948px;color:${C.off}">
+      ${[['chat', 'no whatsapp', 'é só conectar pelo app'], ['phone', 'no app', 'android e iOS'], ['globe', 'no navegador', 'pelo site muse.ai']].map(([ic, a, b]) => `
+        <div style="display:flex;align-items:center;gap:30px;padding:26px 0;border-top:1.5px solid rgba(239,234,228,.3)">${ICON(ic, 58, C.beige)}<div class="H" style="font-size:52px;width:420px">${a}</div><div class="t" style="color:${C.beige}">${b}</div></div>`).join('')}
+    </div>
+    <div class="abs" style="left:66px;top:1080px;display:flex;gap:16px">
+      <span class="chip" style="position:static;background:${C.off};color:${C.navy};font-size:22px;padding:16px 26px">plano grátis com limite semanal</span>
+      <span class="chip" style="position:static;background:transparent;color:${C.off};font-size:22px;padding:16px 26px;box-shadow:inset 0 0 0 2px ${C.beige}">+ planos pagos</span></div>
+    ${FOOT('valores em reais ainda não divulgados', C.beige)}${ARROW(C.off)}`],
+
+  // 4 · onde ajuda (pra salvar)
+  ['grain', `${BRAND(C.navy)}${LAB('pra<br>salvar', C.navy)}${NUM('03', C.indigo)}
+    ${LINE('onde ele pode', 220, 112, C.navy)}${LINE('<em>te ajudar.</em>', 321, 112, C.navy)}
+    ${[['e-mails', 'Rascunhar respostas e confirmar pedidos com fornecedores.', C.navy, C.off], ['cadastros', 'Preencher formulários e cadastros repetitivos.', C.indigo, C.off], ['pesquisa', 'Comparar opções e preços antes de uma compra.', C.beige, C.navy], ['agenda', 'Organizar compromissos, reservas e viagens.', '#fff', C.navy]].map(([t, d, bg, fg], i) => `
+      <div class="abs" style="left:${66 + (i % 2) * 492}px;top:${490 + Math.floor(i / 2) * 330}px;width:456px;height:300px;border-radius:28px;padding:36px;background:${bg};color:${fg};${bg === '#fff' ? 'box-shadow:0 0 0 2px rgba(10,37,64,.12)' : ''}">
+        <div style="font:300 italic 50px 'TitleI';opacity:.7">0${i + 1}</div>
+        <div class="H" style="font-size:54px;margin-top:16px">${t}</div>
+        <div style="font-size:23px;line-height:1.4;margin-top:16px">${d}</div></div>`).join('')}
+    <div class="abs" style="left:66px;top:1170px;transform:rotate(-2deg)"><span class="H" style="display:inline-block;font-size:40px;background:${C.navy};color:${C.off};padding:4px 18px 12px">salva pra testar</span></div>
+    ${ARROW(C.navy)}`],
+
+  // 5 · cuidados
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.navy}"></div>${BRAND(C.off)}${LAB('atenção', C.off)}${NUM('04', C.beige)}
+    ${LINE('antes de usar,', 220, 112, C.off)}${LINE('<em>dois cuidados.</em>', 321, 112, C.off)}
+    ${[['lock', 'privacidade', 'Por padrão, as conversas são usadas pra <b>treinar a IA da Meta.</b> Dá pra desativar isso nas configurações.'], ['check', 'aprovação', 'Ele pede a sua confirmação antes das ações sensíveis. <b>Leia com calma antes de aprovar</b> um e-mail ou uma compra.']].map(([ic, t, d], i) => `
+      <div class="abs" style="left:66px;top:${520 + i * 330}px;width:948px;color:${C.off};display:flex;gap:40px">
+        <div style="flex:none;width:120px;height:120px;border-radius:30px;background:${C.indigo};display:flex;align-items:center;justify-content:center">${ICON(ic, 66, C.beige)}</div>
+        <div><div class="H" style="font-size:66px">${t}</div><div class="t" style="margin-top:16px;width:740px;font-size:27px">${d}</div></div></div>`).join('')}
+    ${FOOT('assunto do momento · muse', C.beige)}${ARROW(C.off)}`],
+
+  // 6 · o ponto da NUV, com foto
+  ['grain', `${BRAND(C.navy)}${LAB('o que<br>não muda', C.navy)}
+    ${LINE('a ia faz a tarefa.', 170, 112, C.navy)}${LINE('<em>a estratégia é sua.</em>', 271, 112, C.navy)}
+    <div class="abs lead" style="left:66px;top:430px;width:900px">Ferramenta nova não decide o que a sua marca diz, pra quem e por quê. <b>É isso que continua fazendo um perfil vender.</b></div>
+    <div class="abs" style="left:0;top:720px;width:1080px;height:630px;overflow:hidden"><img src="fotos-novas/isa-celular.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(.92) contrast(1.05);display:block"></div>
+    ${ARROW(C.off)}`],
+
+  // 7 · CTA
+  ['grain dark', `<div class="abs" style="inset:0;background:${C.indigo}"></div>${ORB(840, 1080, 190, .9)}${BRAND(C.off)}${LAB('vamos<br>conversar', C.off)}
+    ${LINE('quer usar ia a favor', 200, 98, C.off)}${LINE('do seu instagram', 288, 98, C.off)}
+    <div class="abs H" style="left:58px;top:376px;font-size:98px;white-space:nowrap;color:${C.off};z-index:5"><span style="position:relative;display:inline-block"><em>sem perder a sua voz?</em><span style="position:absolute;left:-30px;top:-12px">${ELLIPSE(920, 120, C.beige)}</span></span></div>
+    <div class="chip" style="left:66px;top:620px;background:${C.beige};color:${C.navy};z-index:5">${PLANE(C.navy)}me chama no direct</div>
+    ${FOOT('agencianuv.com.br', C.off)}`],
+];
+SLIDES.forEach(([cls, html], i) => {
+  const d = document.createElement('div'); d.className = 'post ' + cls; d.id = `NUV_carrossel_muse_${String(i + 1).padStart(2, '0')}`; d.innerHTML = html; document.body.appendChild(d);
+});
+</script>
+</body>
+</html>
