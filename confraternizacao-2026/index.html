@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SINAIT DS/MG · Confraternização 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap">
+<style>
+:root { --laranja:#cc4e00; --laranja-claro:#f37c28; --preto:#200100; --creme:#F6F4F2; --chumbo:#2B2B2B;
+  --f-display:"Anton",Impact,sans-serif; --f-body:"Montserrat",Arial,sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:#0e0000; display:flex; flex-direction:column; align-items:center; gap:40px; padding:40px 0; font-family:var(--f-body); }
+.slide { position:relative; width:1080px; height:1350px; overflow:hidden; background:var(--preto); color:var(--creme); }
+.foto { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.grad { position:absolute; inset:0; background:linear-gradient(180deg, rgba(32,1,0,.55) 0%, rgba(32,1,0,0) 18%, rgba(32,1,0,0) 46%, rgba(32,1,0,.82) 66%, #200100 84%); }
+.glow { position:absolute; inset:0; background:radial-gradient(70% 40% at 90% 108%, rgba(204,78,0,.55) 0%, rgba(204,78,0,.12) 50%, transparent 78%); }
+.logo { position:absolute; top:70px; right:80px; width:160px; filter:drop-shadow(0 4px 14px rgba(0,0,0,.45)); }
+.txt { position:absolute; left:80px; right:80px; bottom:120px; }
+.eyebrow { font-size:26px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--laranja-claro); }
+h1,h2 { font-family:var(--f-display); font-weight:400; text-transform:uppercase; margin:0; line-height:1.02; }
+h1 { font-size:132px; margin-top:16px; }
+h2 { font-size:84px; line-height:1.08; text-wrap:balance; }
+.lead { font-size:40px; font-weight:600; line-height:1.3; margin:28px 0 0; color:rgba(246,244,242,.9); text-wrap:balance; }
+.faixa { display:inline-block; background:var(--laranja); color:var(--creme); padding:.02em .16em .06em; transform:rotate(-3deg); white-space:nowrap; box-shadow:0 12px 40px rgba(0,0,0,.35); margin-top:.12em; }
+.lar { color:var(--laranja-claro); }
+.foot { position:absolute; left:80px; right:80px; bottom:52px; display:flex; justify-content:space-between; font-size:22px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; opacity:.75; }
+
+/* mosaico */
+.s-creme { background:var(--creme); color:var(--preto); }
+.mosaico { position:absolute; top:200px; left:80px; right:80px; height:640px; display:grid; grid-template-columns:1.25fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:14px; }
+.mosaico img { width:100%; height:100%; object-fit:cover; border-radius:6px; display:block; }
+.mosaico img:first-child { grid-row:span 2; }
+.s-creme .logo { filter:none; }
+.s-creme .txt { bottom:110px; }
+.s-creme h2 { font-size:70px; }
+.s-creme .eyebrow { color:var(--laranja); }
+
+/* cta */
+.s-cta::before { content:""; position:absolute; inset:0; background:radial-gradient(70% 45% at 85% 105%, rgba(204,78,0,.6) 0%, rgba(204,78,0,.16) 50%, transparent 78%), radial-gradient(45% 30% at 0% 0%, rgba(204,78,0,.18) 0%, transparent 70%); }
+.s-cta { display:flex; flex-direction:column; align-items:center; text-align:center; }
+.s-cta > * { position:relative; }
+.s-cta .logo-c { width:170px; margin-top:80px; }
+.ghost { position:absolute !important; left:-40px; right:-40px; bottom:150px; font-family:var(--f-display); font-size:470px; line-height:.9; color:transparent; -webkit-text-stroke:2px rgba(246,244,242,.07); text-align:center; }
+.cta-body { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:46px; }
+.cta-body h2 { font-size:130px; line-height:1.05; }
+.pill { display:inline-block; background:var(--creme); color:var(--laranja); font-weight:800; font-size:46px; padding:20px 50px; border-radius:999px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · capa -->
+<section class="slide" data-out="2026-12-07_carrossel_confraternizacao_01.png">
+  <img class="foto" src="fotos/grupo-grande.jpg" style="object-position:50% 30%">
+  <div class="grad"></div><div class="glow"></div>
+  <img class="logo" src="logo-sinait-dsmg-claro.png">
+  <div class="txt">
+    <span class="eyebrow">SINAIT DS/MG · 2026</span>
+    <h1>Confraternização<br><span class="faixa">de fim de ano</span></h1>
+    <p class="lead">Filiados e filiadas de Minas <span class="lar">reunidos.</span></p>
+  </div>
+  <div class="foot"><span>Fim de ano</span><span>Arraste →</span></div>
+</section>
+
+<!-- 2 · grupo menor -->
+<section class="slide" data-out="2026-12-07_carrossel_confraternizacao_02.png">
+  <img class="foto" src="fotos/grupo-menor.jpg" style="object-position:50% 20%">
+  <div class="grad"></div><div class="glow"></div>
+  <img class="logo" src="logo-sinait-dsmg-claro.png">
+  <div class="txt">
+    <h2>Quem faz o sindicato acontece <span class="lar">o ano inteiro.</span></h2>
+    <p class="lead">Dessa vez, a gente se reuniu pra <span class="faixa" style="font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:54px">comemorar.</span></p>
+  </div>
+  <div class="foot"><span>2/5</span><span>Arraste →</span></div>
+</section>
+
+<!-- 3 · jantar -->
+<section class="slide" data-out="2026-12-07_carrossel_confraternizacao_03.png">
+  <img class="foto" src="fotos/mesa-longa.jpg" style="object-position:50% 25%">
+  <div class="grad"></div><div class="glow"></div>
+  <img class="logo" src="logo-sinait-dsmg-claro.png">
+  <div class="txt">
+    <h2>Mesa cheia, conversa boa e <span class="faixa">um ano inteiro</span> pra lembrar.</h2>
+  </div>
+  <div class="foot"><span>3/5</span><span>Arraste →</span></div>
+</section>
+
+<!-- 4 · mosaico + agradecimento -->
+<section class="slide s-creme" data-out="2026-12-07_carrossel_confraternizacao_04.png">
+  <img class="logo" src="logo-sinait-dsmg-escuro.png" style="top:60px;width:130px">
+  <div class="mosaico">
+    <img src="fotos/mesa-redonda.jpg" style="object-position:50% 35%">
+    <img src="fotos/grupo-arvore.jpg" style="object-position:50% 25%">
+    <img src="fotos/trio.jpg" style="object-position:50% 25%">
+    <img src="fotos/dupla-mesa.jpg" style="object-position:50% 40%">
+    <img src="fotos/casal-mesa.jpg" style="object-position:50% 35%">
+  </div>
+  <div class="txt">
+    <span class="eyebrow">Obrigado</span>
+    <h2 style="margin-top:14px">A cada filiado e filiada que esteve com a gente <span class="faixa">em 2026.</span></h2>
+  </div>
+  <div class="foot"><span>4/5</span><span>Arraste →</span></div>
+</section>
+
+<!-- 5 · CTA -->
+<section class="slide s-cta" data-out="2026-12-07_carrossel_confraternizacao_05.png">
+  <img class="logo-c" src="logo-sinait-dsmg-claro.png">
+  <div class="ghost">2027</div>
+  <div class="cta-body">
+    <h2>Obrigado<br>por <span class="faixa">2026.</span></h2>
+    <p class="lead" style="font-size:50px;margin:0">Em 2027, <span class="lar">tem mais.</span></p>
+    <span class="pill">@sinaitmg</span>
+  </div>
+  <div class="foot" style="justify-content:flex-end"><span>5/5</span></div>
+</section>
+
+</body>
+</html>
