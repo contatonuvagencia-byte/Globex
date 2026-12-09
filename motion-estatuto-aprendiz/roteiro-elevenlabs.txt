@@ -1,0 +1,54 @@
+ROTEIRO PARA ELEVENLABS · Reel Estatuto do Aprendiz (49 s)
+Copie só o bloco da versão que for usar, sem estas linhas de instrução.
+
+==========================================================
+VERSÃO A · modelo Eleven v3 (aceita tags de emoção entre colchetes)
+Configuração sugerida: idioma português (Brasil), voz masculina ou feminina madura,
+Stability "Natural" (ou "Robust" se a voz oscilar). Velocidade normal.
+==========================================================
+
+[firme] Setecentas e vinte e oito mil vagas de aprendizagem... estão em risco.
+
+[explicativo] O Estatuto do Aprendiz organiza e protege a aprendizagem no Brasil. Vale para jovens de catorze a vinte e quatro anos, para pessoas com deficiência sem limite de idade, e define uma cota de cinco a quinze por cento dos empregados.
+
+A Câmara aprovou o texto. No Senado, no dia dois de dezembro, ele passou... com uma emenda. E agora volta para a Câmara.
+
+[sério] A Emenda dezesseis foi aprovada por trinta e cinco votos a trinta e três. Dois votos. Contra o parecer do relator.
+
+Ela tira da cota as funções perigosas, insalubres e noturnas. Exclui atividades externas e de safra. E corta a multa pela metade.
+
+[grave] São trezentos e setenta e sete mil contratos que existem hoje. E setecentas e vinte e oito mil vagas que podem sumir.
+
+Aprendizes com dezoito anos ou mais já podem atuar nessas funções. [indignado] A emenda não protege o jovem. Tira a vaga dele.
+
+[firme] Hoje, a Câmara pode derrubar essa emenda. Deputadas e deputados: rejeitem a Emenda dezesseis. Aprendizagem sem retrocesso. Sinaít Minas Gerais.
+
+
+==========================================================
+VERSÃO B · modelo Eleven Multilingual v2 (aceita pausas <break>, não aceita tags de emoção)
+Configuração sugerida: Stability 45%, Similarity 75%, Style 20%, Speaker boost ligado.
+==========================================================
+
+Setecentas e vinte e oito mil vagas de aprendizagem estão em risco. <break time="0.8s" />
+
+O Estatuto do Aprendiz organiza e protege a aprendizagem no Brasil. Vale para jovens de catorze a vinte e quatro anos, para pessoas com deficiência sem limite de idade, e define uma cota de cinco a quinze por cento dos empregados. <break time="0.5s" />
+
+A Câmara aprovou o texto. No Senado, no dia dois de dezembro, ele passou com uma emenda. E agora volta para a Câmara. <break time="0.5s" />
+
+A Emenda dezesseis foi aprovada por trinta e cinco votos a trinta e três. <break time="0.4s" /> Dois votos. <break time="0.3s" /> Contra o parecer do relator. <break time="0.5s" />
+
+Ela tira da cota as funções perigosas, insalubres e noturnas. Exclui atividades externas e de safra. E corta a multa pela metade. <break time="0.5s" />
+
+São trezentos e setenta e sete mil contratos que existem hoje. E setecentas e vinte e oito mil vagas que podem sumir. <break time="0.6s" />
+
+Aprendizes com dezoito anos ou mais já podem atuar nessas funções. A emenda não protege o jovem. <break time="0.4s" /> Tira a vaga dele. <break time="0.8s" />
+
+Hoje, a Câmara pode derrubar essa emenda. Deputadas e deputados: rejeitem a Emenda dezesseis. <break time="0.4s" /> Aprendizagem sem retrocesso. <break time="0.4s" /> Sinaít Minas Gerais.
+
+
+==========================================================
+OBSERVAÇÕES
+- Números, datas e siglas estão escritos por extenso para a IA pronunciar certo.
+- "Sinaít" está grafado assim de propósito, para sair com a pronúncia si-na-ít.
+- Se o áudio passar de 49 s, aumente a velocidade para 1,05 ou tire as pausas maiores.
+- Se a Câmara não votar hoje, troque "Hoje, a Câmara pode" por "Agora, a Câmara pode".
