@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SINAIT DS/MG · Motion Estatuto do Aprendiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap">
+<style>
+:root { --laranja:#cc4e00; --laranja-claro:#f37c28; --preto:#200100; --creme:#F6F4F2; --chumbo:#2B2B2B;
+  --f-display:"Anton",Impact,sans-serif; --f-body:"Montserrat",Arial,sans-serif; }
+* { box-sizing:border-box; }
+html,body { margin:0; background:#000; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--preto); color:var(--creme); font-family:var(--f-body); }
+#bg { position:absolute; inset:0; }
+canvas#fx { position:absolute; inset:0; }
+.el { position:absolute; left:90px; right:90px; opacity:0; will-change:transform,opacity; }
+.c { text-align:center; }
+.eyebrow { font-size:34px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--laranja-claro); }
+.h { font-family:var(--f-display); text-transform:uppercase; line-height:1.02; }
+.faixa { display:inline-block; background:var(--laranja); color:var(--creme); padding:.02em .16em .06em; transform:rotate(-3deg); white-space:nowrap; box-shadow:0 14px 40px rgba(0,0,0,.4); }
+.lar { color:var(--laranja-claro); }
+.txt { font-size:46px; font-weight:600; line-height:1.35; }
+.src { font-size:26px; font-weight:500; opacity:.6; }
+.card { background:rgba(246,244,242,.06); border:2px solid rgba(246,244,242,.14); border-radius:28px; padding:34px 40px; display:flex; align-items:center; gap:34px; }
+.card .n { font-family:var(--f-display); font-size:92px; color:var(--laranja-claro); line-height:1; min-width:250px; text-align:center; }
+.card .d { font-size:38px; font-weight:600; line-height:1.3; }
+.xrow { display:grid; grid-template-columns:96px 1fr; gap:30px; align-items:center; padding:36px 0; border-top:3px solid rgba(246,244,242,.16); font-size:44px; font-weight:600; line-height:1.3; }
+.xrow .x { width:96px; height:96px; border-radius:50%; background:var(--laranja); display:flex; align-items:center; justify-content:center; font-family:var(--f-display); font-size:60px; }
+.pill { display:inline-block; background:var(--creme); color:var(--laranja); font-weight:800; font-size:52px; padding:24px 60px; border-radius:999px; }
+#prog { position:absolute; left:0; top:0; height:10px; background:var(--laranja-claro); }
+#logo { position:absolute; top:150px; left:50%; width:170px; margin-left:-85px; }
+.dot { position:absolute; width:46px; height:46px; border-radius:50%; background:var(--preto); border:6px solid var(--laranja-claro); }
+.tl-lbl { position:absolute; left:200px; right:60px; }
+.tl-lbl b { display:block; font-family:var(--f-display); font-weight:400; font-size:62px; text-transform:uppercase; }
+.tl-lbl span { font-size:36px; font-weight:500; opacity:.8; }
+.bar { position:absolute; bottom:0; width:300px; border-radius:20px 20px 0 0; }
+.ghost { position:absolute; font-family:var(--f-display); font-size:560px; line-height:.9; color:transparent; -webkit-text-stroke:3px rgba(246,244,242,.06); white-space:nowrap; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div class="ghost" id="ghost">Aprendiz</div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="prog"></div>
+  <img id="logo" src="logo-sinait-dsmg-claro.png">
+
+  <!-- CENA 1 · gancho -->
+  <div class="el c" data-in="0.2" data-out="5.2" data-fx="up" style="top:520px"><span class="eyebrow">Alerta</span></div>
+  <div class="el c h" data-in="0.5" data-out="5.2" data-fx="scale" style="top:640px;font-size:330px;color:var(--laranja-claro)"><span data-count="728" data-c0="0.5" data-c1="2.6">0</span><span style="font-size:.5em"> MIL</span></div>
+  <div class="el c h" data-in="1.4" data-out="5.2" data-fx="up" style="top:1030px;font-size:110px">vagas de</div>
+  <div class="el c h" data-in="1.7" data-out="5.2" data-fx="faixa" style="top:1150px;font-size:118px"><span class="faixa">aprendizagem</span></div>
+  <div class="el c h" data-in="2.0" data-out="5.2" data-fx="up" style="top:1310px;font-size:110px">em risco.<sup style="font-size:.4em">*</sup></div>
+  <div class="el c src" data-in="2.6" data-out="5.2" data-fx="up" style="top:1520px">*Estimativa do SINAIT com dados do MTE e do eSocial</div>
+
+  <!-- CENA 2 · o que é -->
+  <div class="el c" data-in="5.4" data-out="11.6" data-fx="up" style="top:400px"><span class="eyebrow">PL 6.461/2019</span></div>
+  <div class="el c h" data-in="5.6" data-out="11.6" data-fx="up" style="top:470px;font-size:112px">O que é o <span class="faixa">Estatuto</span><br>do Aprendiz?</div>
+  <div class="el c txt" data-in="6.2" data-out="11.6" data-fx="up" style="top:780px;font-size:40px;opacity:.85">Uma lei nova para organizar e proteger<br>a aprendizagem profissional no Brasil.</div>
+  <div class="el" data-in="6.8" data-out="11.6" data-fx="left" style="top:960px"><div class="card"><div class="n">14–24</div><div class="d">anos de idade para ser aprendiz</div></div></div>
+  <div class="el" data-in="7.3" data-out="11.6" data-fx="left" style="top:1170px"><div class="card"><div class="n">PcD</div><div class="d">sem limite de idade para pessoas com deficiência</div></div></div>
+  <div class="el" data-in="7.8" data-out="11.6" data-fx="left" style="top:1380px"><div class="card"><div class="n">5–15%</div><div class="d">dos empregados: a cota obrigatória de aprendizes</div></div></div>
+
+  <!-- CENA 3 · linha do tempo -->
+  <div class="el c" data-in="11.8" data-out="17.4" data-fx="up" style="top:400px"><span class="eyebrow">O caminho do projeto</span></div>
+  <div class="el c h" data-in="12.0" data-out="17.4" data-fx="up" style="top:470px;font-size:110px">De volta à <span class="faixa">Câmara</span></div>
+  <div class="el" data-in="12.2" data-out="17.4" data-fx="none" style="top:760px;height:820px;left:0;right:0" id="tl">
+    <div id="tlLine" style="position:absolute;left:136px;top:24px;width:6px;height:0;background:var(--laranja-claro)"></div>
+    <div class="dot" style="left:116px;top:0" data-pop="12.6"></div>
+    <div class="tl-lbl" style="top:-14px" data-pop="12.7"><b>Câmara aprova</b><span>texto que fortalece a aprendizagem</span></div>
+    <div class="dot" style="left:116px;top:340px" data-pop="13.7"></div>
+    <div class="tl-lbl" style="top:326px" data-pop="13.8"><b>Senado, 02/12</b><span>aprova o texto, mas com a <b style="display:inline;font-family:var(--f-body);font-size:inherit;text-transform:none;color:var(--laranja-claro)">Emenda nº 16</b></span></div>
+    <div class="dot" style="left:116px;top:680px;background:var(--laranja-claro)" data-pop="14.8"></div>
+    <div class="tl-lbl" style="top:666px" data-pop="14.9"><b class="lar">Câmara decide</b><span>se mantém ou derruba a emenda</span></div>
+  </div>
+
+  <!-- CENA 4 · placar -->
+  <div class="el c" data-in="17.6" data-out="23.2" data-fx="up" style="top:400px"><span class="eyebrow">Emenda nº 16 no Senado</span></div>
+  <div class="el c h" data-in="17.8" data-out="23.2" data-fx="up" style="top:470px;font-size:104px">Aprovada por<br><span class="faixa">2 votos</span> de diferença</div>
+  <div class="el" data-in="18.2" data-out="23.2" data-fx="none" style="top:820px;height:620px;left:150px;right:150px">
+    <div class="bar" id="barSim" style="left:40px;background:var(--laranja)"></div>
+    <div class="bar" id="barNao" style="right:40px;background:rgba(246,244,242,.25)"></div>
+    <div class="h" style="position:absolute;left:40px;width:300px;text-align:center;font-size:150px;top:-10px" id="numSim"><span data-count="35" data-c0="18.4" data-c1="19.8">0</span></div>
+    <div class="h" style="position:absolute;right:40px;width:300px;text-align:center;font-size:150px;top:-10px" id="numNao"><span data-count="33" data-c0="18.4" data-c1="19.8">0</span></div>
+  </div>
+  <div class="el" data-in="18.4" data-out="23.2" data-fx="up" style="top:1460px;left:240px;right:240px;display:flex;justify-content:space-between;font-size:38px;font-weight:700;letter-spacing:.14em;text-transform:uppercase"><span class="lar">Sim</span><span style="opacity:.7">Não</span></div>
+  <div class="el c txt" data-in="20.2" data-out="23.2" data-fx="up" style="top:1560px;font-size:40px;opacity:.85">Contra o parecer do relator.</div>
+
+  <!-- CENA 5 · o que a emenda faz -->
+  <div class="el c" data-in="23.4" data-out="30.2" data-fx="up" style="top:400px"><span class="eyebrow">O que a emenda faz</span></div>
+  <div class="el c h" data-in="23.6" data-out="30.2" data-fx="up" style="top:470px;font-size:110px">Menos <span class="faixa">vagas</span><br>para os jovens</div>
+  <div class="el" data-in="24.4" data-out="30.2" data-fx="left" style="top:800px"><div class="xrow"><span class="x">✕</span><span>Tira da cota as funções perigosas, insalubres e noturnas</span></div></div>
+  <div class="el" data-in="25.4" data-out="30.2" data-fx="left" style="top:1030px"><div class="xrow"><span class="x">✕</span><span>Exclui atividades externas e postos ligados à safra</span></div></div>
+  <div class="el" data-in="26.4" data-out="30.2" data-fx="left" style="top:1260px"><div class="xrow" style="border-bottom:3px solid rgba(246,244,242,.16)"><span class="x">✕</span><span>Corta pela metade a multa para quem não cumpre a cota</span></div></div>
+
+  <!-- CENA 6 · impacto -->
+  <div class="el c" data-in="30.4" data-out="36.4" data-fx="up" style="top:400px"><span class="eyebrow">O impacto</span></div>
+  <div class="el c h" data-in="30.6" data-out="36.4" data-fx="up" style="top:470px;font-size:104px">Cada ponto são<br><span class="faixa">10 mil vagas</span></div>
+  <div class="el" data-in="31.0" data-out="36.4" data-fx="none" style="top:790px;left:110px;right:110px;height:520px" id="grid"></div>
+  <div class="el" data-in="31.6" data-out="36.4" data-fx="up" style="top:1360px;display:grid;grid-template-columns:1fr 1fr;gap:40px;text-align:center">
+    <div><div class="h lar" style="font-size:120px"><span data-count="377" data-c0="32.0" data-c1="34.0">0</span> mil</div><div class="txt" style="font-size:34px">contratos que existem hoje</div></div>
+    <div><div class="h" style="font-size:120px"><span data-count="728" data-c0="32.0" data-c1="34.0">0</span> mil</div><div class="txt" style="font-size:34px">vagas que podem sumir no total</div></div>
+  </div>
+  <div class="el c src" data-in="32.4" data-out="36.4" data-fx="up" style="top:1640px">Estimativa do SINAIT com dados do MTE e do eSocial</div>
+
+  <!-- CENA 7 · argumento -->
+  <div class="el c" data-in="36.6" data-out="42.2" data-fx="up" style="top:520px"><span class="eyebrow">O que a lei já diz</span></div>
+  <div class="el c txt" data-in="36.9" data-out="42.2" data-fx="up" style="top:610px;font-size:52px">Aprendizes com <b class="lar">18 anos ou mais</b> já podem atuar em funções proibidas para menores de idade.</div>
+  <div class="el c h" data-in="38.6" data-out="42.2" data-fx="scale" style="top:1000px;font-size:118px">A emenda não<br>protege o jovem.</div>
+  <div class="el c h" data-in="39.6" data-out="42.2" data-fx="faixa" style="top:1290px;font-size:130px"><span class="faixa">Tira a vaga dele.</span></div>
+
+  <!-- CENA 8 · CTA -->
+  <div class="el c" data-in="42.4" data-out="99" data-fx="up" style="top:470px"><span class="eyebrow">Hoje, 09/12</span></div>
+  <div class="el c h" data-in="42.6" data-out="99" data-fx="up" style="top:550px;font-size:120px">A Câmara pode<br><span class="faixa">derrubar</span><br>essa emenda.</div>
+  <div class="el c txt" data-in="43.8" data-out="99" data-fx="up" style="top:1030px;font-size:48px">Deputadas e deputados:<br><b class="lar">rejeitem a Emenda nº 16.</b></div>
+  <div class="el c h" data-in="44.8" data-out="99" data-fx="scale" style="top:1250px;font-size:78px">Aprendizagem<br>sem retrocesso.</div>
+  <div class="el c" data-in="45.8" data-out="99" data-fx="up" style="top:1500px"><span class="pill">@sinaitmg</span></div>
+</div>
+
+<script>
+const T = 49, FPS = 30;
+const ease = x => x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const easeIO = x => x<=0?0:x>=1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const els = [...document.querySelectorAll('.el')];
+const counts = [...document.querySelectorAll('[data-count]')];
+const pops = [...document.querySelectorAll('[data-pop]')];
+const fx = document.getElementById('fx').getContext('2d');
+const fmt = n => n.toLocaleString('pt-BR');
+
+// grade de pontos: 73 pontos (728 mil), 38 laranja (377 mil)
+const grid = document.getElementById('grid');
+const gd = [];
+for (let i=0;i<73;i++){ const d=document.createElement('div'); const col=i%10,row=Math.floor(i/10);
+  d.style.cssText=`position:absolute;left:${col*86+14}px;top:${row*72}px;width:50px;height:50px;border-radius:50%;`;
+  grid.appendChild(d); gd.push(d); }
+
+// partículas determinísticas
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const parts=[...Array(70)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:1.5+rnd()*4,s:20+rnd()*60,a:.15+rnd()*.45,ph:rnd()*6.28}));
+
+function render(t){
+  // fundo com brilho que se move
+  const gx = 50+35*Math.sin(t*0.35), gy = 85+12*Math.cos(t*0.27);
+  const gx2 = 15+20*Math.cos(t*0.22), gy2 = 10+8*Math.sin(t*0.4);
+  document.getElementById('bg').style.background =
+    `radial-gradient(80% 40% at ${gx}% ${gy}%, rgba(204,78,0,.62) 0%, rgba(204,78,0,.16) 50%, transparent 78%),
+     radial-gradient(55% 28% at ${gx2}% ${gy2}%, rgba(204,78,0,.22) 0%, transparent 70%), #200100`;
+  const g=document.getElementById('ghost'); g.style.left=(-200 - t*14)+'px'; g.style.top=(1250 - t*3)+'px';
+  document.getElementById('prog').style.width=(t/T*100)+'%';
+
+  fx.clearRect(0,0,1080,1920);
+  for(const p of parts){ const y=((p.y - t*p.s)%1920+1920)%1920; const x=p.x+Math.sin(t*.8+p.ph)*18;
+    fx.beginPath(); fx.arc(x,y,p.r,0,6.283); fx.fillStyle=`rgba(243,124,40,${p.a*(.6+.4*Math.sin(t*2+p.ph))})`; fx.fill(); }
+
+  for(const e of els){
+    const tin=+e.dataset.in, tout=+e.dataset.out, f=e.dataset.fx;
+    const pi=ease((t-tin)/0.7), po=easeIO((t-tout)/0.5);
+    const op=pi*(1-po); e.style.opacity=op;
+    let tr='';
+    if(f==='up') tr=`translateY(${(1-pi)*70 - po*60}px)`;
+    else if(f==='left') tr=`translateX(${(1-pi)*-160 + po*160}px)`;
+    else if(f==='scale') tr=`scale(${0.8+0.2*pi + po*0.15})`;
+    else if(f==='faixa') tr=`scale(${1.4-0.4*pi}) rotate(${(1-pi)*8}deg) translateY(${-po*60}px)`;
+    else tr=`translateY(${-po*60}px)`;
+    e.style.transform=tr;
+  }
+  for(const c of counts){ const p=easeIO((t-+c.dataset.c0)/(+c.dataset.c1-+c.dataset.c0)); c.textContent=fmt(Math.round(+c.dataset.count*p)); }
+  for(const p of pops){ const k=ease((t-+p.dataset.pop)/0.5); p.style.opacity=k; p.style.transform=`translateX(${(1-k)*40}px) scale(${.85+.15*k})`; }
+  document.getElementById('tlLine').style.height=(easeIO((t-12.6)/2.3)*680)+'px';
+  // placar
+  const bp=easeIO((t-18.4)/1.4);
+  document.getElementById('barSim').style.height=(bp*35/35*420)+'px';
+  document.getElementById('barNao').style.height=(bp*33/35*420)+'px';
+  document.getElementById('numSim').style.top=(600-bp*420-170)+'px';
+  document.getElementById('numNao').style.top=(600-bp*(33/35)*420-170)+'px';
+  // grade
+  gd.forEach((d,i)=>{ const k=ease((t-31.2-i*0.025)/0.4); const on=i<38 && t>32.0+i*0.04;
+    d.style.transform=`scale(${k})`; d.style.background= on? '#f37c28' : 'rgba(246,244,242,.22)';
+    d.style.boxShadow= on? '0 0 22px rgba(243,124,40,.6)':'none'; });
+}
+window.render=render; window.TOTAL=T; window.FPS=FPS;
+render(new URLSearchParams(location.search).has('t')?+new URLSearchParams(location.search).get('t'):3);
+</script>
+</body>
+</html>
