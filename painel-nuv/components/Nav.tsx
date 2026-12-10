@@ -41,7 +41,7 @@ export function Nav() {
   return (
     <>
       {/* celular: barra escura no topo */}
-      <header className="sticky top-0 z-30 bg-ink px-4 pb-3 pt-3 text-white md:hidden">
+      <header className="sticky top-0 z-30 bg-ink px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white md:hidden">
         <div className="flex items-center gap-2">
           <span className="text-lg font-extrabold tracking-tight">nuv<span className="text-azul-medio">.</span></span>
           <Link href="/perfil" className="ml-auto flex items-center gap-2 text-xs text-white/70">

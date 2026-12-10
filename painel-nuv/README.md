@@ -58,6 +58,13 @@ No projeto *painel-nuv*, em **Project Settings → API Keys**, copie a chave **s
 4. Em **Environment variables**, adicione `APP_PASSWORD`, `AUTH_SECRET`, `NOTION_TOKEN`, `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`.
 5. **Deploy**. O endereço fica algo como `nome.netlify.app` (dá para mudar em *Site configuration → Change site name*).
 
+## Instalar como app
+
+- **Celular Android / Chrome no computador:** abra o painel e toque em *Instalar app* (ou menu ⋮ → *Instalar Painel NUV* / *Adicionar à tela inicial*).
+- **iPhone:** abra no Safari → botão Compartilhar → *Adicionar à Tela de Início*.
+
+Ele abre em tela cheia com o ícone da NUV, como um app. As atualizações chegam sozinhas (é o mesmo painel).
+
 ## Publicar atualizações (economizando créditos da Netlify)
 
 O plano grátis da Netlify tem cerca de 20 publicações por mês. Por isso o `netlify.toml` só publica quando a mensagem do commit tiver `[deploy]`; os outros envios ficam guardados no GitHub sem gastar crédito. Para publicar o que estiver guardado: faça um commit com `[deploy]` na mensagem ou, na Netlify, *Deploys → Trigger deploy → Deploy site*.
