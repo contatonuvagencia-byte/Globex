@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globex Cargo — Guia de identidade visual</title>
+<meta name="claude:search" content="Guia de identidade visual (brand guide / manual de marca) da Globex Cargo, empresa de comércio exterior. Reúne assinatura tipográfica, paleta de cinco cores com HEX e RGB, combinações aprovadas com contraste, tipografia Poppins e Montserrat, elementos gráficos, grids de feed, stories e Reels, ritmo de motion, tom de voz e exemplos dos posts já publicados, em fundos preto, verde-musgo, areia e gelo.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--preto:#131313;--verde:#2e402b;--oliva:#52573e;--areia:#d9c9ba;--gelo:#e7e7e6;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--preto);color:var(--gelo);font:16.5px/1.6 'Montserrat',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Poppins',system-ui,sans-serif;font-weight:800;letter-spacing:-.015em;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:22px;font-weight:700;letter-spacing:0;line-height:1.2}
+h2 em,h1 em{font-style:normal;color:var(--areia)}
+p{margin:0 0 1em;max-width:68ch}
+img{display:block;max-width:100%}
+.scroll{overflow-x:auto}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.tag{display:flex;align-items:center;gap:16px;font-weight:600;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--areia);margin-bottom:22px}
+.tag i{display:block;height:4px;width:48px;background:var(--oliva)}
+.lead{font-size:19px;font-weight:500;opacity:.88;margin-top:22px}
+.bar{height:8px;width:min(320px,60%);background:linear-gradient(90deg,var(--verde),var(--oliva));margin:30px 0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(19,19,19,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(82,87,62,.5)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;align-items:center}
+nav a{flex:none;color:var(--gelo);text-decoration:none;font-size:14px;font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--verde);outline:none}
+nav .m{font-family:'Poppins';font-weight:800;letter-spacing:.08em;margin-right:8px;padding-left:0}
+@media(max-width:900px){nav{position:static}}
+
+/* capa */
+.hero{position:relative;overflow:hidden;padding:72px 0 80px}
+.hero .glow{position:absolute;right:-20%;top:-30%;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(46,64,43,.85),rgba(46,64,43,0) 68%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px)}
+.hero .stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.hero .stack img{border-radius:14px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.hero .stack img:nth-child(2){transform:translateY(-28px)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pill{border:2px solid var(--oliva);border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;color:var(--areia)}
+
+/* assinatura */
+.light{background:var(--gelo);color:var(--preto)}
+.light .tag{color:var(--oliva)} .light .tag i{background:var(--verde)}
+.light h2 em{color:var(--verde)}
+.green{background:var(--verde)} .green .tag i{background:var(--areia)}
+.sand{background:var(--areia);color:var(--preto)} .sand .tag{color:var(--oliva)} .sand .tag i{background:var(--verde)} .sand h2 em{color:var(--verde)}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+@media(max-width:900px){.marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mk{aspect-ratio:4/3;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+.mk .w{font-family:'Poppins';font-weight:800;font-size:clamp(28px,3.6vw,44px);letter-spacing:.08em;line-height:1}
+.mk .w small{display:block;text-align:center;font-family:'Montserrat';font-weight:500;font-size:.42em;letter-spacing:.62em;margin-right:-.62em;margin-top:6px}
+.mk .cap{font-size:13px;font-weight:600;opacity:.8}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px;margin-top:44px}
+.spec div{border-top:2px solid currentColor;padding-top:14px}
+.spec b{display:block;font-family:'Poppins';font-size:17px;margin-bottom:6px}
+
+/* cores */
+.sw{display:grid;grid-template-columns:3fr 2fr 2fr 1.4fr 1.4fr;border-radius:20px;overflow:hidden;margin-top:40px;min-height:300px}
+.sw div{padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:14px}
+.sw b{font-family:'Poppins';font-size:22px}
+.sw div:first-child{outline:1px solid rgba(231,231,230,.18);outline-offset:-1px}
+@media(max-width:760px){.sw{grid-template-columns:minmax(0,1fr)}.sw div{min-height:120px}}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:24px;margin-top:36px}
+.roles p{font-size:15px}
+.prop{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:18px 0 8px}
+.combos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+@media(max-width:900px){.combos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.combos{grid-template-columns:minmax(0,1fr)}}
+.cb{border-radius:18px;padding:26px 24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.cb .t{font-family:'Poppins';font-weight:800;font-size:26px;line-height:1.1}
+.cb .r{font-size:13px;font-weight:600;opacity:.85}
+.cb.no{position:relative;padding-top:52px}
+.cb.no::after{content:'Evitar';position:absolute;top:16px;right:16px;background:#131313;color:#e7e7e6;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+
+/* tipografia */
+.typo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:40px}
+@media(max-width:820px){.typo{grid-template-columns:minmax(0,1fr)}}
+.font{border:2px solid var(--oliva);border-radius:24px;padding:32px}
+.font .big{font-size:clamp(64px,9vw,120px);line-height:1;margin:10px 0 18px}
+.font .wts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
+.scale{margin-top:48px;border-top:1px solid rgba(231,231,230,.2)}
+.scale .row{display:grid;grid-template-columns:minmax(0,1fr) 140px 150px;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(231,231,230,.2)}
+.scale .meta{font-size:13px;opacity:.75}
+@media(max-width:640px){.scale .row{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid rgba(231,231,230,.18);vertical-align:top}
+th{font-family:'Poppins';font-weight:700;color:var(--areia)}
+.light th,.sand th{color:var(--verde)} .light td,.light th{border-color:rgba(19,19,19,.15)}
+
+/* elementos */
+.els{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:18px;margin-top:40px}
+.el{background:rgba(231,231,230,.05);border:1px solid rgba(82,87,62,.6);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.el .demo{min-height:120px;border-radius:12px;background:var(--preto);display:flex;align-items:center;justify-content:center;padding:18px;position:relative;overflow:hidden}
+.el p{font-size:14.5px;margin:0}
+.demo .tg{display:flex;align-items:center;gap:12px;font-weight:600;font-size:13px;letter-spacing:.26em;color:var(--areia)}
+.demo .tg i{display:block;width:40px;height:4px;background:var(--oliva)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--areia);color:var(--preto);border-radius:999px;padding:14px 28px;font-family:'Poppins';font-weight:700;font-size:18px}
+.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ic{width:58px;height:58px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:32px;height:32px;fill:none;stroke:var(--areia);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bgn{font-family:'Poppins';font-weight:800;font-size:130px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--areia);opacity:.35;position:absolute;right:-6px;bottom:-26px}
+
+/* grids */
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px;align-items:start}
+@media(max-width:900px){.grids{grid-template-columns:minmax(0,1fr)}}
+.fr{position:relative;background:var(--preto);border-radius:14px;overflow:hidden;color:var(--gelo);max-width:340px}
+.fr .z{position:absolute;border:1.5px dashed var(--areia);opacity:.7}
+.fr .lab{position:absolute;font-size:11px;font-weight:600;color:var(--areia);background:rgba(19,19,19,.8);padding:2px 6px;border-radius:4px}
+.fr .b{position:absolute;background:var(--oliva);opacity:.55;border-radius:3px}
+.grids h3{margin:18px 0 8px}
+.grids ul{margin:0;padding-left:18px;font-size:15px}
+
+/* motion */
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:36px}
+.reel figure{flex:0 0 clamp(150px,22vw,200px);margin:0;scroll-snap-align:start}
+.reel img{border-radius:12px}
+.reel figcaption{font-size:13px;margin-top:8px;opacity:.85}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:36px}
+.steps div{border-left:4px solid var(--areia);padding:4px 0 4px 16px}
+.steps b{display:block;font-family:'Poppins';font-size:18px}
+.steps span{font-size:14.5px;opacity:.85}
+.tl{display:flex;height:46px;border-radius:12px;overflow:hidden;margin-top:30px;font-size:12px;font-weight:600}
+.tl div{display:flex;align-items:center;justify-content:center;padding:0 4px;text-align:center;line-height:1.1;overflow:hidden}
+
+/* voz */
+.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:40px}
+@media(max-width:820px){.voice{grid-template-columns:minmax(0,1fr)}}
+.quote{font-family:'Poppins';font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.15;padding:22px 0;border-bottom:1px solid rgba(19,19,19,.2)}
+.quote em{font-style:normal;color:var(--verde)}
+.list li{margin-bottom:10px}
+.hash{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hash span{background:var(--preto);color:var(--areia);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+
+/* exemplos */
+.ex{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:16px;margin-top:40px;align-items:start}
+@media(max-width:900px){.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex img{border-radius:12px}
+.ex figure{margin:0}
+.ex figcaption{font-size:13px;margin-top:8px;opacity:.85}
+
+/* do/dont */
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:40px}
+@media(max-width:820px){.dd{grid-template-columns:minmax(0,1fr)}}
+.dd ul{list-style:none;padding:0;margin:0}
+.dd li{padding:14px 0 14px 40px;position:relative;border-bottom:1px solid rgba(231,231,230,.15)}
+.dd li::before{position:absolute;left:0;top:12px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.dd .ok li::before{content:'✓';background:var(--areia);color:var(--preto)}
+.dd .no li::before{content:'✕';border:2px solid var(--areia);color:var(--areia)}
+footer{padding:48px 0 64px;font-size:14px;border-top:1px solid rgba(82,87,62,.6)}
+footer .w{font-family:'Poppins';font-weight:800;font-size:28px;letter-spacing:.08em;line-height:1}
+footer .w small{display:block;font-family:'Montserrat';font-weight:500;font-size:11px;letter-spacing:.62em;color:var(--areia);margin-top:6px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="m" href="#capa">GLOBEX</a>
+  <a href="#assinatura">Assinatura</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a>
+  <a href="#elementos">Elementos</a><a href="#grids">Grids</a><a href="#motion">Motion</a>
+  <a href="#voz">Voz</a><a href="#exemplos">Exemplos</a><a href="#regras">Regras</a>
+</div></nav>
+
+<header class="hero" id="capa">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <div class="tag"><i></i><span>Guia de identidade visual</span></div>
+      <h1>Comércio exterior não é custo. <em>É estratégia.</em></h1>
+      <div class="bar"></div>
+      <p class="lead">Este guia reúne o padrão visual que já está nos posts, stories e Reels da Globex Cargo: cores, fontes, elementos, grids, ritmo de animação e tom de voz. A ideia é que qualquer peça nova pareça da mesma marca logo no primeiro olhar.</p>
+      <div class="pills"><span class="pill">Sóbria</span><span class="pill">Consultiva</span><span class="pill">Segura</span><span class="pill">Estratégica</span></div>
+    </div>
+    <div class="stack">
+      <img src="exemplos/story-custo-1.png" alt="Story gancho em fundo preto">
+      <img src="exemplos/story-custo-2.png" alt="Story de contexto em fundo gelo">
+      <img src="exemplos/story-custo-3.png" alt="Story de CTA em fundo verde">
+    </div>
+  </div>
+</header>
+
+<!-- ASSINATURA -->
+<section class="light" id="assinatura"><div class="wrap">
+  <div class="tag"><i></i><span>Assinatura</span></div>
+  <h2>Uma assinatura tipográfica, <em>em duas linhas.</em></h2>
+  <p class="lead">Nos posts a marca aparece como assinatura tipográfica: <b>GLOBEX</b> em Poppins ExtraBold e <b>CARGO</b> logo abaixo, menor e bem espaçado, em Montserrat Medium. Se houver um arquivo de logotipo oficial, ele substitui esta assinatura com as mesmas regras de cor e respiro.</p>
+  <div class="marks">
+    <div class="mk" style="background:var(--preto);color:var(--gelo)"><div class="w">GLOBEX<small style="color:var(--areia)">CARGO</small></div><span class="cap" style="color:var(--areia)">Principal · sobre preto</span></div>
+    <div class="mk" style="background:var(--verde);color:var(--gelo)"><div class="w">GLOBEX<small style="color:var(--areia)">CARGO</small></div><span class="cap" style="color:var(--areia)">Sobre verde</span></div>
+    <div class="mk" style="background:#fff;color:var(--preto);border:2px solid var(--verde)"><div class="w">GLOBEX<small style="color:var(--oliva)">CARGO</small></div><span class="cap">Sobre gelo · CARGO em oliva</span></div>
+    <div class="mk" style="background:var(--areia);color:var(--preto)"><div class="w">GLOBEX<small style="color:var(--oliva)">CARGO</small></div><span class="cap">Sobre areia</span></div>
+  </div>
+  <div class="spec">
+    <div><b>Construção</b>GLOBEX: Poppins 800, espaçamento 0,08em. CARGO: Montserrat 500, cerca de 43% do tamanho de GLOBEX, espaçamento 0,62em, centralizado sob a palavra.</div>
+    <div><b>Cores</b>GLOBEX sempre em gelo (fundo escuro) ou preto (fundo claro). CARGO em areia no escuro e oliva no claro.</div>
+    <div><b>Respiro e tamanho</b>Livre ao redor, no mínimo a altura de GLOBEX. No feed 1080 px: 44 px; nos stories: 46 px; no encerramento de Reels: 184 a 200 px.</div>
+    <div><b>Posição</b>Feed: canto inferior esquerdo, com <code>@globexcargo</code> à direita. Stories: centralizada na base. Reels: abre e fecha o vídeo em tela cheia.</div>
+  </div>
+</div></section>
+
+<!-- CORES -->
+<section id="cores"><div class="wrap">
+  <div class="tag"><i></i><span>Paleta</span></div>
+  <h2>Cinco cores, <em>tudo terroso e escuro.</em></h2>
+  <p class="lead">A paleta oficial vem do Notion (GLOBEX › Identidade Visual &amp; Moodboards) e é a mesma em todos os arquivos. Não existe azul, vermelho nem cor vibrante: o destaque é sempre a areia no escuro e o verde no claro.</p>
+  <div class="sw">
+    <div style="background:#131313;color:#e7e7e6"><b>Preto</b>#131313<br>RGB 19 · 19 · 19</div>
+    <div style="background:#2e402b;color:#e7e7e6"><b>Verde</b>#2e402b<br>RGB 46 · 64 · 43</div>
+    <div style="background:#52573e;color:#e7e7e6"><b>Oliva</b>#52573e<br>RGB 82 · 87 · 62</div>
+    <div style="background:#d9c9ba;color:#131313"><b>Areia</b>#d9c9ba<br>RGB 217 · 201 · 186</div>
+    <div style="background:#e7e7e6;color:#131313"><b>Gelo</b>#e7e7e6<br>RGB 231 · 231 · 230</div>
+  </div>
+  <div class="roles">
+    <div><h3>Preto</h3><p>Fundo principal. Ganchos, posts únicos, abertura de Reels. Também é o texto sobre fundos claros.</p></div>
+    <div><h3>Verde</h3><p>Cor da marca. Fundo de CTA e encerramento, círculos de ícones, destaque de frase no fundo claro, brilho radial.</p></div>
+    <div><h3>Oliva</h3><p>Apoio. Barra da tag, contornos de pílulas e cards, linhas de carimbo, texto secundário no claro.</p></div>
+    <div><h3>Areia</h3><p>Destaque. A frase final do título, botões, números grandes, CARGO no escuro.</p></div>
+    <div><h3>Gelo</h3><p>Texto sobre fundos escuros e fundo das peças claras (contexto, listas, dados).</p></div>
+  </div>
+  <h3 style="margin-top:44px">Proporção de uso no feed</h3>
+  <div class="prop">
+    <div style="flex:55;background:#131313;outline:1px solid rgba(231,231,230,.25);outline-offset:-1px"></div>
+    <div style="flex:15;background:#2e402b"></div><div style="flex:10;background:#52573e"></div>
+    <div style="flex:10;background:#d9c9ba"></div><div style="flex:10;background:#e7e7e6"></div>
+  </div>
+  <p style="font-size:14px;opacity:.75">Preto domina; verde e oliva sustentam; areia aparece pouco e por isso chama atenção. Estimativa a partir das peças publicadas.</p>
+
+  <h3 style="margin-top:44px">Combinações aprovadas</h3>
+  <div class="combos">
+    <div class="cb" style="background:#131313;color:#e7e7e6;outline:1px solid rgba(231,231,230,.2)"><div class="t">Texto gelo, <span style="color:#d9c9ba">destaque areia</span></div><div class="r">Fundo preto · contraste 15 : 1 / 11,5 : 1</div></div>
+    <div class="cb" style="background:#e7e7e6;color:#131313"><div class="t">Texto preto, <span style="color:#2e402b">destaque verde</span></div><div class="r">Fundo gelo · contraste 15 : 1 / 9 : 1</div></div>
+    <div class="cb" style="background:#2e402b;color:#e7e7e6"><div class="t">Texto gelo, <span style="color:#d9c9ba">destaque areia</span></div><div class="r">Fundo verde · contraste 9 : 1 / 6,9 : 1</div></div>
+    <div class="cb" style="background:#d9c9ba;color:#131313"><div class="t">Texto preto, <span style="color:#2e402b">destaque verde</span></div><div class="r">Fundo areia · contraste 11,5 : 1 / 6,9 : 1 · só para CTA</div></div>
+    <div class="cb" style="background:#52573e;color:#e7e7e6"><div class="t">Texto gelo, <span style="color:#d9c9ba">destaque areia</span></div><div class="r">Fundo oliva · contraste 6,1 : 1 / 4,7 : 1 · usar com moderação</div></div>
+    <div class="cb no" style="background:#131313;color:#52573e;outline:1px solid rgba(231,231,230,.2)"><div class="t">Texto oliva sobre preto</div><div class="r" style="color:#e7e7e6">2,5 : 1 · oliva no escuro só em linhas e barras, nunca em texto</div></div>
+  </div>
+</div></section>
+
+<!-- TIPOGRAFIA -->
+<section class="green" id="tipografia"><div class="wrap">
+  <div class="tag"><i></i><span>Tipografia</span></div>
+  <h2>Poppins para falar alto. <em>Montserrat para explicar.</em></h2>
+  <div class="typo">
+    <div class="font" style="border-color:var(--areia)">
+      <div style="font-weight:600;font-size:14px;color:var(--areia)">Títulos, números, botões, GLOBEX</div>
+      <div class="big" style="font-family:'Poppins';font-weight:800">Aa</div>
+      <h3>Poppins</h3>
+      <div class="wts"><span style="font-family:Poppins;font-weight:800">ExtraBold 800</span><span style="font-family:Poppins;font-weight:700">Bold 700</span><span style="font-family:Poppins;font-weight:500">Medium 500</span></div>
+    </div>
+    <div class="font" style="border-color:var(--areia)">
+      <div style="font-weight:600;font-size:14px;color:var(--areia)">Tags, textos de apoio, legendas, fontes, CARGO</div>
+      <div class="big" style="font-family:'Montserrat';font-weight:500">Aa</div>
+      <h3>Montserrat</h3>
+      <div class="wts"><span style="font-weight:600">SemiBold 600</span><span style="font-weight:500">Medium 500</span><span style="font-weight:400">Regular 400</span></div>
+    </div>
+  </div>
+  <div class="scale">
+    <div class="row"><span style="font-weight:600;font-size:14px;letter-spacing:.26em;color:var(--areia)">TAG DA PEÇA</span><span class="meta">Montserrat 600</span><span class="meta">Caixa alta · +0,24 a 0,28em</span></div>
+    <div class="row"><span style="font-family:Poppins;font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.015em">Título com <span style="color:var(--areia)">frase de destaque.</span></span><span class="meta">Poppins 800</span><span class="meta">Entrelinha 1,06–1,08 · −0,015em</span></div>
+    <div class="row"><span style="font-family:Poppins;font-weight:500;font-size:26px;line-height:1.2">Subtítulo em Poppins Medium</span><span class="meta">Poppins 500</span><span class="meta">Entrelinha 1,2–1,25</span></div>
+    <div class="row"><span style="font-weight:500;font-size:19px">Texto de apoio curto, uma ou duas linhas. <b style="color:var(--areia);font-weight:600">Destaque em SemiBold areia.</b></span><span class="meta">Montserrat 500</span><span class="meta">Entrelinha 1,35–1,4</span></div>
+    <div class="row"><span style="font-weight:500;font-size:14px;opacity:.6">Fonte: LC nº 214/2025</span><span class="meta">Montserrat 500</span><span class="meta">60% de opacidade</span></div>
+  </div>
+  <h3 style="margin-top:44px">Tamanhos usados por formato (arte em 1080 px de largura)</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Nível</th><th>Feed 1080×1350</th><th>Stories 1080×1920</th><th>Reels 1080×1920</th></tr></thead>
+    <tbody>
+      <tr><td>Tag</td><td>28 px</td><td>30 px</td><td>30 px</td></tr>
+      <tr><td>Título</td><td>84 px</td><td>88–96 px</td><td>78–120 px (gancho até 142)</td></tr>
+      <tr><td>Subtítulo / apoio</td><td>33 px</td><td>46 px</td><td>42–60 px</td></tr>
+      <tr><td>Número de destaque</td><td>—</td><td>—</td><td>110–300 px</td></tr>
+      <tr><td>Botão</td><td>—</td><td>50 px</td><td>46–48 px</td></tr>
+      <tr><td>GLOBEX / CARGO</td><td>44 / 19 px</td><td>46 / 20 px</td><td>56–200 / 24–46 px</td></tr>
+      <tr><td>@globexcargo</td><td>26 px</td><td>—</td><td>36–38 px</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:14px;margin-top:16px;opacity:.85">Arquivos das fontes: pasta <code>fonts/</code> deste guia (woff2). Ambas estão no Google Fonts e no Canva.</p>
+</div></section>
+
+<!-- ELEMENTOS -->
+<section id="elementos"><div class="wrap">
+  <div class="tag"><i></i><span>Elementos gráficos</span></div>
+  <h2>Poucos elementos, <em>sempre os mesmos.</em></h2>
+  <div class="els">
+    <div class="el"><div class="demo"><span class="tg"><i></i>IMPORTAÇÃO</span></div><h3>Tag com barra</h3><p>Abre toda peça. Barra de 72×7 px + texto em caixa alta. Barra oliva no escuro, verde no claro, areia no fundo verde.</p></div>
+    <div class="el"><div class="demo" style="flex-direction:column;align-items:flex-start;justify-content:center"><div style="font-family:Poppins;font-weight:800;font-size:26px;line-height:1.1">Quem planeja melhor, <span style="color:var(--areia)">opera melhor.</span></div><div style="height:7px;width:60%;margin-top:14px;background:linear-gradient(90deg,var(--verde),var(--oliva))"></div></div><h3>Frase de destaque + barra</h3><p>A última frase do título muda de cor (areia no escuro, verde no claro). Abaixo, barra de 12 px com 380–620 px de largura, em degradê verde → oliva.</p></div>
+    <div class="el"><div class="demo"><span class="btn"><svg viewBox="0 0 48 48"><path d="M8 38l3-9a16 16 0 1 1 7 7z"/></svg>Fale com a Globex</span></div><h3>Botão pílula</h3><p>Só no CTA. Areia com texto preto (ou preto com texto areia no fundo areia). Poppins 700, ícone de balão em linha.</p></div>
+    <div class="el"><div class="demo"><span class="pill" style="display:inline-flex;gap:10px;align-items:center"><svg viewBox="0 0 34 34" width="18" height="18" fill="none" stroke="#d9c9ba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h16v26l-8-6-8 6z"/></svg>Salve para consultar depois</span></div><h3>Chip contornado</h3><p>Borda oliva de 2 px, texto areia. Para chamadas secundárias (salvar, categoria, “GLOBEX CARGO”).</p></div>
+    <div class="el"><div class="demo" style="gap:14px"><span class="ic"><svg viewBox="0 0 48 48"><path d="M24 6v20"/><path d="M16 18l8 8 8-8"/><path d="M8 30v10h32V30"/></svg></span><span class="ic"><svg viewBox="0 0 48 48"><path d="M12 6h17l9 9v27H12z"/><path d="M29 6v9h9"/><path d="M18 29l5 5 9-10"/></svg></span><span class="ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M30 18l-4 8-8 4 4-8z"/></svg></span></div><h3>Ícones em linha</h3><p>Traço contínuo, pontas arredondadas, sem preenchimento. Areia dentro de círculo verde, ou soltos na cor do texto.</p></div>
+    <div class="el"><div class="demo"><svg viewBox="0 0 200 120" width="200" height="120"><circle cx="100" cy="60" r="56" fill="none" stroke="#52573e" stroke-width="2.5"/><circle cx="100" cy="60" r="38" fill="none" stroke="#52573e" stroke-width="1.5"/><path d="M100 36l20 8v18c0 13-8 22-20 27-12-5-20-14-20-27V44z" fill="none" stroke="#d9c9ba" stroke-width="3" stroke-linejoin="round"/><path d="M91 61l7 7 12-13" fill="none" stroke="#d9c9ba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Carimbo e anéis</h3><p>Círculos finos em oliva, com texto circular em areia (datas). Anéis grandes vazados cortando o canto no CTA.</p></div>
+    <div class="el"><div class="demo" style="background:radial-gradient(circle at 80% 20%,rgba(46,64,43,.95),#131313 70%)"><span style="font-size:13px;font-weight:600;color:var(--areia)">Brilho verde + granulado 6–7%</span></div><h3>Atmosfera</h3><p>Fundo preto com brilho radial verde num canto, vinheta suave e textura de grão por cima (opacidade 6–7%).</p></div>
+    <div class="el"><div class="demo" style="background:var(--verde);justify-content:flex-start"><span style="font-family:Poppins;font-weight:700;font-size:15px;letter-spacing:.24em;color:var(--areia)">01 · IMPORTAÇÃO</span><span class="bgn">01</span></div><h3>Numeral vazado</h3><p>Em listas, o número do tópico aparece gigante, só em contorno, com 7–35% de opacidade, atrás do conteúdo.</p></div>
+    <div class="el"><div class="demo" style="background:var(--gelo);flex-direction:column;gap:6px;align-items:stretch"><div style="background:var(--verde);color:var(--gelo);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600">Frete internacional</div><div style="background:var(--oliva);color:var(--gelo);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600">Tributos</div><div style="background:var(--areia);color:var(--preto);border:2px solid var(--preto);border-radius:8px;padding:5px 12px;font-size:13px;font-weight:600">Preço do fornecedor</div></div><h3>Blocos de informação</h3><p>Dados viram blocos e cards arredondados (raio 16–32 px), alternando verde e oliva, com o item de referência em areia.</p></div>
+  </div>
+</div></section>
+
+<!-- GRIDS -->
+<section class="sand" id="grids"><div class="wrap">
+  <div class="tag"><i></i><span>Grids e margens</span></div>
+  <h2>Margem de 96 px e <em>texto alinhado à esquerda.</em></h2>
+  <p class="lead">Medidas na arte em 1080 px. O texto nunca é centralizado, exceto a assinatura nos stories e as telas de marca nos Reels.</p>
+  <div class="grids">
+    <div>
+      <div class="fr" style="aspect-ratio:1080/1350">
+        <div class="z" style="left:8.9%;right:8.9%;top:8.1%;bottom:6.2%"></div>
+        <div class="b" style="left:8.9%;top:8.1%;width:30%;height:1.6%;background:var(--areia)"></div>
+        <div class="b" style="left:8.9%;top:40%;width:70%;height:28%"></div>
+        <div class="b" style="left:8.9%;top:72%;width:36%;height:.9%;background:var(--verde);opacity:1"></div>
+        <div class="b" style="left:8.9%;bottom:6.2%;width:18%;height:5%;background:var(--gelo);opacity:.7"></div>
+        <div class="b" style="right:8.9%;bottom:6.5%;width:22%;height:2%;background:var(--areia);opacity:.7"></div>
+        <span class="lab" style="left:9%;top:2%">tag · topo 110</span><span class="lab" style="right:9%;bottom:12%">marca + @ · base 84</span>
+      </div>
+      <h3>Feed 1080×1350</h3>
+      <ul><li>Tag no topo (110 px).</li><li>Título ancorado embaixo (220 px da base), elemento visual na parte de cima.</li><li>Rodapé: GLOBEX à esquerda, @globexcargo à direita.</li></ul>
+    </div>
+    <div>
+      <div class="fr" style="aspect-ratio:9/16">
+        <div style="position:absolute;left:0;right:0;top:0;height:12.5%;background:rgba(217,201,186,.12)"></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:13%;background:rgba(217,201,186,.12)"></div>
+        <div class="z" style="left:8.9%;right:8.9%;top:14%;bottom:13%"></div>
+        <div class="b" style="left:8.9%;top:14%;width:30%;height:1.2%;background:var(--areia)"></div>
+        <div class="b" style="left:8.9%;top:52%;width:75%;height:20%"></div>
+        <div class="b" style="left:40%;bottom:13%;width:20%;height:3%;background:var(--gelo);opacity:.7"></div>
+        <span class="lab" style="left:4%;top:4%">área da interface</span><span class="lab" style="left:4%;bottom:4%">área da interface</span>
+      </div>
+      <h3>Stories 1080×1920</h3>
+      <ul><li>Tag a 270 px do topo, fora da barra do Instagram.</li><li>Marca centralizada a 250 px da base (150 px nas peças claras com moldura).</li><li>Peça clara: moldura verde de 3 px, recuo 40 px, raio 36 px.</li></ul>
+    </div>
+    <div>
+      <div class="fr" style="aspect-ratio:9/16">
+        <div style="position:absolute;left:8.9%;right:8.9%;top:12.3%;display:flex;gap:4px"><i style="flex:1;height:3px;background:var(--gelo)"></i><i style="flex:1;height:3px;background:var(--gelo);opacity:.3"></i><i style="flex:1;height:3px;background:var(--gelo);opacity:.3"></i><i style="flex:1;height:3px;background:var(--gelo);opacity:.3"></i></div>
+        <div class="z" style="left:8.9%;right:8.9%;top:17%;bottom:20%"></div>
+        <div class="b" style="left:8.9%;top:17%;width:30%;height:1.2%;background:var(--areia)"></div>
+        <div class="b" style="left:8.9%;top:22%;width:75%;height:14%"></div>
+        <div class="b" style="left:8.9%;top:42%;width:60%;height:10%;background:var(--areia);opacity:.6"></div>
+        <div class="b" style="left:8.9%;top:76.5%;width:50%;height:1%;background:var(--gelo);opacity:.5"></div>
+        <span class="lab" style="left:9%;bottom:12%">fonte · 1470 px</span>
+      </div>
+      <h3>Reels 1080×1920</h3>
+      <ul><li>Conteúdo começa em 300–330 px; gancho e frases soltas perto de 560–760 px.</li><li>Barra de progresso dos tópicos a 236 px.</li><li>Fonte da informação a 1470 px, longe da legenda do Instagram.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- MOTION -->
+<section id="motion"><div class="wrap">
+  <div class="tag"><i></i><span>Motion e Reels</span></div>
+  <h2>Ritmo firme, <em>uma ideia por cena.</em></h2>
+  <p class="lead">Os dois Reels publicados seguem o mesmo esquema: gancho no preto, troca de cor a cada cena e fechamento no verde ou na areia com o botão “Fale com a Globex”.</p>
+  <div class="reel" tabindex="0" aria-label="Cenas dos Reels">
+    <figure><img src="exemplos/reel-inst-02.jpg" alt=""><figcaption>Gancho · preto</figcaption></figure>
+    <figure><img src="exemplos/reel-inst-08.jpg" alt=""><figcaption>Tela de marca</figcaption></figure>
+    <figure><img src="exemplos/reel-tend-02.jpg" alt=""><figcaption>Gancho em lista</figcaption></figure>
+    <figure><img src="exemplos/reel-tend-07.jpg" alt=""><figcaption>Tópico 01 · verde</figcaption></figure>
+    <figure><img src="exemplos/reel-tend-13.jpg" alt=""><figcaption>Tópico 02 · gelo</figcaption></figure>
+    <figure><img src="exemplos/reel-tend-20.jpg" alt=""><figcaption>Tópico 03 · preto</figcaption></figure>
+    <figure><img src="exemplos/reel-tend-27.jpg" alt=""><figcaption>Tópico 04 · oliva</figcaption></figure>
+    <figure><img src="exemplos/reel-inst-31.jpg" alt=""><figcaption>CTA · verde</figcaption></figure>
+    <figure><img src="exemplos/reel-tend-33.jpg" alt=""><figcaption>CTA · areia</figcaption></figure>
+  </div>
+  <h3 style="margin-top:36px">Linha do tempo · “4 mudanças no comex” (35 s)</h3>
+  <div class="tl">
+    <div style="flex:3.5;background:#131313;outline:1px solid rgba(231,231,230,.25);outline-offset:-1px">Gancho</div>
+    <div style="flex:6.5;background:#2e402b">01</div><div style="flex:6.5;background:#e7e7e6;color:#131313">02</div>
+    <div style="flex:6.5;background:#131313;outline:1px solid rgba(231,231,230,.25);outline-offset:-1px">03</div><div style="flex:6.5;background:#52573e">04</div>
+    <div style="flex:5.5;background:#d9c9ba;color:#131313">CTA</div>
+  </div>
+  <div class="steps">
+    <div><b>Formato</b><span>1080×1920, 30 fps, H.264, 30–35 s, sem áudio no arquivo (música escolhida no Instagram, 100–110 BPM).</span></div>
+    <div><b>Cenas</b><span>3,5 a 7 s cada. Gancho resolvido em até 4 s.</span></div>
+    <div><b>Entrada de texto</b><span>Palavra por palavra, subindo de dentro de uma máscara. Tag e barras crescem da esquerda.</span></div>
+    <div><b>Transições</b><span>Faixas diagonais e cortinas nas cores da marca. Nada de efeitos prontos, brilhos ou giros.</span></div>
+    <div><b>Números</b><span>Contadores sobem até o valor final; termos antigos são riscados por uma barra areia.</span></div>
+    <div><b>Fechamento</b><span>GLOBEX CARGO grande, frase da marca, botão, @globexcargo e site.</span></div>
+  </div>
+</div></section>
+
+<!-- VOZ -->
+<section class="light" id="voz"><div class="wrap">
+  <div class="tag"><i></i><span>Tom de voz</span></div>
+  <h2>Fala como consultor, <em>não como vendedor.</em></h2>
+  <div class="voice">
+    <div>
+      <div class="quote">Comércio exterior não é custo. <em>É estratégia.</em></div>
+      <div class="quote">Mais do que movimentar cargas, <em>estruturamos operações.</em></div>
+      <div class="quote">Quem planeja melhor, <em>opera melhor.</em></div>
+      <div class="quote">Despachante aduaneiro não carimba papel. <em>Protege a sua operação.</em></div>
+    </div>
+    <div>
+      <h3>Como escrever</h3>
+      <ul class="list">
+        <li>Frases curtas, com contraste: “não é X. É Y.” A segunda parte é a que ganha cor.</li>
+        <li>Começa pela dor do cliente (“Seu fornecedor te passou um preço.”), depois mostra o que ninguém soma, depois a Globex resolve.</li>
+        <li>Português claro, termos técnicos explicados (DUIMP, CBS, valor aduaneiro).</li>
+        <li>Conteúdo técnico com fonte na tela (lei, decreto, portal) e revisão da equipe técnica antes de publicar.</li>
+        <li>CTAs da casa: “Fale com a Globex”, “Fala com a gente”, “Salve para consultar depois”, “Manda uma mensagem no direct”.</li>
+        <li>Legenda: no máximo um emoji, na primeira linha. Termina com pergunta ou convite ao direct.</li>
+      </ul>
+      <h3 style="margin-top:24px">Hashtags fixas</h3>
+      <div class="hash"><span>#GlobexCargo</span><span>#ComércioExterior</span><span>#Comex</span><span>#Importação</span><span>#Exportação</span><span>#DespachoAduaneiro</span><span>#LogísticaInternacional</span><span>#ComexBrasil</span></div>
+      <h3 style="margin-top:24px">Serviços, sempre nesta ordem</h3>
+      <p>Importação · Exportação · Despacho Aduaneiro · Logística Internacional · Consultoria</p>
+      <h3>Contatos</h3>
+      <p>@globexcargo · globexcargodobrasil.com.br</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- EXEMPLOS -->
+<section id="exemplos"><div class="wrap">
+  <div class="tag"><i></i><span>Peças publicadas</span></div>
+  <h2>O padrão <em>aplicado.</em></h2>
+  <p class="lead">Sequência de stories: gancho no preto, contexto no claro, CTA no verde. Post único: tag no topo, elemento visual em cima, título ancorado embaixo.</p>
+  <div class="ex">
+    <figure><img src="exemplos/post-dia-do-despachante.png" alt="Post Dia do Despachante Aduaneiro"><figcaption>Post único · data comemorativa</figcaption></figure>
+    <figure><img src="exemplos/story-custo-1.png" alt=""><figcaption>Story 1 · gancho</figcaption></figure>
+    <figure><img src="exemplos/story-custo-2.png" alt=""><figcaption>Story 2 · contexto</figcaption></figure>
+    <figure><img src="exemplos/story-custo-3.png" alt=""><figcaption>Story 3 · CTA</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- REGRAS -->
+<section class="green" id="regras"><div class="wrap">
+  <div class="tag"><i></i><span>Fazer e evitar</span></div>
+  <h2>Checklist <em>antes de publicar.</em></h2>
+  <div class="dd">
+    <ul class="ok">
+      <li>Abrir com a tag com barra e fechar com GLOBEX CARGO.</li>
+      <li>Um destaque de cor por título, sempre na frase final.</li>
+      <li>Manter 96 px de margem lateral e alinhar à esquerda.</li>
+      <li>Alternar fundos numa sequência (preto → gelo → verde) para marcar ritmo.</li>
+      <li>Transformar números e listas em blocos, cards e contadores.</li>
+      <li>Ícones em linha, finos e arredondados.</li>
+      <li>Citar a fonte em conteúdo técnico ou de legislação.</li>
+    </ul>
+    <ul class="no">
+      <li>Cores fora da paleta (azul, vermelho, laranja, neon) ou degradês coloridos.</li>
+      <li>Texto oliva sobre preto, ou areia sobre oliva em tamanho pequeno.</li>
+      <li>Mais de um destaque de cor no mesmo título.</li>
+      <li>Fotos de banco genéricas (aperto de mão, globo azul, contêiner saturado).</li>
+      <li>Fontes além de Poppins e Montserrat, itálico ou sublinhado.</li>
+      <li>Esticar, inclinar, sombrear ou mudar o espaçamento de GLOBEX CARGO.</li>
+      <li>Tom de promoção (“imperdível”, “só hoje”) ou excesso de emojis.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+  <div class="w">GLOBEX<small>CARGO</small></div>
+  <div style="opacity:.8">Guia montado a partir dos posts, stories e Reels produzidos em nov–dez/2026 · @globexcargo</div>
+</div></footer>
+
+</body>
+</html>
