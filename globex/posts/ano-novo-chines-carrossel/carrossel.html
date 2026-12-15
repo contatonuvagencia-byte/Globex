@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Globex Cargo — Carrossel Ano Novo Chinês</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  /* Paleta oficial Globex (ver globex/guia-identidade-visual) */
+  :root{ --preto:#131313; --verde:#2e402b; --oliva:#52573e; --areia:#d9c9ba; --gelo:#e7e7e6; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;display:flex;flex-wrap:wrap;gap:40px;padding:40px;width:calc(3*1080px + 2*40px + 80px)}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Montserrat',sans-serif}
+  .pad{position:absolute;left:96px;right:96px}
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  /* padrão: tag com barra · título · barra · apoio · rodapé */
+  .tag{top:110px;display:flex;align-items:center;gap:22px;font-weight:600;font-size:28px;letter-spacing:.26em;text-transform:uppercase}
+  .tag i{display:block;height:7px;width:72px}
+  .count{position:absolute;right:96px;top:104px;font-family:'Poppins',sans-serif;font-weight:700;font-size:28px;letter-spacing:.06em;opacity:.55}
+  .h1{font-family:'Poppins',sans-serif;font-weight:800;font-size:84px;line-height:1.08;letter-spacing:-.015em}
+  .h1 em{font-style:normal}
+  .bar{height:12px;width:420px;margin-top:44px}
+  .sub{margin-top:38px;font-size:36px;font-weight:500;line-height:1.4}
+  .foot{position:absolute;left:96px;right:96px;bottom:84px;display:flex;align-items:flex-end;justify-content:space-between}
+  .mark{font-family:'Poppins',sans-serif;font-weight:800;font-size:44px;letter-spacing:.08em;line-height:1}
+  .mark small{display:block;font-family:'Montserrat',sans-serif;font-weight:500;font-size:19px;letter-spacing:.62em;margin-top:8px}
+  .handle{font-size:26px;font-weight:500;letter-spacing:.04em;opacity:.85}
+  .swipe{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:600;letter-spacing:.04em}
+  .swipe svg{width:56px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+  /* temas */
+  .dark{background:var(--preto);color:var(--gelo)}
+  .dark .tag{color:var(--areia)} .dark .tag i{background:var(--oliva)}
+  .dark .h1 em{color:var(--areia)} .dark .bar{background:linear-gradient(90deg,var(--verde),var(--oliva))}
+  .dark .mark small,.dark .handle,.dark .swipe{color:var(--areia)}
+  .light{background:var(--gelo);color:var(--preto)}
+  .light .tag{color:var(--oliva)} .light .tag i{background:var(--verde)}
+  .light .h1 em{color:var(--verde)} .light .bar{background:var(--verde)}
+  .light .sub{color:var(--oliva)}
+  .light .mark small,.light .handle{color:var(--oliva)}
+  .light .frame{position:absolute;inset:40px;border:3px solid var(--verde);border-radius:36px}
+  .green{background:var(--verde);color:var(--gelo)}
+  .green .tag{color:var(--areia)} .green .tag i{background:var(--areia)}
+  .green .h1 em{color:var(--areia)} .green .bar{background:var(--areia)}
+  .green .mark small,.green .handle{color:var(--areia)}
+  .glow{position:absolute;border-radius:50%;pointer-events:none}
+
+  /* S1 · capa */
+  #s1 .glow{right:-200px;top:-120px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(46,64,43,.9) 0%,rgba(46,64,43,0) 68%)}
+  .stamp{position:absolute;right:76px;top:170px;width:430px;height:430px;transform:rotate(-12deg)}
+  .stamp circle{fill:none;stroke:var(--oliva)}
+  .stamp text{font-family:'Montserrat',sans-serif;font-weight:600;font-size:26px;letter-spacing:.3em;fill:var(--areia)}
+  .stamp .ln{fill:none;stroke:var(--areia);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+  .stamp .fill{fill:var(--areia)}
+  #s1 .text{bottom:240px}
+  #s1 .h1{font-size:92px}
+
+  /* S2 · o que acontece */
+  #s2 .text{top:220px}
+  #s2 .h1{font-size:80px}
+  .flow{position:absolute;left:96px;right:96px;top:800px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{border-radius:28px;padding:34px 30px 36px;display:flex;flex-direction:column;gap:30px;min-height:290px}
+  .step:nth-child(1){background:var(--verde);color:var(--gelo)}
+  .step:nth-child(2){background:var(--oliva);color:var(--gelo)}
+  .step:nth-child(3){background:var(--areia);color:var(--preto);border:3px solid var(--preto)}
+  .step .ic{width:70px;height:70px;border-radius:50%;border:3px solid currentColor;display:flex;align-items:center;justify-content:center}
+  .step .ic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+  .step b{font-family:'Poppins',sans-serif;font-weight:800;font-size:44px;line-height:1.05;margin-top:auto}
+  .step span{font-size:26px;font-weight:600;opacity:.85}
+
+  /* S3 · corrida de antes */
+  #s3 .glow{left:-300px;bottom:-300px;width:900px;height:900px;background:radial-gradient(circle,rgba(217,201,186,.12) 0%,rgba(217,201,186,0) 68%)}
+  #s3 .text{top:220px}
+  .ship{position:absolute;left:96px;right:96px;top:560px}
+  .ship svg{display:block;width:100%;height:auto}
+  .res{position:absolute;left:96px;top:900px;font-family:'Poppins',sans-serif;font-weight:700;font-size:34px;color:var(--gelo)}
+  .chips{position:absolute;left:96px;right:96px;top:960px;display:flex;flex-wrap:wrap;gap:16px}
+  .chip{display:inline-flex;align-items:center;gap:14px;border:2px solid var(--areia);border-radius:999px;padding:16px 28px;font-size:28px;font-weight:600;color:var(--areia)}
+  .chip svg{width:28px;height:28px;fill:none;stroke:var(--areia);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+
+  /* S4 · fila de depois */
+  #s4 .text{top:220px}
+  .queue{position:absolute;left:96px;right:96px;top:800px}
+  .qrow{display:flex;align-items:flex-end;gap:14px}
+  .ord{flex:1;height:150px;border-radius:20px;background:rgba(231,231,230,.12);border:2px dashed rgba(217,201,186,.35);display:flex;align-items:flex-end;padding:16px;font-size:22px;font-weight:600;color:var(--gelo)}
+  .ord:nth-child(-n+3){background:var(--oliva);border:2px solid var(--oliva)}
+  .ord.you{flex:2.4;height:190px;background:var(--areia);color:var(--preto);border:0;font-family:'Poppins',sans-serif;font-weight:800;font-size:32px;line-height:1.08;padding:20px}
+  .gate{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:24px;font-weight:600;letter-spacing:.2em;color:var(--areia)}
+  .gate svg{width:160px;height:24px;fill:none;stroke:var(--areia);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .qlabels{display:flex;justify-content:space-between;margin-top:18px;font-size:24px;font-weight:600;color:var(--areia);opacity:.8}
+
+  /* S5 · checklist */
+  #s5 .text{top:210px}
+  #s5 .h1{font-size:80px}
+  .checks{position:absolute;left:96px;right:96px;top:400px}
+  .ck{display:flex;align-items:center;gap:32px;padding:30px 0;border-bottom:2px solid rgba(19,19,19,.14)}
+  .ck:last-child{border-bottom:0}
+  .ck .n{font-weight:600;font-size:26px;color:var(--oliva);width:44px;flex:none;letter-spacing:.06em}
+  .ck .c{width:86px;height:86px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;flex:none}
+  .ck .c svg{width:44px;height:44px;fill:none;stroke:var(--areia);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+  .ck .t{font-size:38px;font-weight:600;line-height:1.25}
+  .ck .t b{font-family:'Poppins',sans-serif;font-weight:800;color:var(--verde)}
+
+  /* S6 · CTA */
+  .ring{position:absolute;border-radius:50%;border:3px solid rgba(217,201,186,.18)}
+  #s6 .text{top:330px}
+  #s6 .h1{font-size:96px}
+  .btn{display:inline-flex;align-items:center;gap:24px;margin-top:84px;background:var(--areia);color:var(--preto);border-radius:999px;
+    padding:34px 62px;font-family:'Poppins',sans-serif;font-weight:700;font-size:48px}
+  .btn svg{width:46px;height:46px;fill:none;stroke:var(--preto);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .svc{margin-top:56px;font-size:27px;font-weight:600;letter-spacing:.04em;color:var(--areia);opacity:.9}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 · CAPA -->
+<div class="slide dark" id="s1">
+  <div class="glow"></div>
+  <svg class="stamp" viewBox="0 0 560 560">
+    <defs><path id="ring" d="M280,280 m-212,0 a212,212 0 1,1 424,0 a212,212 0 1,1 -424,0"/></defs>
+    <circle cx="280" cy="280" r="262" stroke-width="5"/>
+    <circle cx="280" cy="280" r="176" stroke-width="3"/>
+    <text><textPath href="#ring" textLength="1300" lengthAdjust="spacing">ANO NOVO CHINÊS · FÁBRICAS EM PAUSA ·</textPath></text>
+    <!-- fábrica com chaminé -->
+    <path class="ln" d="M184 352 V250 L232 278 V250 L280 278 V250 L328 278 V212 H362 V352 Z"/>
+    <path class="ln" d="M210 320 h22 M258 320 h22 M306 320 h22"/>
+    <!-- selo de pausa -->
+    <circle cx="352" cy="352" r="50" class="fill"/>
+    <rect x="334" y="330" width="12" height="44" rx="4" fill="#131313"/>
+    <rect x="358" y="330" width="12" height="44" rx="4" fill="#131313"/>
+  </svg>
+  <div class="pad tag"><i></i><span>Importação · Ásia</span></div>
+  <div class="pad text">
+    <div class="h1">Ano Novo Chinês vem aí. <em>Seu pedido já saiu?</em></div>
+    <div class="bar"></div>
+    <div class="sub">Fábrica parada não despacha carga.</div>
+  </div>
+  <div class="foot">
+    <div class="mark">GLOBEX<small>CARGO</small></div>
+    <div class="swipe">Arraste<svg viewBox="0 0 56 24"><path d="M2 12h50M42 3l10 9-10 9"/></svg></div>
+  </div>
+  <div class="grain"></div>
+</div>
+
+<!-- SLIDE 2 · O QUE ACONTECE -->
+<div class="slide light" id="s2">
+  <div class="frame"></div>
+  <div class="pad tag"><i></i><span>O que acontece</span></div>
+  <div class="count">02/06</div>
+  <div class="pad text">
+    <div class="h1">Todo ano, as fábricas da China param por semanas <em>para o Ano Novo Chinês.</em></div>
+    <div class="bar"></div>
+  </div>
+  <div class="flow">
+    <div class="step"><span class="ic"><svg viewBox="0 0 34 34"><path d="M12 8v18M22 8v18"/></svg></span><b>Produção parada</b></div>
+    <div class="step"><span class="ic"><svg viewBox="0 0 34 34"><path d="M12 8v18M22 8v18"/></svg></span><b>Embarque parado</b></div>
+    <div class="step"><span class="ic"><svg viewBox="0 0 34 34"><path d="M5 17h22M19 9l8 8-8 8"/></svg></span><b>Prazo esticado</b></div>
+  </div>
+  <div class="foot">
+    <div class="mark">GLOBEX<small>CARGO</small></div>
+    <div class="handle">@globexcargo</div>
+  </div>
+</div>
+
+<!-- SLIDE 3 · A CORRIDA DE ANTES -->
+<div class="slide dark" id="s3">
+  <div class="glow"></div>
+  <div class="pad tag"><i></i><span>A corrida de antes</span></div>
+  <div class="count">03/06</div>
+  <div class="pad text">
+    <div class="h1">Todo mundo tenta embarcar <em>antes da pausa.</em></div>
+  </div>
+  <!-- navio lotado -->
+  <div class="ship">
+    <svg viewBox="0 0 888 270">
+      <g stroke="#131313" stroke-width="4">
+        <rect x="150" y="20"  width="110" height="56" fill="#52573e"/><rect x="260" y="20"  width="110" height="56" fill="#2e402b"/><rect x="370" y="20"  width="110" height="56" fill="#52573e"/><rect x="480" y="20"  width="110" height="56" fill="#2e402b"/><rect x="590" y="20"  width="110" height="56" fill="#52573e"/>
+        <rect x="95"  y="76"  width="110" height="56" fill="#2e402b"/><rect x="205" y="76"  width="110" height="56" fill="#52573e"/><rect x="315" y="76"  width="110" height="56" fill="#d9c9ba"/><rect x="425" y="76"  width="110" height="56" fill="#52573e"/><rect x="535" y="76"  width="110" height="56" fill="#2e402b"/><rect x="645" y="76"  width="110" height="56" fill="#52573e"/>
+        <rect x="95"  y="132" width="110" height="56" fill="#52573e"/><rect x="205" y="132" width="110" height="56" fill="#2e402b"/><rect x="315" y="132" width="110" height="56" fill="#52573e"/><rect x="425" y="132" width="110" height="56" fill="#2e402b"/><rect x="535" y="132" width="110" height="56" fill="#52573e"/><rect x="645" y="132" width="110" height="56" fill="#2e402b"/>
+      </g>
+      <rect x="760" y="70" width="60" height="118" rx="6" fill="#e7e7e6"/>
+      <path d="M20 188 H868 L800 262 H80 Z" fill="#e7e7e6"/>
+      <path d="M0 268 H888" stroke="#52573e" stroke-width="4"/>
+    </svg>
+  </div>
+  <div class="res">Resultado:</div>
+  <div class="chips">
+    <span class="chip"><svg viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" rx="3"/><path d="M9 14h10"/></svg>Espaço apertado em navio</span>
+    <span class="chip"><svg viewBox="0 0 28 28"><path d="M14 24V5M6 12l8-8 8 8"/></svg>Frete mais caro</span>
+    <span class="chip"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M14 8v6l4 3"/></svg>Prazo apertado</span>
+  </div>
+  <div class="foot">
+    <div class="mark">GLOBEX<small>CARGO</small></div>
+    <div class="handle">@globexcargo</div>
+  </div>
+  <div class="grain"></div>
+</div>
+
+<!-- SLIDE 4 · A FILA DE DEPOIS -->
+<div class="slide green" id="s4">
+  <div class="ring" style="right:-260px;top:-200px;width:760px;height:760px"></div>
+  <div class="pad tag"><i></i><span>A fila de depois</span></div>
+  <div class="count">04/06</div>
+  <div class="pad text">
+    <div class="h1">Quando as fábricas voltam, <em>vem a fila.</em></div>
+    <div class="bar"></div>
+    <div class="sub">Pedido feito em cima da hora entra no fim e a carga demora a sair.</div>
+  </div>
+  <div class="queue">
+    <div class="gate">PRODUÇÃO<svg viewBox="0 0 160 24"><path d="M2 12h150M142 3l10 9-10 9"/></svg></div>
+    <div class="qrow">
+      <div class="ord">1º</div><div class="ord">2º</div><div class="ord">3º</div><div class="ord">4º</div><div class="ord">5º</div><div class="ord">6º</div>
+      <div class="ord you">Pedido de última hora</div>
+    </div>
+    <div class="qlabels"><span>Planejou antes</span><span>Fim da fila</span></div>
+  </div>
+  <div class="foot">
+    <div class="mark">GLOBEX<small>CARGO</small></div>
+    <div class="handle">@globexcargo</div>
+  </div>
+</div>
+
+<!-- SLIDE 5 · O QUE FAZER AGORA -->
+<div class="slide light" id="s5">
+  <div class="frame"></div>
+  <div class="pad tag"><i></i><span>Checklist</span></div>
+  <div class="count">05/06</div>
+  <div class="pad text">
+    <div class="h1">O que fazer <em>agora.</em></div>
+  </div>
+  <div class="checks">
+    <div class="ck"><span class="n">01</span><span class="c"><svg viewBox="0 0 44 44"><path d="M11 23l8 8 15-17"/></svg></span><span class="t">Confirme com o fornecedor a <b>data real de produção.</b></span></div>
+    <div class="ck"><span class="n">02</span><span class="c"><svg viewBox="0 0 44 44"><path d="M11 23l8 8 15-17"/></svg></span><span class="t">Feche o embarque <b>com antecedência.</b></span></div>
+    <div class="ck"><span class="n">03</span><span class="c"><svg viewBox="0 0 44 44"><path d="M11 23l8 8 15-17"/></svg></span><span class="t">Revise o estoque <b>até a carga chegar.</b></span></div>
+    <div class="ck"><span class="n">04</span><span class="c"><svg viewBox="0 0 44 44"><path d="M11 23l8 8 15-17"/></svg></span><span class="t">Alinhe documentos <b>antes, não depois.</b></span></div>
+  </div>
+  <div class="foot">
+    <div class="mark">GLOBEX<small>CARGO</small></div>
+    <div class="handle">@globexcargo</div>
+  </div>
+</div>
+
+<!-- SLIDE 6 · CTA -->
+<div class="slide green" id="s6">
+  <div class="ring" style="right:-220px;top:-160px;width:760px;height:760px"></div>
+  <div class="ring" style="right:-120px;top:-60px;width:560px;height:560px"></div>
+  <div class="pad tag"><i></i><span>Fale com a Globex</span></div>
+  <div class="pad text">
+    <div class="h1">Planejar agora custa menos do que <em>correr depois.</em></div>
+    <div class="bar"></div>
+    <div class="btn"><svg viewBox="0 0 48 48"><path d="M8 38l3-9a16 16 0 1 1 7 7z"/></svg>Fala com a Globex</div>
+    <div class="svc">Importação · Exportação · Despacho Aduaneiro · Logística Internacional · Consultoria</div>
+  </div>
+  <div class="foot">
+    <div class="mark">GLOBEX<small>CARGO</small></div>
+    <div class="handle">@globexcargo</div>
+  </div>
+</div>
+
+</body>
+</html>
