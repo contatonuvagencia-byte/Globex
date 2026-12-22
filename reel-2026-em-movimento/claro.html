@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SINAIT DS/MG · 2026 em movimento</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap">
+<style>
+:root { --laranja:#cc4e00; --laranja-claro:#f37c28; --preto:#200100; --creme:#F6F4F2;
+  --f-display:"Anton",Impact,sans-serif; --f-body:"Montserrat",Arial,sans-serif; }
+* { box-sizing:border-box; }
+html,body { margin:0; background:#000; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:#F5F5F5; color:#2B2B2B; font-family:var(--f-body); }
+#bg, canvas#fx { position:absolute; inset:0; }
+.el { position:absolute; left:90px; right:90px; opacity:0; will-change:transform,opacity; }
+.c { text-align:center; }
+.eyebrow { font-size:34px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--laranja); }
+.h { font-family:var(--f-display); text-transform:uppercase; line-height:1.02; }
+.faixa { display:inline-block; background:var(--laranja); color:var(--creme); padding:.02em .16em .06em; transform:rotate(-3deg); white-space:nowrap; box-shadow:0 14px 34px rgba(204,78,0,.28); }
+.lar { color:var(--laranja); }
+.txt { font-size:42px; font-weight:600; line-height:1.35; }
+.src { font-size:24px; font-weight:500; opacity:.6; }
+.pill { display:inline-block; background:var(--laranja); color:var(--creme); box-shadow:0 14px 34px rgba(204,78,0,.3); font-weight:800; font-size:50px; padding:22px 58px; border-radius:999px; }
+.frame { border-radius:26px; overflow:hidden; box-shadow:0 30px 70px rgba(43,43,43,.22), 0 0 0 10px #fff; background:#fff; }
+.frame img { display:block; width:100%; height:100%; object-fit:cover; }
+.ghost { position:absolute; font-family:var(--f-display); font-size:640px; line-height:.9; color:transparent; -webkit-text-stroke:3px rgba(43,43,43,.06); white-space:nowrap; }
+#logo { position:absolute; top:120px; left:50%; width:150px; margin-left:-75px; }
+#prog { position:absolute; left:0; top:0; height:10px; background:var(--laranja-claro); }
+/* régua dos meses */
+#meses { position:absolute; top:300px; left:70px; right:70px; height:70px; }
+#meses .m { position:absolute; top:22px; width:70px; margin-left:-35px; text-align:center; font-size:21px; font-weight:700; letter-spacing:.08em; color:rgba(43,43,43,.4); }
+#meses .linha { position:absolute; left:0; right:0; top:0; height:3px; background:rgba(43,43,43,.14); }
+#meses .fill { position:absolute; left:0; top:0; height:3px; background:var(--laranja); }
+#meses .mk { position:absolute; top:-11px; width:26px; height:26px; margin-left:-13px; border-radius:50%; background:var(--laranja); box-shadow:0 0 0 8px rgba(204,78,0,.15); }
+.check { display:grid; grid-template-columns:70px 1fr auto; align-items:center; gap:24px; padding:26px 0; border-top:3px solid rgba(43,43,43,.12); font-size:42px; font-weight:600; }
+.check .b { width:70px; height:70px; border-radius:16px; border:4px solid rgba(43,43,43,.3); display:flex; align-items:center; justify-content:center; font-size:46px; font-weight:800; color:var(--preto); }
+.tag { font-size:24px; font-weight:800; letter-spacing:.18em; background:var(--laranja); color:var(--creme); padding:8px 16px; border-radius:8px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div class="ghost" id="ghost">2026</div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="prog"></div>
+  <img id="logo" src="logo-sinait-dsmg-escuro.png">
+  <div id="meses"><div class="linha"></div><div class="fill" id="mFill"></div><div class="mk" id="mMk"></div></div>
+
+  <!-- 0 · abertura -->
+  <div class="el c h" data-in="0.15" data-out="3.0" data-fx="scale" style="top:620px;font-size:400px;color:var(--laranja)">2026</div>
+  <div class="el c h" data-in="0.9" data-out="3.0" data-fx="faixa" style="top:1080px;font-size:150px"><span class="faixa">em movimento</span></div>
+  <div class="el c txt" data-in="1.5" data-out="3.0" data-fx="up" style="top:1320px;font-size:40px;opacity:.85">O ano dos Auditores-Fiscais do Trabalho<br>e do <b class="lar">SINAIT DS/MG</b></div>
+
+  <!-- 1 · maio NR-1 -->
+  <div class="el c" data-in="3.2" data-out="7.0" data-fx="up" style="top:470px"><span class="eyebrow">Maio · 26/05</span></div>
+  <div class="el c h" data-in="3.35" data-out="7.0" data-fx="up" style="top:540px;font-size:104px">Saúde mental<br>entra na <span class="faixa">NR-1</span></div>
+  <div class="el" data-in="3.8" data-out="7.0" data-fx="none" style="top:840px">
+    <div class="check"><span class="b" data-tick="4.1">✓</span><span>Riscos físicos</span><span></span></div>
+    <div class="check"><span class="b" data-tick="4.4">✓</span><span>Riscos químicos</span><span></span></div>
+    <div class="check"><span class="b" data-tick="4.7">✓</span><span>Riscos de acidente</span><span></span></div>
+    <div class="check" style="border-bottom:3px solid rgba(43,43,43,.12)"><span class="b" data-tick="5.3">✓</span><span class="lar">Riscos psicossociais</span><span class="tag" data-tick2="5.4">NOVO</span></div>
+  </div>
+  <div class="el c txt" data-in="5.6" data-out="7.0" data-fx="up" style="top:1460px;font-size:36px;opacity:.85">Assédio, sobrecarga e estresse agora<br>fazem parte do gerenciamento de riscos.</div>
+
+  <!-- 2 · outubro 6x1 -->
+  <div class="el c" data-in="7.2" data-out="12.2" data-fx="up" style="top:450px"><span class="eyebrow">Outubro · 16/10</span></div>
+  <div class="el c h" data-in="7.35" data-out="12.2" data-fx="up" style="top:520px;font-size:100px">Fim da <span class="faixa">escala 6x1</span></div>
+  <div class="el" data-in="7.6" data-out="12.2" data-fx="scale" style="top:720px;left:220px;right:220px;height:800px">
+    <div class="frame" style="width:100%;height:100%"><img data-clip="clips/6x1/f" data-start="7.6" data-n="162"></div>
+  </div>
+  <div class="el c txt" data-in="8.4" data-out="12.2" data-fx="up" style="top:1560px;font-size:38px">Promulgada a <b class="lar">Emenda Constitucional 141.</b><br>No Senado, foram <b class="lar">75 votos a 1.</b></div>
+
+  <!-- 3 · eleições -->
+  <div class="el c" data-in="12.4" data-out="16.2" data-fx="up" style="top:450px"><span class="eyebrow">Outubro · Eleições</span></div>
+  <div class="el c h" data-in="12.55" data-out="16.2" data-fx="up" style="top:520px;font-size:100px">Voto <span class="faixa">livre</span><br>e secreto</div>
+  <div class="el" data-in="12.8" data-out="16.2" data-fx="none" style="top:820px;left:0;right:0;height:720px" id="leque">
+    <div class="frame" style="position:absolute;left:340px;top:0;width:400px;height:500px" data-card="0"><img src="fotos/estilo-preto_voto-livre_02.png"></div>
+    <div class="frame" style="position:absolute;left:340px;top:0;width:400px;height:500px" data-card="1"><img src="fotos/estilo-preto_voto-livre_06.png"></div>
+    <div class="frame" style="position:absolute;left:340px;top:0;width:400px;height:500px" data-card="2"><img src="fotos/estilo-preto_voto-livre_01.png"></div>
+  </div>
+  <div class="el c txt" data-in="13.8" data-out="16.2" data-fx="up" style="top:1440px;font-size:40px">Assédio eleitoral é <b class="lar">ilegal.</b><br>Informação para proteger quem trabalha.</div>
+
+  <!-- 4 · aprendiz -->
+  <div class="el c" data-in="16.4" data-out="20.4" data-fx="up" style="top:450px"><span class="eyebrow">Dezembro · Aprendizagem</span></div>
+  <div class="el c h" data-in="16.55" data-out="20.4" data-fx="up" style="top:520px;font-size:96px">Estatuto do<br><span class="faixa">Aprendiz</span></div>
+  <div class="el" data-in="16.8" data-out="20.4" data-fx="scale" style="top:790px;left:310px;right:310px;height:820px">
+    <div class="frame" style="width:100%;height:100%"><img data-clip="clips/aprendiz/f" data-start="16.8" data-n="132"></div>
+  </div>
+  <div class="el c txt" data-in="17.6" data-out="20.4" data-fx="up" style="top:1650px;font-size:38px">Contra o corte de vagas para jovens.<br><b class="lar">A luta segue.</b></div>
+
+  <!-- 5 · confraternização -->
+  <div class="el c" data-in="20.6" data-out="24.6" data-fx="up" style="top:450px"><span class="eyebrow">Dezembro · 03/12</span></div>
+  <div class="el c h" data-in="20.75" data-out="24.6" data-fx="up" style="top:520px;font-size:100px">A categoria<br><span class="faixa">reunida</span></div>
+  <div class="el" data-in="20.9" data-out="24.6" data-fx="none" style="top:800px;left:0;right:0;height:820px">
+    <div class="frame" style="position:absolute;left:90px;top:20px;width:560px;height:420px" data-ph="0"><img src="fotos/grupo-grande.jpg" style="object-position:50% 45%"></div>
+    <div class="frame" style="position:absolute;left:440px;top:330px;width:550px;height:410px" data-ph="1"><img src="fotos/mesa-longa.jpg" style="object-position:50% 50%"></div>
+    <div class="frame" style="position:absolute;left:130px;top:480px;width:380px;height:300px" data-ph="2"><img src="fotos/mesa-redonda.jpg" style="object-position:50% 40%"></div>
+  </div>
+  <div class="el c txt" data-in="21.8" data-out="24.6" data-fx="up" style="top:1650px;font-size:38px">Auditoras e Auditores-Fiscais do Trabalho<br>de Minas Gerais na confraternização de fim de ano.</div>
+
+  <!-- 6 · CTA -->
+  <div class="el c h" data-in="24.8" data-out="99" data-fx="up" style="top:640px;font-size:118px">2026 foi em<br><span class="faixa">movimento.</span></div>
+  <div class="el c h" data-in="25.6" data-out="99" data-fx="up" style="top:1000px;font-size:84px">Em 2027, <span class="lar">seguimos juntos.</span></div>
+  <div class="el c" data-in="26.4" data-out="99" data-fx="scale" style="top:1300px"><span class="pill">@sinaitmg</span></div>
+</div>
+
+<script>
+const T = 28.5, FPS = 30;
+const ease = x => x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const easeIO = x => x<=0?0:x>=1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const els=[...document.querySelectorAll('.el')], clips=[...document.querySelectorAll('[data-clip]')];
+const ticks=[...document.querySelectorAll('[data-tick]')], ticks2=[...document.querySelectorAll('[data-tick2]')];
+const cards=[...document.querySelectorAll('[data-card]')], phs=[...document.querySelectorAll('[data-ph]')];
+const fx=document.getElementById('fx').getContext('2d');
+let seed=11; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const parts=[...Array(70)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:1.5+rnd()*4,s:20+rnd()*60,a:.15+rnd()*.45,ph:rnd()*6.28}));
+
+// régua dos meses
+const M=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'], W=940;
+const mx=i=>i*W/11;
+const mBox=document.getElementById('meses');
+M.forEach((m,i)=>{const d=document.createElement('div');d.className='m';d.textContent=m;d.style.left=mx(i)+'px';d.dataset.i=i;mBox.appendChild(d);});
+const mLbl=[...mBox.querySelectorAll('.m')];
+// posição do marcador (índice do mês) ao longo do tempo
+const keys=[[0,-0.3],[2.6,0],[3.4,4],[7.0,4],[7.6,9],[12.2,9],[12.6,9.25],[16.2,9.25],[16.8,11],[24.6,11],[25.2,11]];
+function monthAt(t){ for(let k=0;k<keys.length-1;k++){const[a,va]=keys[k],[b,vb]=keys[k+1]; if(t<=b){return va+(vb-va)*easeIO((t-a)/(b-a));}} return keys.at(-1)[1]; }
+
+function render(t){
+  const gx=50+35*Math.sin(t*.4), gy=85+12*Math.cos(t*.3), gx2=15+20*Math.cos(t*.25), gy2=12+8*Math.sin(t*.45);
+  document.getElementById('bg').style.background=`radial-gradient(80% 40% at ${gx}% ${gy}%, rgba(243,124,40,.38) 0%, rgba(243,124,40,.12) 50%, transparent 78%), radial-gradient(55% 28% at ${gx2}% ${gy2}%, rgba(243,124,40,.16) 0%, transparent 70%), linear-gradient(180deg,#F5F5F5 0%,#F5F5F5 55%,#F9EDE3 100%)`;
+  const g=document.getElementById('ghost'); g.style.left=(-150-t*22)+'px'; g.style.top=(1230-t*4)+'px';
+  document.getElementById('prog').style.width=(t/T*100)+'%';
+  fx.clearRect(0,0,1080,1920);
+  for(const p of parts){const y=((p.y-t*p.s)%1920+1920)%1920, x=p.x+Math.sin(t*.8+p.ph)*18;
+    fx.beginPath();fx.arc(x,y,p.r,0,6.283);fx.fillStyle=`rgba(204,78,0,${.6*p.a*(.6+.4*Math.sin(t*2+p.ph))})`;fx.fill();}
+
+  // meses
+  const mi=monthAt(t), mvis=ease((t-2.4)/0.6)*(1-easeIO((t-24.6)/0.6));
+  mBox.style.opacity=mvis;
+  document.getElementById('mMk').style.left=mx(Math.max(0,mi))+'px';
+  document.getElementById('mFill').style.width=mx(Math.max(0,mi))+'px';
+  mLbl.forEach(l=>{const i=+l.dataset.i, near=Math.max(0,1-Math.abs(mi-i)); l.style.color=i<=mi+0.01?`rgba(43,43,43,${.6+.4*near})`:'rgba(43,43,43,.3)'; l.style.transform=`scale(${1+.35*near})`; if(near>.5) l.style.color='#cc4e00';});
+
+  for(const e of els){
+    const tin=+e.dataset.in, tout=+e.dataset.out, f=e.dataset.fx;
+    const pi=ease((t-tin)/0.7), po=easeIO((t-tout)/0.45);
+    e.style.opacity=pi*(1-po);
+    let tr;
+    if(f==='up') tr=`translateY(${(1-pi)*70-po*70}px)`;
+    else if(f==='scale') tr=`scale(${0.82+0.18*pi+po*0.12})`;
+    else if(f==='faixa') tr=`scale(${1.4-0.4*pi}) rotate(${(1-pi)*8}deg) translateY(${-po*60}px)`;
+    else tr=`translateY(${-po*70}px)`;
+    e.style.transform=tr;
+  }
+  for(const c of clips){ const n=+c.dataset.n, i=Math.max(1,Math.min(n,Math.floor((t-+c.dataset.start)*30)+1)); const src=c.dataset.clip+String(i).padStart(4,'0')+'.jpg'; if(c.getAttribute('src')!==src) c.setAttribute('src',src); }
+  for(const b of ticks){ const k=ease((t-+b.dataset.tick)/0.3); b.style.background=k>0?`rgba(204,78,0,${k})`:'transparent'; b.style.borderColor=k>0.5?'#cc4e00':'rgba(43,43,43,.3)'; b.style.color=k>0.4?'#F6F4F2':'transparent'; b.style.transform=`scale(${1+.25*Math.sin(Math.PI*Math.min(1,k))})`; }
+  for(const b of ticks2){ const k=ease((t-+b.dataset.tick2)/0.4); b.style.opacity=k; b.style.transform=`scale(${.6+.4*k})`; b.style.display='inline-block'; }
+  // leque de cards
+  cards.forEach((c,i)=>{ const k=easeIO((t-13.0-i*0.25)/0.9); const ang=[-12,12,0][i]*k, dx=[-260,260,0][i]*k, dy=[40,40,0][i]*k + (1-k)*200;
+    c.style.transform=`translate(${dx}px,${dy}px) rotate(${ang}deg) scale(${.85+.15*k})`; c.style.opacity=ease((t-13.0-i*0.25)/0.4); });
+  // fotos com ken burns
+  phs.forEach((p,i)=>{ const k=ease((t-21.0-i*0.35)/0.8); const dir=[-1,1,-1][i];
+    p.style.opacity=k; p.style.transform=`translateX(${(1-k)*dir*300}px) rotate(${[-2,2,-3][i]*k}deg)`;
+    const im=p.querySelector('img'); im.style.transform=`scale(${1.05+0.06*Math.max(0,t-21)/4})`; });
+}
+window.render=render; window.TOTAL=T; window.FPS=FPS;
+render(new URLSearchParams(location.search).get('t')?+new URLSearchParams(location.search).get('t'):1.5);
+</script>
+</body>
+</html>

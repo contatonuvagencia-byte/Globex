@@ -4,7 +4,7 @@ const [mode='frames', arg=''] = process.argv.slice(2);
 (async()=>{
   const b=await chromium.launch({proxy: process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined});
   const p=await b.newPage({viewport:{width:1080,height:1920}});
-  await p.goto(pathToFileURL(path.join(__dirname,'index.html')).href,{waitUntil:'networkidle'});
+  await p.goto(pathToFileURL(path.join(__dirname,process.env.SRC||'index.html')).href,{waitUntil:'networkidle'});
   await p.evaluate(()=>document.fonts.ready);
   const st=p.locator('#stage');
   if(mode==='preview'){ fs.mkdirSync('prev',{recursive:true});
