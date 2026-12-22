@@ -52,12 +52,12 @@ const C = { off: '#EFEAE4', beige: '#CBC5B9', navy: '#0A2540', indigo: '#313D65'
 const STAMP = (x, y, r = 92) => `<svg class="abs ink" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(-10deg)" width="${r * 2}" height="${r * 2}" viewBox="0 0 ${r * 2} ${r * 2}">
   <defs><path id="circ" d="M${r},${r} m-${r - 22},0 a${r - 22},${r - 22} 0 1,1 ${(r - 22) * 2},0 a${r - 22},${r - 22} 0 1,1 -${(r - 22) * 2},0"/></defs>
   <circle cx="${r}" cy="${r}" r="${r - 3}" fill="none" stroke="${C.navy}" stroke-width="4"/><circle cx="${r}" cy="${r}" r="${r - 42}" fill="none" stroke="${C.navy}" stroke-width="2.5"/>
-  <text font-family="Comfortaa" font-weight="700" font-size="15" letter-spacing="3.2" fill="${C.navy}"><textPath href="#circ">FELIZ NATAL · BOAS FESTAS · 2027 ·</textPath></text>
+  <text font-family="Comfortaa" font-weight="700" font-size="15" letter-spacing="3.2" fill="${C.navy}"><textPath href="#circ">BOAS FESTAS · FELIZ 2027 · NUV ·</textPath></text>
   <path transform="translate(${r - 30} ${r - 34}) scale(2.5)" d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.6L12 15.2l-5.6 4 2.1-6.6L3 8.6h6.8z" fill="${C.navy}"/>
 </svg>`;
 // carimbo retangular de "postado"
 const POST = (x, y) => `<div class="abs ink" style="left:${x}px;top:${y}px;transform:rotate(-6deg);width:160px;height:156px;border:4px solid ${C.navy};border-radius:10px;color:${C.navy};padding:12px 14px;font:700 14px/1.3 'Comfortaa';letter-spacing:.12em">
-  <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="${C.navy}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3 4h-2l3.5 4.5h-2.3L18 16H6l3.8-4.5H7.5L11 7H9z"/><path d="M12 16v4"/></svg>
+  <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="${C.navy}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.6 5 2.5 7.9 7.5 9.5-5 1.6-6.9 4.5-7.5 9.5-.6-5-2.5-7.9-7.5-9.5 5-1.6 6.9-4.5 7.5-9.5z"/></svg>
   <div style="margin-top:8px">ENVIADO</div><div style="font-size:17px;letter-spacing:.04em;white-space:nowrap">NUV · DEZ/26</div></div>`;
 // clipe de metal
 const CLIP = (x, y) => `<div class="abs" style="left:${x}px;top:${y}px;width:120px;height:120px;z-index:6">
@@ -66,6 +66,21 @@ const CLIP = (x, y) => `<div class="abs" style="left:${x}px;top:${y}px;width:120
   <div style="position:absolute;left:8px;top:96px;width:104px;height:4px;background:rgba(0,0,0,.18)"></div></div>`;
 const POL = (src, x, y, w, h, rot, pos = 'center', sn = '1224', br = 1.02) => `<div class="pol" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);z-index:5">
   <div class="ph" style="background-image:url(${src});background-position:${pos};filter:grayscale(1) contrast(1.08) brightness(${br})"></div><div class="sn">${sn}5 2026 · NUV</div></div>`;
+
+
+// brilhos de quatro pontas (fogos / estrelas) espalhados no xadrez
+const SPK = (x, y, s, c = '#EFEAE4', o = 1) => `<svg class="abs" style="left:${x}px;top:${y}px;opacity:${o};z-index:4" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 0c.7 6.2 3.3 9.6 12 12-8.7 2.4-11.3 5.8-12 12-.7-6.2-3.3-9.6-12-12 8.7-2.4 11.3-5.8 12-12z" fill="${c}"/></svg>`;
+const BURST = (x, y, r, c = '#CBC5B9') => `<svg class="abs" style="left:${x - r}px;top:${y - r}px;overflow:visible;z-index:4" width="${r * 2}" height="${r * 2}">${Array.from({ length: 16 }, (_, i) => { const a = i / 16 * Math.PI * 2, r1 = r * .35, r2 = r * (i % 2 ? .78 : 1); return `<line x1="${r + Math.cos(a) * r1}" y1="${r + Math.sin(a) * r1}" x2="${r + Math.cos(a) * r2}" y2="${r + Math.sin(a) * r2}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${r + Math.cos(a) * (r2 + 9)}" cy="${r + Math.sin(a) * (r2 + 9)}" r="2.6" fill="${c}"/>`; }).join('')}</svg>`;
+const SPARKS = `${BURST(170, 150, 80)}${BURST(905, 120, 56, '#EFEAE4')}${SPK(330, 70, 34)}${SPK(640, 150, 24, '#CBC5B9')}${SPK(760, 300, 40)}${SPK(60, 330, 28, '#CBC5B9')}${SPK(990, 420, 30)}${SPK(40, 760, 36)}${SPK(1000, 700, 22, '#CBC5B9')}${SPK(470, 40, 18, '#CBC5B9', .8)}`;
+// etiqueta de presente amarrada com barbante
+const TAG = (x, y) => `<svg class="abs" style="left:0;top:0;overflow:visible;z-index:5" width="1080" height="1350"><path d="M1090 600 C 1030 700, 1060 820, ${x + 126} ${y + 48}" fill="none" stroke="#CBC5B9" stroke-width="3"/><path d="M1090 640 C 1050 760, 1000 840, ${x + 124} ${y + 50}" fill="none" stroke="#b8ad9a" stroke-width="3"/></svg>
+  <div class="abs grain" style="left:${x}px;top:${y}px;width:250px;height:330px;transform:rotate(8deg);transform-origin:50% 0;z-index:6;background:#D8CCB6;clip-path:polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);filter:drop-shadow(0 20px 20px rgba(0,0,0,.4))">
+    <div style="position:absolute;left:105px;top:30px;width:40px;height:40px;border-radius:50%;background:#0A2540;box-shadow:inset 0 0 0 7px #EFEAE4"></div>
+    <div style="position:absolute;left:0;right:0;top:110px;text-align:center;font:400 58px/1 'SerifI';color:#0A2540">boas festas</div>
+    <div style="position:absolute;left:30px;right:30px;top:186px;height:2px;background:#0A2540;opacity:.5"></div>
+    <div style="position:absolute;left:0;right:0;top:208px;text-align:center;font:22px/1.4 'Type';color:#0A2540">& feliz 2027</div>
+    <div style="position:absolute;left:0;right:0;top:268px;text-align:center;font:700 13px 'Comfortaa';letter-spacing:.3em;color:#313D65">NUV</div>
+  </div>`;
 
 // a cena (envelope + carta + polaroids) num quadro de 1080x1350, deslocada em y para a versão stories
 const SCENE = (dy = 0) => `
@@ -77,8 +92,8 @@ const SCENE = (dy = 0) => `
     <!-- carta -->
     <div class="abs paper grain" style="left:160px;top:410px;width:760px;height:920px;transform:rotate(-1.2deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.45);border-radius:3px">
       ${POST(366, 54)}${STAMP(520, 34)}
-      <div class="abs" style="left:0;right:0;top:260px;text-align:center;font:400 112px/1 'Serif';letter-spacing:-.02em;color:${C.navy}">Querido Papai Noel,</div>
-      <div class="abs typed" style="left:100px;width:440px;top:420px;font-size:28px;line-height:1.5">Meu pedido de Natal é que cada cliente da NUV comece 2027 com o perfil no ar, a agenda cheia e a certeza de que não está sozinho.</div>
+      <div class="abs" style="left:0;right:0;top:260px;text-align:center;font:400 124px/1 'Serif';letter-spacing:-.02em;color:${C.navy}">Querido 2027,</div>
+      <div class="abs typed" style="left:100px;width:440px;top:420px;font-size:28px;line-height:1.5">Neste Natal, meu pedido é que você traga pra cada cliente da NUV o perfil no ar, a agenda cheia e a certeza de que não está sozinho.</div>
       <div class="abs" style="left:0;right:0;top:700px;text-align:center;color:${C.indigo};font:44px/1 'Sign'">com carinho,</div>
       <div class="abs" style="left:0;right:0;top:752px;text-align:center;color:${C.indigo};font:72px/1 'Sign'">Isabela</div>
     </div>
@@ -87,9 +102,8 @@ const SCENE = (dy = 0) => `
     <div class="abs" style="left:70px;top:1150px;width:940px;height:300px;clip-path:polygon(0 0, 46% 62%, 54% 62%, 100% 0, 100% 2%, 54% 64%, 46% 64%, 0 2%);background:rgba(0,0,0,.12)"></div>
     <div class="abs" style="left:0;top:1290px;width:1080px;text-align:center;font:700 17px 'Comfortaa';letter-spacing:.3em;color:${C.indigo};text-transform:uppercase">obrigada por crescer com a nuv em 2026</div>
     <!-- polaroids -->
-    ${POL('../nuv-destaques/fotos/isa-notebook.jpg', -40, 330, 330, 300, -4, '60% 35%', '1224', 1.45)}
-    ${POL('../nuv-posts-trello/fotos-novas/boneco-notebook.jpg', 790, 860, 300, 310, 4, '45% 40%', '0912')}
-    ${CLIP(880, 808)}
+    ${SPARKS}
+    ${TAG(770, 900)}
   </div>`;
 
 const SLIDES = [
