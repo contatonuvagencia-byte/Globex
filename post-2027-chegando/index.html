@@ -30,50 +30,14 @@ body { margin:0; background:#ccc; display:flex; flex-direction:column; align-ite
 <body>
 <section class="slide" data-out="2026-12-31_post_2027-chegando.png">
   <div class="fundo"></div>
-  <canvas id="c" width="1080" height="1350"></canvas>
+  <div style="left:0;right:0;top:0;height:900px;background:url(fogos-claro.jpg) center 28%/cover;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 50%,rgba(0,0,0,.35) 72%,transparent 96%)"></div>
+  <div style="right:20px;top:40px;width:300px;height:220px;background:radial-gradient(closest-side,rgba(246,244,242,.85),rgba(246,244,242,0))"></div>
   <div class="moldura"></div>
   <img class="logo" src="logo-sinait-dsmg-escuro.png" alt="SINAIT DS/MG">
   <div class="ano">2027</div>
   <div class="chegando"><span class="faixa">Chegando</span></div>
   <p class="texto" style="margin:0">Mais trabalho digno, mais<br>direitos respeitados, <b>mais Minas.</b></p>
 </section>
-<script>
-const ctx=document.getElementById('c').getContext('2d');
-let seed=27; const r=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
-const cores=['#c08b35','#d9a64e','#e8c574','#cc4e00','#f37c28','#b07a2a'];
-function fogo(x,y,raio,n,cor,cor2){
-  // brilho central
-  const g=ctx.createRadialGradient(x,y,0,x,y,raio*1.2); g.addColorStop(0,'rgba(232,197,116,.35)'); g.addColorStop(1,'rgba(232,197,116,0)');
-  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,raio*1.2,0,6.283); ctx.fill();
-  for(let i=0;i<n;i++){
-    const a=i/n*6.283+r()*.08, L=raio*(.55+r()*.45), w=1.2+r()*1.6;
-    const x1=x+Math.cos(a)*L*.12, y1=y+Math.sin(a)*L*.12, x2=x+Math.cos(a)*L, y2=y+Math.sin(a)*L+L*.06;
-    const gr=ctx.createLinearGradient(x1,y1,x2,y2); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.4,cor); gr.addColorStop(1,cor2);
-    ctx.strokeStyle=gr; ctx.lineWidth=w; ctx.lineCap='round';
-    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.quadraticCurveTo((x1+x2)/2,(y1+y2)/2-L*.04,x2,y2); ctx.stroke();
-    // faísca na ponta
-    ctx.fillStyle=cor2; ctx.beginPath(); ctx.arc(x2,y2,w*1.3,0,6.283); ctx.fill();
-  }
-  // anel interno
-  for(let i=0;i<n/2;i++){ const a=r()*6.283, L=raio*(.18+r()*.2); ctx.fillStyle=cores[(i%3)+2]; ctx.globalAlpha=.8;
-    ctx.beginPath(); ctx.arc(x+Math.cos(a)*L,y+Math.sin(a)*L,1.5+r()*2,0,6.283); ctx.fill(); ctx.globalAlpha=1; }
-}
-// rastros subindo
-function rastro(x,y0,y1){ const gr=ctx.createLinearGradient(x,y0,x,y1); gr.addColorStop(0,'rgba(192,139,53,0)'); gr.addColorStop(1,'rgba(192,139,53,.55)');
-  ctx.strokeStyle=gr; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(x,y0); ctx.quadraticCurveTo(x+10,(y0+y1)/2,x,y1); ctx.stroke(); }
-rastro(320,620,330); rastro(700,600,320); rastro(540,620,420);
-fogo(330,300,175,90,'rgba(192,139,53,.9)','#c08b35');
-fogo(700,300,185,110,'rgba(204,78,0,.85)','#f37c28');
-fogo(545,420,120,70,'rgba(217,166,78,.9)','#d9a64e');
-fogo(150,470,90,54,'rgba(243,124,40,.8)','#cc4e00');
-fogo(950,500,80,50,'rgba(192,139,53,.85)','#c08b35');
-// glitter
-for(let i=0;i<260;i++){ const x=r()*1080, y=60+r()*560, s=r()*2.6+.5; ctx.globalAlpha=.25+r()*.6; ctx.fillStyle=cores[Math.floor(r()*cores.length)];
-  ctx.beginPath(); ctx.arc(x,y,s,0,6.283); ctx.fill(); }
-// estrelinhas de 4 pontas
-function estrela(x,y,s){ ctx.globalAlpha=.85; ctx.fillStyle='#d9a64e'; ctx.beginPath(); ctx.moveTo(x,y-s); ctx.quadraticCurveTo(x,y,x+s,y); ctx.quadraticCurveTo(x,y,x,y+s); ctx.quadraticCurveTo(x,y,x-s,y); ctx.quadraticCurveTo(x,y,x,y-s); ctx.fill(); }
-[[110,170,16],[980,130,12],[640,110,10],[200,620,11],[880,640,14],[460,560,9],[1000,760,10],[70,800,9]].forEach(e=>estrela(...e));
-ctx.globalAlpha=1;
-</script>
+
 </body>
 </html>
