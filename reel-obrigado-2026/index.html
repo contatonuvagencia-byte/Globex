@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SINAIT DS/MG · Obrigado, 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+:root { --laranja:#cc4e00; --laranja-claro:#f37c28; --preto:#200100; --creme:#F6F4F2; --chumbo:#2B2B2B; --gelo:#F5F5F5;
+  --f-display:"Anton",Impact,sans-serif; --f-body:"Montserrat",Arial,sans-serif; }
+* { box-sizing:border-box; }
+html,body { margin:0; background:#000; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:var(--f-body); background:var(--laranja); }
+.layer { position:absolute; inset:0; overflow:hidden; }
+.h { font-family:var(--f-display); text-transform:uppercase; line-height:1; position:absolute; left:0; right:0; text-align:center; }
+.faixa { display:inline-block; background:var(--laranja); color:var(--creme); padding:.02em .16em .06em; white-space:nowrap; box-shadow:0 14px 34px rgba(204,78,0,.3); }
+.foto { position:absolute; left:90px; right:90px; top:330px; height:1060px; border-radius:24px; overflow:hidden; box-shadow:0 40px 90px rgba(0,0,0,.5); }
+.foto img { width:100%; height:100%; object-fit:cover; display:block; }
+.foto::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(43,43,43,0) 55%, rgba(43,43,43,.55) 100%); }
+.palavra { top:1440px; font-size:210px; color:var(--creme); }
+.num { position:absolute; left:90px; top:200px; font-size:30px; font-weight:700; letter-spacing:.3em; color:var(--laranja-claro); }
+.ghost { position:absolute; font-family:var(--f-display); font-size:620px; line-height:.9; color:transparent; white-space:nowrap; text-transform:uppercase; }
+.pill { display:inline-block; background:var(--laranja); color:var(--creme); font-weight:800; font-size:56px; padding:24px 64px; border-radius:999px; box-shadow:0 16px 40px rgba(204,78,0,.3); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 0 a 3 s · laranja -->
+  <div class="layer" id="L0" style="background:var(--laranja)">
+    <div class="ghost" id="g0" style="-webkit-text-stroke:3px rgba(246,244,242,.14);top:1300px">Obrigado</div>
+    <div class="h" id="t0a" style="top:640px;font-size:250px;color:var(--creme)">Obrigado,</div>
+    <div class="h" id="t0b" style="top:900px;font-size:360px;color:var(--preto)">2026.</div>
+  </div>
+
+  <!-- 3 a 12 s · três cenas em chumbo -->
+  <div class="layer" id="L1" style="background:var(--chumbo)">
+    <div class="ghost" id="g1" style="-webkit-text-stroke:3px rgba(246,244,242,.05);top:1350px">2026</div>
+    <div class="cena" data-t="3">
+      <span class="num">01</span>
+      <div class="foto"><img src="fotos/grupo-grande.jpg" style="object-position:50% 45%"></div>
+      <div class="h palavra">União</div>
+    </div>
+    <div class="cena" data-t="6">
+      <span class="num">02</span>
+      <div class="foto"><img src="fotos/mesa-longa.jpg" style="object-position:50% 50%"></div>
+      <div class="h palavra">Luta</div>
+    </div>
+    <div class="cena" data-t="9">
+      <span class="num">03</span>
+      <div class="foto"><img src="fotos/grupo-menor.jpg" style="object-position:50% 45%"></div>
+      <div class="h palavra">Conquista</div>
+    </div>
+  </div>
+
+  <!-- 12 a 20 s · branco -->
+  <div class="layer" id="L2" style="background:var(--gelo)">
+    <div id="glow" class="layer"></div>
+    <div class="ghost" id="g2" style="-webkit-text-stroke:3px rgba(43,43,43,.05);top:1300px">2027</div>
+    <div class="h" id="t2a" style="top:560px;font-size:330px;color:var(--laranja)">2027</div>
+    <div class="h" id="t2b" style="top:900px;font-size:110px;color:var(--chumbo);line-height:1.08">vem com mais<br><span class="faixa" id="fx2">trabalho digno.</span></div>
+    <img id="logo" src="logo-sinait-dsmg-escuro.png" style="position:absolute;left:50%;top:690px;width:380px;margin-left:-190px;opacity:0">
+    <div class="h" id="pill" style="top:1180px;opacity:0"><span class="pill">@sinaitmg</span></div>
+  </div>
+</div>
+<script>
+const T=20, FPS=30;
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const easeIO=x=>x<=0?0:x>=1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const $=id=>document.getElementById(id);
+const cenas=[...document.querySelectorAll('.cena')];
+function wipe(el,t,t0,d=0.55){ const p=easeIO((t-t0)/d); el.style.clipPath=`inset(${(1-p)*100}% 0 0 0)`; el.style.display=p>0?'block':'none'; }
+function show(el,t,tin,tout,fx){ const pi=ease((t-tin)/0.6), po=easeIO((t-tout)/0.4); el.style.opacity=pi*(1-po); return [pi,po]; }
+
+function render(t){
+  // camadas: laranja -> chumbo (3 s) -> branco (12 s)
+  wipe($('L1'),t,2.75); wipe($('L2'),t,11.75);
+  // cena 0
+  let [a]=show($('t0a'),t,0.1,2.7); $('t0a').style.transform=`translateY(${(1-a)*80}px)`;
+  let [b,bo]=show($('t0b'),t,0.5,2.7); $('t0b').style.transform=`scale(${1.35-0.35*ease((t-0.5)/0.8)}) translateY(${-bo*60}px)`;
+  $('g0').style.left=(-300-t*60)+'px';
+  // cenas em chumbo
+  $('g1').style.left=(-100-(t-3)*40)+'px';
+  cenas.forEach((c,i)=>{ const t0=+c.dataset.t, last=i===cenas.length-1;
+    const pin=easeIO((t-t0)/0.5), pout=last?0:easeIO((t-(t0+2.75))/0.4);
+    const foto=c.querySelector('.foto'), img=foto.querySelector('img'), pal=c.querySelector('.palavra'), num=c.querySelector('.num');
+    const vis=t>=t0-0.01 && t<t0+3.3;
+    c.style.display=vis?'block':'none';
+    const dir=i%2?-1:1;
+    foto.style.transform=`translateX(${(1-pin)*dir*1100 - pout*dir*1100}px) rotate(${(1-pin)*dir*6}deg)`;
+    img.style.transform=`scale(${1.12-0.08*Math.min(1,Math.max(0,(t-t0)/3))})`;
+    const pw=ease((t-t0-0.35)/0.5), pwo=easeIO((t-(t0+2.7))/0.35)*(last?0:1);
+    pal.style.opacity=pw*(1-pwo); pal.style.transform=`translateY(${(1-pw)*120}px) scale(${0.9+0.1*pw})`;
+    num.style.opacity=pw*(1-pwo);
+  });
+  // branco
+  const gx=60+30*Math.sin(t*.5), gy=90+8*Math.cos(t*.4);
+  $('glow').style.background=`radial-gradient(85% 42% at ${gx}% ${gy}%, rgba(243,124,40,.34) 0%, rgba(243,124,40,.1) 50%, transparent 78%), radial-gradient(50% 26% at 10% 6%, rgba(243,124,40,.14) 0%, transparent 70%)`;
+  $('g2').style.left=(-200-(t-12)*45)+'px';
+  let [c2,c2o]=show($('t2a'),t,12.2,16.8); $('t2a').style.transform=`scale(${1.3-0.3*ease((t-12.2)/0.8)}) translateY(${-c2o*80}px)`;
+  let [d2,d2o]=show($('t2b'),t,12.8,16.8); $('t2b').style.transform=`translateY(${(1-d2)*80 - d2o*80}px)`;
+  const fp=ease((t-13.3)/0.6); $('fx2').style.transform=`rotate(${-3*fp}deg) scale(${0.85+0.15*fp})`;
+  const lp=ease((t-17.1)/0.7); $('logo').style.opacity=lp; $('logo').style.transform=`scale(${0.8+0.2*lp})`;
+  const pp=ease((t-17.7)/0.6); $('pill').style.opacity=pp; $('pill').style.transform=`translateY(${(1-pp)*60}px)`;
+}
+window.render=render; window.TOTAL=T; window.FPS=FPS;
+render(+(new URLSearchParams(location.search).get('t')||1.5));
+</script>
+</body>
+</html>
