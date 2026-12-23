@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NUV cartão de natal parceiros</title>
+<style>
+  /* Cartão de Natal da NUV para clientes, inspirado no "Dear Santa" (carta no envelope sobre xadrez, carimbo e polaroids).
+     Xadrez tartan feito em CSS com as cores da NUV; carimbo, clipe e polaroids desenhados; fotos da Isabela e do boneco.
+     Fontes: Instrument Serif (título), FreeMono (máquina de escrever), Mrs Saint Delafield (assinatura), Comfortaa (rodapé). */
+  @font-face { font-family: 'Serif'; src: url(../nuv-posts-trello/assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'SerifI'; font-style: italic; src: url(../nuv-posts-trello/assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2'); }
+  @font-face { font-family: 'Sign'; src: url(../nuv-posts-trello/assets/fonts/mrs-saint-delafield-latin-400-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Type'; src: url(FreeMonoBold.ttf) format('truetype'); }
+  @font-face { font-family: 'Comfortaa'; font-weight: 700; src: url(../nuv-posts-trello/assets/fonts/comfortaa-latin-700-normal.woff2) format('woff2'); }
+  :root { --off: #EFEAE4; --beige: #CBC5B9; --navy: #0A2540; --indigo: #313D65; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #222; display: flex; flex-direction: column; gap: 40px; padding: 40px; }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; flex: none; }
+  .post.story { height: 1920px; }
+  .abs { position: absolute; }
+  /* xadrez tartan nas cores da NUV */
+  .tartan { position: absolute; inset: 0; background-color: #0A2540;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 34px, rgba(239,234,228,.55) 34px 37px, transparent 37px 70px, rgba(203,197,185,.35) 70px 74px, transparent 74px 150px, rgba(49,61,101,.9) 150px 230px, transparent 230px 300px),
+      repeating-linear-gradient(0deg, transparent 0 34px, rgba(239,234,228,.55) 34px 37px, transparent 37px 70px, rgba(203,197,185,.35) 70px 74px, transparent 74px 150px, rgba(49,61,101,.9) 150px 230px, transparent 230px 300px),
+      repeating-linear-gradient(90deg, transparent 0 260px, rgba(203,197,185,.5) 260px 262px, transparent 262px 300px),
+      repeating-linear-gradient(0deg, transparent 0 260px, rgba(203,197,185,.5) 260px 262px, transparent 262px 300px);
+    background-position: -40px -60px; }
+  /* trama do tecido */
+  .tartan::after { content: ''; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.16) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px); }
+  .grain::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .45; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .28  0 0 0 .22 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  .paper { background: #F7F4EF; }
+  .env { background: #E6DDCD; }
+  .shadow { box-shadow: 0 30px 50px -24px rgba(0,0,0,.55), 0 8px 18px -6px rgba(0,0,0,.3); }
+  .pol { position: absolute; background: #FBFAF7; padding: 16px 16px 64px; box-shadow: 0 26px 40px -20px rgba(0,0,0,.6), 0 6px 12px -4px rgba(0,0,0,.3); }
+  .pol .ph { width: 100%; height: 100%; background-size: cover; background-position: center; filter: grayscale(1) contrast(1.08) brightness(1.02); }
+  .pol .sn { position: absolute; left: 18px; bottom: 22px; font: 11px 'Type'; letter-spacing: .1em; color: #b9b4ab; }
+  .ink { filter: url(#rough); }
+  .typed { font-family: 'Type', monospace; color: #0A2540; text-align: center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.4"/>
+    <feComponentTransfer><feFuncA type="discrete" tableValues="0 .85 .95 1 1"/></feComponentTransfer></filter>
+</svg>
+<script>
+const C = { off: '#EFEAE4', beige: '#CBC5B9', navy: '#0A2540', indigo: '#313D65' };
+// carimbo redondo com texto em círculo + estrela
+const STAMP = (x, y, r = 92) => `<svg class="abs ink" style="left:${x}px;top:${y}px;overflow:visible;transform:rotate(-10deg)" width="${r * 2}" height="${r * 2}" viewBox="0 0 ${r * 2} ${r * 2}">
+  <defs><path id="circ" d="M${r},${r} m-${r - 22},0 a${r - 22},${r - 22} 0 1,1 ${(r - 22) * 2},0 a${r - 22},${r - 22} 0 1,1 -${(r - 22) * 2},0"/></defs>
+  <circle cx="${r}" cy="${r}" r="${r - 3}" fill="none" stroke="${C.navy}" stroke-width="4"/><circle cx="${r}" cy="${r}" r="${r - 42}" fill="none" stroke="${C.navy}" stroke-width="2.5"/>
+  <text font-family="Comfortaa" font-weight="700" font-size="15" letter-spacing="3.2" fill="${C.navy}"><textPath href="#circ">BOAS FESTAS · FELIZ 2027 · NUV ·</textPath></text>
+  <path transform="translate(${r - 30} ${r - 34}) scale(2.5)" d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.6L12 15.2l-5.6 4 2.1-6.6L3 8.6h6.8z" fill="${C.navy}"/>
+</svg>`;
+// carimbo retangular de "postado"
+const POST = (x, y) => `<div class="abs ink" style="left:${x}px;top:${y}px;transform:rotate(-6deg);width:160px;height:156px;border:4px solid ${C.navy};border-radius:10px;color:${C.navy};padding:12px 14px;font:700 14px/1.3 'Comfortaa';letter-spacing:.12em">
+  <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="${C.navy}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.6 5 2.5 7.9 7.5 9.5-5 1.6-6.9 4.5-7.5 9.5-.6-5-2.5-7.9-7.5-9.5 5-1.6 6.9-4.5 7.5-9.5z"/></svg>
+  <div style="margin-top:8px">ENVIADO</div><div style="font-size:17px;letter-spacing:.04em;white-space:nowrap">NUV · DEZ/26</div></div>`;
+// clipe de metal
+const CLIP = (x, y) => `<div class="abs" style="left:${x}px;top:${y}px;width:120px;height:120px;z-index:6">
+  <div style="position:absolute;left:34px;top:0;width:52px;height:64px;border:7px solid #bfc2c6;border-bottom:none;border-radius:26px 26px 0 0;box-shadow:inset 0 0 0 2px #8e9399"></div>
+  <div style="position:absolute;left:8px;top:52px;width:104px;height:58px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#f1f2f4,#c9ccd1 55%,#9ea3aa);box-shadow:0 8px 10px -4px rgba(0,0,0,.45)"></div>
+  <div style="position:absolute;left:8px;top:96px;width:104px;height:4px;background:rgba(0,0,0,.18)"></div></div>`;
+const POL = (src, x, y, w, h, rot, pos = 'center', sn = '1224', br = 1.02) => `<div class="pol" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);z-index:5">
+  <div class="ph" style="background-image:url(${src});background-position:${pos};filter:grayscale(1) contrast(1.08) brightness(${br})"></div><div class="sn">${sn}5 2026 · NUV</div></div>`;
+
+
+// brilhos de quatro pontas (fogos / estrelas) espalhados no xadrez
+const SPK = (x, y, s, c = '#EFEAE4', o = 1) => `<svg class="abs" style="left:${x}px;top:${y}px;opacity:${o};z-index:4" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 0c.7 6.2 3.3 9.6 12 12-8.7 2.4-11.3 5.8-12 12-.7-6.2-3.3-9.6-12-12 8.7-2.4 11.3-5.8 12-12z" fill="${c}"/></svg>`;
+const BURST = (x, y, r, c = '#CBC5B9') => `<svg class="abs" style="left:${x - r}px;top:${y - r}px;overflow:visible;z-index:4" width="${r * 2}" height="${r * 2}">${Array.from({ length: 16 }, (_, i) => { const a = i / 16 * Math.PI * 2, r1 = r * .35, r2 = r * (i % 2 ? .78 : 1); return `<line x1="${r + Math.cos(a) * r1}" y1="${r + Math.sin(a) * r1}" x2="${r + Math.cos(a) * r2}" y2="${r + Math.sin(a) * r2}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${r + Math.cos(a) * (r2 + 9)}" cy="${r + Math.sin(a) * (r2 + 9)}" r="2.6" fill="${c}"/>`; }).join('')}</svg>`;
+const SPARKS = `${BURST(170, 150, 80)}${BURST(905, 120, 56, '#EFEAE4')}${SPK(330, 70, 34)}${SPK(640, 150, 24, '#CBC5B9')}${SPK(760, 300, 40)}${SPK(60, 330, 28, '#CBC5B9')}${SPK(990, 420, 30)}${SPK(40, 760, 36)}${SPK(1000, 700, 22, '#CBC5B9')}${SPK(470, 40, 18, '#CBC5B9', .8)}`;
+// etiqueta de presente amarrada com barbante
+const TAG = (x, y) => `<svg class="abs" style="left:0;top:0;overflow:visible;z-index:5" width="1080" height="1350"><path d="M1090 600 C 1030 700, 1060 820, ${x + 126} ${y + 48}" fill="none" stroke="#CBC5B9" stroke-width="3"/><path d="M1090 640 C 1050 760, 1000 840, ${x + 124} ${y + 50}" fill="none" stroke="#b8ad9a" stroke-width="3"/></svg>
+  <div class="abs grain" style="left:${x}px;top:${y}px;width:250px;height:330px;transform:rotate(8deg);transform-origin:50% 0;z-index:6;background:#D8CCB6;clip-path:polygon(22% 0, 78% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);filter:drop-shadow(0 20px 20px rgba(0,0,0,.4))">
+    <div style="position:absolute;left:105px;top:30px;width:40px;height:40px;border-radius:50%;background:#0A2540;box-shadow:inset 0 0 0 7px #EFEAE4"></div>
+    <div style="position:absolute;left:0;right:0;top:110px;text-align:center;font:400 58px/1 'SerifI';color:#0A2540">feliz 2027</div>
+    <div style="position:absolute;left:30px;right:30px;top:186px;height:2px;background:#0A2540;opacity:.5"></div>
+    <div style="position:absolute;left:0;right:0;top:208px;text-align:center;font:22px/1.4 'Type';color:#0A2540">e até lá!</div>
+    <div style="position:absolute;left:0;right:0;top:268px;text-align:center;font:700 13px 'Comfortaa';letter-spacing:.3em;color:#313D65">NUV</div>
+  </div>`;
+
+// a cena (envelope + carta + polaroids) num quadro de 1080x1350, deslocada em y para a versão stories
+const SCENE = (dy = 0) => `
+  <div class="abs" style="left:0;top:${dy}px;width:1080px;height:1350px">
+    <!-- envelope: fundo e aba aberta -->
+    <div class="abs env shadow" style="left:70px;top:470px;width:940px;height:980px;border-radius:6px"></div>
+    <div class="abs env" style="left:70px;top:250px;width:940px;height:330px;clip-path:polygon(0 100%, 50% 0, 100% 100%);filter:brightness(.97)"></div>
+    <div class="abs" style="left:70px;top:250px;width:940px;height:330px;clip-path:polygon(0 100%, 50% 0, 100% 100%);background:linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.07))"></div>
+    <!-- carta -->
+    <div class="abs paper grain" style="left:160px;top:410px;width:760px;height:920px;transform:rotate(-1.2deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.45);border-radius:3px">
+      ${POST(366, 54)}${STAMP(520, 34)}
+      <div class="abs" style="left:0;right:0;top:260px;text-align:center;font:400 124px/1 'Serif';letter-spacing:-.02em;color:${C.navy}">Boas festas,</div>
+      <div class="abs typed" style="left:100px;width:440px;top:420px;font-size:28px;line-height:1.5">Obrigada por cada projeto, cada indicação e cada troca que fez a NUV ir mais longe em 2026. Que 2027 venha com ainda mais parcerias pra comemorar.</div>
+      <div class="abs" style="left:0;right:0;top:700px;text-align:center;color:${C.indigo};font:44px/1 'Sign'">com carinho,</div>
+      <div class="abs" style="left:0;right:0;top:752px;text-align:center;color:${C.indigo};font:72px/1 'Sign'">Isabela</div>
+    </div>
+    <!-- bolso da frente do envelope -->
+    <div class="abs env" style="left:70px;top:1150px;width:940px;height:300px;clip-path:polygon(0 0, 46% 62%, 54% 62%, 100% 0, 100% 100%, 0 100%);box-shadow:none"></div>
+    <div class="abs" style="left:70px;top:1150px;width:940px;height:300px;clip-path:polygon(0 0, 46% 62%, 54% 62%, 100% 0, 100% 2%, 54% 64%, 46% 64%, 0 2%);background:rgba(0,0,0,.12)"></div>
+    <div class="abs" style="left:0;top:1290px;width:1080px;text-align:center;font:700 17px 'Comfortaa';letter-spacing:.3em;color:${C.indigo};text-transform:uppercase">agência nuv · @nuv.social</div>
+    <!-- polaroids -->
+    ${SPARKS}
+    ${TAG(770, 900)}
+  </div>`;
+
+const SLIDES = [
+  ['', `<div class="tartan"></div>${SCENE(0)}`, 'NUV_cartao_parceiros_01_feed'],
+  ['story', `<div class="tartan"></div>${SCENE(285)}`, 'NUV_cartao_parceiros_02_stories'],
+];
+SLIDES.forEach(([cls, html, id]) => {
+  const d = document.createElement('div'); d.className = 'post ' + cls; d.id = id; d.innerHTML = html; document.body.appendChild(d);
+});
+</script>
+</body>
+</html>
